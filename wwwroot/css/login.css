@@ -1,239 +1,1524 @@
-/* =========================================
-   Login Page
-========================================= */
 
-.login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* =========================================================
+   RISK INTELLIGENCE
+   FUTURISTIC 3D LOGIN EXPERIENCE
+========================================================= */
 
-    height: 100vh;
 
+/* =========================================================
+   1. GLOBAL SETTINGS
+========================================================= */
+
+:root {
+    --bg-main: #07111f;
+    --bg-secondary: #0b192b;
+
+    --primary: #0cb49e;
+    --primary-light: #36e0cf;
+    --cyan: #22d3ee;
+    --blue: #2563eb;
+
+    --text-main: #f8fafc;
+    --text-secondary: #a5b4c8;
+    --text-muted: #71839b;
+
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-border: rgba(255, 255, 255, 0.10);
+
+    --transition: 0.35s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
     background: var(--bg-main);
 }
 
+body {
+    overflow-x: hidden;
+}
 
-/* =========================================
-   Login Card
-========================================= */
+.login-page {
+    display: grid;
+    grid-template-columns: 58% 42%;
 
-.login-card {
     width: 100%;
-    max-width: 400px;
+    min-height: 100vh;
 
-    padding: 2rem;
-
-    border-radius: 15px;
-
-    box-shadow: var(--shadow-xl);
+    background: var(--bg-main);
+    overflow: hidden;
 }
 
 
-/* =========================================
-   Login Form
-========================================= */
+/* =========================================================
+   2. LEFT VISUAL SECTION
+========================================================= */
 
-.login-card .form-control {
-    border-radius: 25px;
+.visual-section {
+    position: relative;
 
-    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 
-    padding: 10px 16px;
+    min-height: 100vh;
+
+    padding: 35px 7% 25px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 70% 45%,
+            rgba(12, 180, 158, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #071321,
+            #0c1b30 55%,
+            #081526
+        );
+
+    isolation: isolate;
 }
 
 
-/* =========================================
-   Login Button
-========================================= */
+/* =========================================================
+   3. BACKGROUND GRID
+========================================================= */
 
-.btn-login {
-    width: 100%;
+.background-grid {
+    position: absolute;
+    inset: 0;
 
-    padding: 10px 20px;
+    z-index: -1;
 
-    border: none;
-    border-radius: 25px;
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+        );
 
-    background: linear-gradient(
-        to right,
-        var(--primary-dark),
-        #0891b2
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 90%
     );
 
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   4. AMBIENT LIGHTS
+========================================================= */
+
+.ambient {
+    position: absolute;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.ambient-one {
+    width: 400px;
+    height: 400px;
+
+    top: 15%;
+    right: 5%;
+
+    background: rgba(12, 180, 158, 0.15);
+
+    animation: ambientMove 12s ease-in-out infinite alternate;
+}
+
+.ambient-two {
+    width: 300px;
+    height: 300px;
+
+    bottom: 5%;
+    left: 5%;
+
+    background: rgba(37, 99, 235, 0.13);
+
+    animation: ambientMove 10s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-three {
+    width: 200px;
+    height: 200px;
+
+    top: 45%;
+    left: 35%;
+
+    background: rgba(34, 211, 238, 0.08);
+
+    animation: ambientMove 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambientMove {
+    from {
+        transform: translate(0, 0) scale(0.9);
+    }
+
+    to {
+        transform: translate(45px, -35px) scale(1.2);
+    }
+}
+
+
+/* =========================================================
+   5. BRAND HEADER
+========================================================= */
+
+.brand-header {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-symbol {
+    position: relative;
+
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    border: 1px solid rgba(54, 224, 207, 0.35);
+
+    border-radius: 12px;
+
+    background: rgba(12, 180, 158, 0.10);
+
+    box-shadow: 0 0 25px rgba(12, 180, 158, 0.08);
+}
+
+.brand-symbol span {
+    display: block;
+
+    width: 5px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+        to bottom,
+        #67e8f9,
+        #0cb49e
+    );
+}
+
+.brand-symbol span:nth-child(1) {
+    height: 13px;
+}
+
+.brand-symbol span:nth-child(2) {
+    height: 23px;
+}
+
+.brand-symbol span:nth-child(3) {
+    height: 17px;
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.brand-name strong {
+    color: white;
+
+    font-size: 15px;
+    letter-spacing: 1.5px;
+}
+
+.brand-name strong span {
+    color: var(--primary-light);
+    margin-left: 5px;
+}
+
+.brand-name small {
+    color: var(--text-muted);
+
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+
+
+/* =========================================================
+   6. HERO CONTENT
+========================================================= */
+
+.visual-content {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 760px;
+
+    margin: auto 0;
+
+    padding: 35px 0;
+
+    animation: heroEntrance 1s ease both;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   7. HERO LABEL
+========================================================= */
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 9px 15px;
+
+    color: #8cece0;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+
+    background: rgba(12, 180, 158, 0.08);
+
+    border: 1px solid rgba(12, 180, 158, 0.22);
+
+    border-radius: 50px;
+
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #36e0cf;
+
+    box-shadow: 0 0 12px #36e0cf;
+
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px #36e0cf;
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px #36e0cf;
+    }
+}
+
+
+/* =========================================================
+   8. HERO HEADING
+========================================================= */
+
+.visual-content h1 {
+    position: relative;
+    z-index: 3;
+
+    margin: 0 0 20px;
+
     color: #ffffff;
+
+    font-size: clamp(36px, 4.2vw, 58px);
+
+    font-weight: 800;
+
+    line-height: 1.13;
+
+    letter-spacing: -1.8px;
+}
+
+.visual-content h1 span {
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #67e8f9,
+        #36e0cf
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =========================================================
+   9. HERO DESCRIPTION
+========================================================= */
+
+.hero-description {
+    position: relative;
+    z-index: 3;
+
+    max-width: 520px;
+
+    margin: 0;
+
+    color: #a5b4c8;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   10. 3D SCENE
+========================================================= */
+
+.three-d-scene {
+    position: absolute;
+
+    width: 360px;
+    height: 360px;
+
+    top: 50%;
+    right: 2%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1000px;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   11. 3D CUBE
+========================================================= */
+
+.cube-container {
+    position: relative;
+
+    width: 125px;
+    height: 125px;
+
+    transform-style: preserve-3d;
+
+    animation: cubeFloat 6s ease-in-out infinite;
+}
+
+.cube {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    animation: cubeRotate 16s linear infinite;
+}
+
+.cube-face {
+    position: absolute;
+
+    width: 125px;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(103, 232, 249, 0.65);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(34, 211, 238, 0.18),
+            rgba(12, 180, 158, 0.07),
+            rgba(37, 99, 235, 0.15)
+        );
+
+    box-shadow:
+        inset 0 0 25px rgba(34, 211, 238, 0.10),
+        0 0 20px rgba(34, 211, 238, 0.08);
+
+    backdrop-filter: blur(5px);
+
+    backface-visibility: visible;
+}
+
+.cube-face.front {
+    transform: translateZ(62.5px);
+}
+
+.cube-face.back {
+    transform: rotateY(180deg) translateZ(62.5px);
+}
+
+.cube-face.right {
+    transform: rotateY(90deg) translateZ(62.5px);
+}
+
+.cube-face.left {
+    transform: rotateY(-90deg) translateZ(62.5px);
+}
+
+.cube-face.top {
+    transform: rotateX(90deg) translateZ(62.5px);
+}
+
+.cube-face.bottom {
+    transform: rotateX(-90deg) translateZ(62.5px);
+}
+
+
+/* Cube Center Letter */
+
+.cube-icon {
+    color: #a5f3fc;
+
+    font-size: 55px;
+    font-weight: 800;
+
+    text-shadow:
+        0 0 15px rgba(34, 211, 238, 0.8),
+        0 0 35px rgba(34, 211, 238, 0.4);
+}
+
+
+/* Cube Animations */
+
+@keyframes cubeRotate {
+    from {
+        transform: rotateX(-25deg) rotateY(0deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(-25deg) rotateY(360deg) rotateZ(360deg);
+    }
+}
+
+@keyframes cubeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+
+/* =========================================================
+   12. ORBITAL RINGS
+========================================================= */
+
+.orbit {
+    position: absolute;
+
+    border: 1px solid rgba(54, 224, 207, 0.35);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px rgba(34, 211, 238, 0.06),
+        inset 0 0 15px rgba(34, 211, 238, 0.04);
+}
+
+.orbit-one {
+    width: 300px;
+    height: 300px;
+
+    transform: rotateX(68deg) rotateZ(15deg);
+
+    animation: orbitOne 15s linear infinite;
+}
+
+.orbit-two {
+    width: 270px;
+    height: 270px;
+
+    border-color: rgba(37, 99, 235, 0.5);
+
+    transform: rotateY(65deg) rotateX(20deg);
+
+    animation: orbitTwo 12s linear infinite;
+}
+
+.orbit-three {
+    width: 340px;
+    height: 340px;
+
+    border-color: rgba(34, 211, 238, 0.20);
+
+    transform: rotateX(75deg) rotateZ(-25deg);
+
+    animation: orbitThree 22s linear infinite;
+}
+
+@keyframes orbitOne {
+    from {
+        transform: rotateX(68deg) rotateZ(15deg);
+    }
+
+    to {
+        transform: rotateX(68deg) rotateZ(375deg);
+    }
+}
+
+@keyframes orbitTwo {
+    from {
+        transform: rotateY(65deg) rotateX(20deg);
+    }
+
+    to {
+        transform: rotateY(65deg) rotateX(20deg) rotateZ(360deg);
+    }
+}
+
+@keyframes orbitThree {
+    from {
+        transform: rotateX(75deg) rotateZ(-25deg);
+    }
+
+    to {
+        transform: rotateX(75deg) rotateZ(335deg);
+    }
+}
+
+
+/* =========================================================
+   13. CUBE GLOW
+========================================================= */
+
+.cube-glow {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(12, 180, 158, 0.22);
+
+    filter: blur(65px);
+
+    z-index: -1;
+
+    animation: cubeGlow 5s ease-in-out infinite alternate;
+}
+
+@keyframes cubeGlow {
+    from {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 0.9;
+        transform: scale(1.2);
+    }
+}
+
+
+/* =========================================================
+   14. FLOATING PARTICLES
+========================================================= */
+
+.particle {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #67e8f9;
+
+    box-shadow: 0 0 15px #22d3ee;
+
+    animation: particleFloat 5s ease-in-out infinite;
+}
+
+.particle-one {
+    top: 12%;
+    left: 30%;
+}
+
+.particle-two {
+    top: 70%;
+    left: 10%;
+
+    animation-delay: 1s;
+}
+
+.particle-three {
+    top: 15%;
+    right: 15%;
+
+    animation-delay: 2s;
+}
+
+.particle-four {
+    bottom: 10%;
+    right: 20%;
+
+    animation-delay: 3s;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translateY(-25px) scale(1.5);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   15. FEATURE LIST
+========================================================= */
+
+.feature-list {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin-top: 40px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 155px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    color: #67e8f9;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    background: rgba(34, 211, 238, 0.08);
+
+    border: 1px solid rgba(34, 211, 238, 0.2);
+
+    border-radius: 10px;
+}
+
+.feature-item strong {
+    display: block;
+
+    color: #e2e8f0;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.feature-item small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #71839b;
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   16. VISUAL FOOTER
+========================================================= */
+
+.visual-footer {
+    position: relative;
+    z-index: 4;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    color: #64748b;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   17. RIGHT AUTH SECTION
+========================================================= */
+
+.auth-section {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding: 40px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #101f33,
+            #0b1728 60%,
+            #091421
+        );
+
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================================================
+   18. AUTH BACKGROUND LIGHT
+========================================================= */
+
+.auth-background-glow {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(12, 180, 158, 0.09),
+        transparent 70%
+    );
+
+    filter: blur(50px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   19. AUTH WRAPPER
+========================================================= */
+
+.auth-wrapper {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 420px;
+
+    animation: authEntrance 0.9s ease both;
+}
+
+@keyframes authEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   20. LOGIN CARD
+========================================================= */
+
+.auth-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 38px 35px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    border-radius: 22px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
 
     transition: var(--transition);
 }
 
-.btn-login:hover {
-    background: linear-gradient(
-        to right,
-        #0891b2,
-        var(--primary-dark)
-    );
+.auth-card:hover {
+    border-color: rgba(54, 224, 207, 0.22);
 
-    transform: translateY(-1px);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35),
+        0 0 35px rgba(12, 180, 158, 0.04);
 }
 
 
-/* =========================================
-   Hero Section
-========================================= */
+/* =========================================================
+   21. SECURITY ICON
+========================================================= */
 
-.image-hero {
+.auth-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+}
+
+.security-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    margin-bottom: 20px;
+
+    color: #67e8f9;
+
+    background: rgba(12, 180, 158, 0.10);
+
+    border: 1px solid rgba(54, 224, 207, 0.25);
+
+    border-radius: 15px;
+
+    box-shadow: 0 0 25px rgba(12, 180, 158, 0.08);
+}
+
+.security-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.secure-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #7dded2;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.6px;
+}
+
+
+/* =========================================================
+   22. LOGIN HEADING
+========================================================= */
+
+.auth-heading {
+    margin-bottom: 32px;
+}
+
+.auth-heading h2 {
+    margin: 0 0 10px;
+
+    color: #ffffff;
+
+    font-size: 30px;
+    font-weight: 750;
+
+    letter-spacing: -0.8px;
+}
+
+.auth-heading p {
+    margin: 0;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   23. FORM GROUP
+========================================================= */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #dbe5f0;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.password-label label {
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   24. INPUT WRAPPER
+========================================================= */
+
+.input-wrapper {
     position: relative;
 
-    height: 100vh;
+    display: flex;
+    align-items: center;
 
-    overflow: hidden;
+    width: 100%;
+    height: 53px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid rgba(255, 255, 255, 0.11);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.input-wrapper:hover {
+    border-color: rgba(54, 224, 207, 0.35);
+}
+
+.input-wrapper:focus-within {
+    border-color: #0cb49e;
+
+    background: rgba(12, 180, 158, 0.045);
+
+    box-shadow:
+        0 0 0 4px rgba(12, 180, 158, 0.08);
+}
+
+.input-wrapper svg {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    margin-left: 16px;
+
+    color: #718ba3;
+
+    transition: var(--transition);
+}
+
+.input-wrapper:focus-within svg {
+    color: #36e0cf;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 15px;
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    box-shadow: none;
+}
+
+.input-wrapper input::placeholder {
+    color: #71839b;
+    opacity: 1;
+}
+
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+
+    transition: background-color 9999s ease-in-out 0s;
+
+    box-shadow: 0 0 0 1000px #142438 inset;
+}
+
+
+/* =========================================================
+   25. FIELD ERROR
+========================================================= */
+
+.field-error {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #f87171;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   26. LOGIN BUTTON
+========================================================= */
+
+.login-button {
+    position: relative;
 
     display: flex;
     align-items: center;
     justify-content: center;
-}
 
+    gap: 12px;
 
-/* =========================================
-   Hero Background
-========================================= */
+    width: 100%;
+    height: 54px;
 
-.hero-bg {
-    position: absolute;
+    margin-top: 8px;
 
-    inset: 0;
-
-    background:
-        url("/images/risk.png")
-        center center / cover no-repeat;
-
-    transform: scale(1.1);
-}
-
-
-/* =========================================
-   Hero Overlay
-========================================= */
-
-.hero-overlay {
-    position: absolute;
-
-    inset: 0;
-
-    background: rgba(10, 15, 25, 0.65);
-
-    backdrop-filter: blur(5px);
-}
-
-
-/* =========================================
-   Hero Content
-========================================= */
-
-.hero-content {
-    position: relative;
-
-    z-index: 2;
-
-    text-align: center;
-
-    max-width: 800px;
-
-    padding: 40px;
+    overflow: hidden;
 
     color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    background: linear-gradient(
+        115deg,
+        #087f75,
+        #0cb49e,
+        #0891b2
+    );
+
+    border: 1px solid rgba(103, 232, 249, 0.25);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 25px rgba(12, 180, 158, 0.18);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.login-button svg {
+    width: 19px;
+    height: 19px;
+
+    transition: transform 0.3s ease;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 15px 35px rgba(12, 180, 158, 0.30);
+
+    filter: brightness(1.1);
+}
+
+.login-button:hover svg {
+    transform: translateX(5px);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 4px;
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
 }
 
 
-/* =========================================
-   Hero Badge
-========================================= */
+/* =========================================================
+   27. ERROR MESSAGE
+========================================================= */
 
-.hero-badge {
-    display: inline-block;
+.error-message {
+    margin-top: 18px;
 
-    padding: 8px 18px;
+    padding: 12px 14px;
 
-    font-size: 14px;
+    color: #fca5a5;
 
-    letter-spacing: 1px;
+    font-size: 12px;
 
-    text-transform: uppercase;
+    line-height: 1.6;
 
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(220, 38, 38, 0.09);
 
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(248, 113, 113, 0.20);
 
-    border-radius: 50px;
+    border-radius: 10px;
+}
 
-    margin-bottom: 20px;
-
-    backdrop-filter: blur(10px);
-
-    color: #e2e8f0;
+.error-message.d-none {
+    display: none !important;
 }
 
 
-/* =========================================
-   Hero Title
-========================================= */
+/* =========================================================
+   28. SECURITY NOTICE
+========================================================= */
 
-.hero-content h1 {
-    font-size: 3.8rem;
+.security-notice {
+    display: flex;
+    align-items: center;
 
-    font-weight: 800;
+    gap: 13px;
 
-    line-height: 1.1;
+    margin-top: 30px;
+    padding-top: 22px;
 
-    margin-bottom: 25px;
-
-    letter-spacing: 0.5px;
-
-    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
+.security-lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-/* =========================================
-   Hero Paragraph
-========================================= */
+    width: 36px;
+    height: 36px;
 
-.hero-content p {
-    font-size: 1.25rem;
+    flex-shrink: 0;
 
-    line-height: 1.7;
+    color: #36e0cf;
+
+    background: rgba(12, 180, 158, 0.09);
+
+    border-radius: 10px;
+}
+
+.security-lock svg {
+    width: 19px;
+    height: 19px;
+}
+
+.security-notice strong {
+    display: block;
 
     color: #cbd5e1;
 
-    opacity: 0.9;
+    font-size: 11px;
+    font-weight: 600;
+}
 
-    max-width: 650px;
+.security-notice small {
+    display: block;
 
-    margin: 0 auto;
+    margin-top: 4px;
+
+    color: #71839b;
+
+    font-size: 10px;
 }
 
 
-/* =========================================
-   Hero Glow
-========================================= */
+/* =========================================================
+   29. AUTH FOOTER
+========================================================= */
 
-.hero-glow {
-    position: absolute;
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    width: 300px;
-    height: 300px;
+    gap: 9px;
 
-    background:
-        radial-gradient(
-            circle,
-            rgba(0, 180, 255, 0.2),
-            transparent 70%
-        );
+    margin-top: 25px;
 
-    top: -50px;
-    left: 50%;
+    color: #64748b;
 
-    transform: translateX(-50%);
+    font-size: 8px;
 
-    filter: blur(40px);
+    letter-spacing: 1.1px;
+}
 
-    z-index: -1;
+
+/* =========================================================
+   30. MOBILE BRAND
+========================================================= */
+
+.mobile-brand {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   31. RESPONSIVE - LAPTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .login-page {
+        grid-template-columns: 55% 45%;
+    }
+
+    .visual-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .three-d-scene {
+        width: 290px;
+        height: 290px;
+
+        right: -1%;
+    }
+
+    .orbit-one {
+        width: 250px;
+        height: 250px;
+    }
+
+    .orbit-two {
+        width: 230px;
+        height: 230px;
+    }
+
+    .orbit-three {
+        width: 280px;
+        height: 280px;
+    }
+
+    .visual-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        max-width: 420px;
+    }
+
+    .feature-list {
+        gap: 15px;
+    }
+}
+
+
+/* =========================================================
+   32. RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 991px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .visual-section {
+        display: none;
+    }
+
+    .auth-section {
+        min-height: 100vh;
+
+        padding: 45px 25px;
+    }
+
+    .auth-wrapper {
+        max-width: 440px;
+    }
+
+    .mobile-brand {
+        display: flex;
+    }
+
+    .auth-card {
+        padding: 40px 35px;
+    }
+}
+
+
+/* =========================================================
+   33. RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .auth-section {
+        padding: 30px 18px;
+    }
+
+    .auth-card {
+        padding: 32px 23px;
+
+        border-radius: 18px;
+    }
+
+    .auth-heading h2 {
+        font-size: 27px;
+    }
+
+    .auth-heading p {
+        font-size: 12px;
+    }
+
+    .security-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .input-wrapper {
+        height: 50px;
+    }
+
+    .login-button {
+        height: 51px;
+    }
+
+    .auth-footer {
+        flex-wrap: wrap;
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================================
+   34. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 350px) {
+
+    .auth-card {
+        padding: 27px 17px;
+    }
+
+    .auth-heading h2 {
+        font-size: 24px;
+    }
+
+    .input-wrapper input {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   35. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

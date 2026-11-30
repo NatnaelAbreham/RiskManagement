@@ -1,68 +1,349 @@
-@{
-    ViewBag.Title = "Login";
-    Layout = "~/Views/Shared/_Layout.cshtml";
 
+@{
+    ViewBag.Title = "Secure Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
+
 @section Styles {
     <link href="~/css/login.css" rel="stylesheet" />
 }
+
 @section Scripts {
     <script src="~/js/login.js"></script>
 }
 
-<body>
-    <div class="container-fluid">
-        <div class="row min-vh-100">
+<div class="login-page">
 
-            <div class="col-md-9 p-0 image-hero">
+    <!-- LEFT: 3D HERO SECTION -->
+    <section class="visual-section">
 
-                <div class="hero-bg"></div>
-                <div class="hero-overlay"></div>
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="ambient ambient-three"></div>
 
-                <div class="hero-content">
+        <!-- Decorative grid -->
+        <div class="background-grid"></div>
 
-                    <div class="hero-badge">Enterprise Platform</div>
-
-                    <h1>
-                        Risk & Compliance<br>
-                        Management System
-                    </h1>
-
-                    <p>
-                        Streamline risk assessment, compliance monitoring,
-                        audit management, and governance processes through
-                        one secure and intelligent platform.
-                    </p>
-
-                    <div class="hero-glow"></div>
-
-                </div>
-
+        <!-- Brand -->
+        <div class="brand-header">
+            <div class="brand-symbol">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
 
-            <div class="col-md-3  p-0 border-start login-container">
-                <div class="login-card">
-                    <img src="./images/mike.png" width="300px" height="150" />
-
-                    <form id="loginForm" method="post" action="/login">
-                        <div class="mb-3">
-                            <input type="text" class="form-control" id="username" placeholder="Username" required />
-                        </div>
-
-                        <div class="mb-3">
-                            <input type="password" class="form-control" id="password" placeholder="Password" required>
-                            <small id="passwordError" class="text-danger"></small>
-                        </div>
-
-                        <button type="submit" id="loginBtn" class="btn btn-login">
-                            Log In
-                        </button>
-                        <br /><br />
-                        <div id="errormessage" class="alert alert-danger text-center d-none" role="alert"></div>
-
-                    </form>
-                </div>
+            <div class="brand-name">
+                <strong>RISK<span>INTELLIGENCE</span></strong>
+                <small>ENTERPRISE MANAGEMENT PLATFORM</small>
             </div>
         </div>
-    </div>
-</body>
+
+        <!-- Main Hero Content -->
+        <div class="visual-content">
+
+            <div class="hero-label">
+                <span class="status-dot"></span>
+                INTELLIGENT RISK MANAGEMENT
+            </div>
+
+            <h1>
+                Understand Risk.<br />
+                <span>Control the Future.</span>
+            </h1>
+
+            <p class="hero-description">
+                Empower your organization with intelligent risk assessment,
+                compliance monitoring, audit management, and strategic
+                governance through one unified platform.
+            </p>
+
+            <!-- 3D OBJECT -->
+            <div class="three-d-scene">
+
+                <!-- Outer rotating ring -->
+                <div class="orbit orbit-one"></div>
+
+                <!-- Inner rotating ring -->
+                <div class="orbit orbit-two"></div>
+
+                <!-- Horizontal ring -->
+                <div class="orbit orbit-three"></div>
+
+                <!-- Floating particles -->
+                <div class="particle particle-one"></div>
+                <div class="particle particle-two"></div>
+                <div class="particle particle-three"></div>
+                <div class="particle particle-four"></div>
+
+                <!-- 3D Glass Cube -->
+                <div class="cube-container">
+
+                    <div class="cube">
+
+                        <div class="cube-face front">
+                            <div class="cube-icon">R</div>
+                        </div>
+
+                        <div class="cube-face back"></div>
+                        <div class="cube-face right"></div>
+                        <div class="cube-face left"></div>
+                        <div class="cube-face top"></div>
+                        <div class="cube-face bottom"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Center Glow -->
+                <div class="cube-glow"></div>
+
+            </div>
+
+            <!-- Feature Indicators -->
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <span class="feature-icon">01</span>
+                    <div>
+                        <strong>Risk Assessment</strong>
+                        <small>Identify and evaluate risks</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">02</span>
+                    <div>
+                        <strong>Compliance Monitoring</strong>
+                        <small>Maintain organizational standards</small>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">03</span>
+                    <div>
+                        <strong>Strategic Governance</strong>
+                        <small>Make informed decisions</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="visual-footer">
+            <span>© @DateTime.Now.Year Risk Management System</span>
+            <span>SECURE ENTERPRISE ENVIRONMENT</span>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT: LOGIN SECTION -->
+    <section class="auth-section">
+
+        <div class="auth-background-glow"></div>
+
+        <div class="auth-wrapper">
+
+            <!-- Mobile Brand -->
+            <div class="mobile-brand">
+                <div class="brand-symbol">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <strong>RISK INTELLIGENCE</strong>
+            </div>
+
+            <!-- Login Card -->
+            <div class="auth-card">
+
+                <div class="auth-top">
+
+                    <div class="security-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <path d="M12 2L20 5V11C20 16.2 16.6 20.5 12 22C7.4 20.5 4 16.2 4 11V5L12 2Z"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"
+                                  stroke-linejoin="round"/>
+
+                            <path d="M9 12L11 14L15 10"
+                                  stroke="currentColor"
+                                  stroke-width="1.8"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <div class="secure-label">
+                        <span class="status-dot"></span>
+                        SECURE AUTHENTICATION
+                    </div>
+
+                </div>
+
+                <div class="auth-heading">
+                    <h2>Welcome Back</h2>
+
+                    <p>
+                        Sign in to access your risk management workspace.
+                    </p>
+                </div>
+
+
+                <form id="loginForm" method="post" action="/login">
+
+                    @Html.AntiForgeryToken()
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+
+                                <circle cx="12" cy="8" r="4"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"/>
+
+                                <path d="M4 21C4 16.8 7.6 14 12 14C16.4 14 20 16.8 20 21"
+                                      stroke="currentColor"
+                                      stroke-width="1.6"
+                                      stroke-linecap="round"/>
+                            </svg>
+
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   placeholder="Enter your username"
+                                   autocomplete="username"
+                                   required />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <div class="password-label">
+                            <label for="password">Password</label>
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 xmlns="http://www.w3.org/2000/svg">
+
+                                <rect x="4" y="10"
+                                      width="16" height="11"
+                                      rx="2"
+                                      stroke="currentColor"
+                                      stroke-width="1.6"/>
+
+                                <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                                      stroke="currentColor"
+                                      stroke-width="1.6"
+                                      stroke-linecap="round"/>
+
+                            </svg>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required />
+
+                        </div>
+
+                        <small id="passwordError" class="field-error"></small>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+                    <button type="submit"
+                            id="loginBtn"
+                            class="login-button">
+
+                        <span>Sign In to Your Account</span>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <path d="M5 12H19M19 12L13 6M19 12L13 18"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"/>
+
+                        </svg>
+
+                    </button>
+
+
+                    <!-- Error Message -->
+                    <div id="errormessage"
+                         class="error-message d-none"
+                         role="alert">
+                    </div>
+
+                </form>
+
+
+                <!-- Security Information -->
+                <div class="security-notice">
+
+                    <div class="security-lock">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+
+                            <rect x="5" y="10"
+                                  width="14" height="11"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                            <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"
+                                  stroke="currentColor"
+                                  stroke-width="1.5"/>
+
+                        </svg>
+                    </div>
+
+                    <div>
+                        <strong>Protected Environment</strong>
+                        <small>Your access is secured and monitored.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bottom Information -->
+            <div class="auth-footer">
+                <span>RISK & COMPLIANCE MANAGEMENT</span>
+                <span>•</span>
+                <span>SECURE ACCESS</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
