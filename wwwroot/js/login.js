@@ -54,3 +54,43 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+/* =========================================
+   RANDOM ELECTRIC ENERGY EFFECT
+   3D Risk Logo
+========================================= */
+
+(() => {
+    const scene = document.querySelector(".three-d-scene");
+
+    if (!scene) return;
+
+    // Respect accessibility settings
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    let burstTimer;
+
+    function createElectricBurst() {
+        scene.classList.add("electric-burst");
+
+        // Short electrical burst
+        burstTimer = setTimeout(() => {
+            scene.classList.remove("electric-burst");
+        }, 350);
+    }
+
+    function scheduleNextBurst() {
+        // Random interval: 2.5 to 7 seconds
+        const delay = Math.random() * 4500 + 2500;
+
+        setTimeout(() => {
+            createElectricBurst();
+            scheduleNextBurst();
+        }, delay);
+    }
+
+    // Start random electrical activity
+    scheduleNextBurst();
+})();
