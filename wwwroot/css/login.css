@@ -1358,7 +1358,6 @@ body {
 }
 
 
-
 /* =========================================================
    31. RESPONSIVE - LAPTOP
 ========================================================= */
@@ -1508,6 +1507,88 @@ body {
 }
 
 
+
+
+/* =========================================================
+   36. ELECTRIC ENERGY ON THE ORBITAL RINGS
+   Keeps the original 3D ring transforms and rotation intact.
+========================================================= */
+
+.orbit {
+    overflow: visible;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    pointer-events: none;
+
+    /* A short, bright segment that travels around the ring */
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 292deg,
+        rgba(34, 211, 238, 0.12) 305deg,
+        rgba(34, 211, 238, 0.85) 318deg,
+        #ffffff 324deg,
+        #22d3ee 331deg,
+        rgba(12, 180, 158, 0.65) 340deg,
+        transparent 352deg 360deg
+    );
+
+    /* Keep the light on the ring outline rather than filling its center */
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 4px),
+        #000 calc(100% - 2px)
+    );
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 4px),
+        #000 calc(100% - 2px)
+    );
+
+    filter:
+        drop-shadow(0 0 3px rgba(34, 211, 238, 0.95))
+        drop-shadow(0 0 8px rgba(34, 211, 238, 0.65));
+
+    opacity: 0.85;
+    animation:
+        electricOrbit 3.8s linear infinite,
+        electricFlicker 2.7s steps(1, end) infinite;
+}
+
+.orbit-two::after {
+    animation-delay: -1.3s, -0.7s;
+}
+
+.orbit-three::after {
+    animation-delay: -2.5s, -1.6s;
+}
+
+@keyframes electricOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes electricFlicker {
+    0%, 14%, 18%, 52%, 56%, 100% {
+        opacity: 0.9;
+    }
+    15%, 17%, 53%, 55% {
+        opacity: 0.25;
+    }
+    70% {
+        opacity: 1;
+    }
+}
+
+
 /* =========================================================
    35. REDUCED MOTION
 ========================================================= */
@@ -1521,170 +1602,5 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
-    }
-}
-
-/* =========================================
-   ELECTRIC ENERGY EFFECT — 3D RISK LOGO
-   Add to the bottom of login.css
-========================================= */
-
-/* Scene glow reacts to electrical bursts */
-.three-d-scene {
-    position: relative;
-    isolation: isolate;
-}
-
-/* Cube energy glow */
-.cube-container {
-    position: relative;
-}
-
-/* Electric arc layers */
-.cube-container::before,
-.cube-container::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    opacity: 0;
-    z-index: 10;
-    inset: -45px;
-    border-radius: 50%;
-}
-
-/* Main electric arc */
-.cube-container::before {
-    background:
-        linear-gradient(125deg,
-            transparent 42%,
-            rgba(34, 211, 238, 0) 44%,
-            rgba(34, 211, 238, 0.95) 45%,
-            #ffffff 46%,
-            rgba(34, 211, 238, 0.8) 47%,
-            transparent 49%
-        );
-
-    filter: drop-shadow(0 0 8px #22d3ee);
-    clip-path: polygon(
-        55% 0%, 49% 20%, 60% 25%,
-        42% 48%, 54% 45%, 35% 72%,
-        48% 66%, 42% 100%, 65% 58%,
-        53% 61%, 70% 33%, 59% 38%
-    );
-}
-
-/* Secondary electric spark */
-.cube-container::after {
-    background:
-        linear-gradient(45deg,
-            transparent 45%,
-            #22d3ee 47%,
-            white 48%,
-            #22d3ee 49%,
-            transparent 51%
-        );
-
-    filter: drop-shadow(0 0 12px #22d3ee);
-    clip-path: polygon(
-        10% 30%, 35% 42%, 25% 48%,
-        48% 65%, 38% 61%, 70% 90%,
-        57% 65%, 66% 70%, 42% 42%,
-        50% 48%, 10% 30%
-    );
-}
-
-/* Electrical burst */
-.three-d-scene.electric-burst .cube-container::before {
-    animation: electricArcOne 0.22s ease-out forwards;
-}
-
-.three-d-scene.electric-burst .cube-container::after {
-    animation: electricArcTwo 0.30s ease-out forwards;
-}
-
-/* Cube power surge */
-.three-d-scene.electric-burst .cube {
-    filter:
-        drop-shadow(0 0 12px rgba(34, 211, 238, 0.75))
-        drop-shadow(0 0 28px rgba(12, 180, 158, 0.5));
-}
-
-/* Brighten R and cube surfaces */
-.three-d-scene.electric-burst .cube-face {
-    box-shadow:
-        inset 0 0 35px rgba(34, 211, 238, 0.35),
-        0 0 24px rgba(34, 211, 238, 0.4);
-}
-
-/* Orbital ring energy pulse */
-.three-d-scene.electric-burst .orbit-one,
-.three-d-scene.electric-burst .orbit-two,
-.three-d-scene.electric-burst .orbit-three {
-    filter:
-        brightness(2.5)
-        drop-shadow(0 0 12px rgba(34, 211, 238, 0.9));
-
-    transition: filter 0.15s ease;
-}
-
-/* Scene ambient power surge */
-.three-d-scene.electric-burst {
-    filter: brightness(1.12);
-}
-
-/* Arc animation */
-@keyframes electricArcOne {
-    0% {
-        opacity: 0;
-        transform: scale(0.75) rotate(-15deg);
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    40% {
-        opacity: 0.35;
-    }
-
-    65% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: scale(1.12) rotate(10deg);
-    }
-}
-
-@keyframes electricArcTwo {
-    0% {
-        opacity: 0;
-        transform: scale(0.8) rotate(20deg);
-    }
-
-    25% {
-        opacity: 0.95;
-    }
-
-    55% {
-        opacity: 0.15;
-    }
-
-    100% {
-        opacity: 0;
-        transform: scale(1.15) rotate(-12deg);
-    }
-}
-
-/* Respect reduced-motion settings */
-@media (prefers-reduced-motion: reduce) {
-    .cube-container::before,
-    .cube-container::after {
-        animation: none !important;
-    }
-
-    .three-d-scene.electric-burst {
-        filter: none;
     }
 }
