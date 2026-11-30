@@ -410,10 +410,10 @@ form.addEventListener("submit", async function (e) {
     modalIcon.innerHTML =
       '<i class="bi bi-check-circle-fill text-success" style="font-size:60px;"></i>';
 
-    modalTitle.textContent = "Success";
+    modalTitle.textContent = "Submission Successful!";
     messageBox.innerHTML = `
     <p class="text-success fw-bold">
-        Record Created Successfully!
+        Thank you for your cooperation and commitment to strengthening the Bank's risk management
     </p>
 
     <div class="alert alert-info mt-2">
