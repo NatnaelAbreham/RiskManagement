@@ -16,24 +16,24 @@
 @model RiskManagement.Models.MergeDB
 
 
-<div class="card shadow-lg p-4">
-    <div class="card-header bg-transparent border-0 py-3">
-        <div class="d-flex justify-content-between align-items-center">
-            <h4 class="fw-bold mb-0">
-                <i class="bi bi-shield-check text-success me-2"></i>
-                Risk Records
-            </h4>
+<div class="risk-panel">
+
+    <div class="risk-panel-header">
+        <div class="risk-panel-title">
+            <i class="bi bi-shield-check"></i>
+            <h4>Risk Records</h4>
         </div>
     </div>
-    <div class="table-responsive">
+
+    <div class="risk-panel-body">
 
         @{
             var rejectedUsers = Model.UserData?.Where(u => u.Status == "rejected").ToList();
         }
         @if (rejectedUsers != null && rejectedUsers.Any())
         {
-           <table class="table table-hover table-bordered text-center align-middle" id="dataTable">
-                  <thead>
+            <table class="table table-hover table-bordered text-center align-middle" id="dataTable">
+                <thead>
                     <tr>
                         <th>Risk ID</th>
 
@@ -149,7 +149,7 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-top-safe">
         <div class="modal-content">
 
-             <!-- Header -->
+            <!-- Header -->
             <div class="modal-header risk-edit-header">
 
                 <div class="risk-edit-title">
@@ -187,21 +187,21 @@
     </div>
 </div>
 
- <!-- Reason Modal -->
- <div class="modal fade" id="reasonModal" tabindex="-1" aria-labelledby="reasonModalLabel" aria-hidden="true">
-     <div class="modal-dialog">
-         <div class="modal-content">
-             <div class="modal-header">
-                 <h5 class="modal-title" id="reasonModalLabel">Rejection Reason</h5>
-                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-             </div>
-             <div class="modal-body" id="reasonModalBody">
-                 <!-- Reason text will be inserted here -->
-             </div>
-             <div class="modal-footer">
-                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-             </div>
-         </div>
-     </div>
- </div>
+<!-- Reason Modal -->
+<div class="modal fade" id="reasonModal" tabindex="-1" aria-labelledby="reasonModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reasonModalLabel">Rejection Reason</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="reasonModalBody">
+                <!-- Reason text will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
       
