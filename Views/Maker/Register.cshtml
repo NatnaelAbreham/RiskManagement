@@ -5,342 +5,345 @@
 
 @section Styles {
     <link href="~/css/register.css" rel="stylesheet" />
-     @* <link href="~/css/successmodal.css" rel="stylesheet" /> *@
+    @* <link href="~/css/successmodal.css" rel="stylesheet" /> *@
 }
 
 @section Scripts {
-     <script src="~/js/riskcontent.js"></script>
-    <script src="~/js/riskregistration.js"></script>  
+    <script src="~/js/riskcontent.js"></script>
+    <script src="~/js/riskregistration.js"></script>
 }
 
-<div class="card border-0 shadow-sm p-4">
 
-    <!-- ========== PAGE HEADER ========== -->
-    <div class="page-header">
+<div class="risk-panel">
+
+    <div class="risk-panel-header">
         <h2>
             <i class="bi bi-card-checklist" style="color: var(--primary);"></i>
             Risk Registration
-            <span class="badge">New</span>
+           @*  <span class="badge">New</span> *@
         </h2>
-        <p>
+       @*  <p>
             Register and document Bussiness units for comprehensive assessment, monitoring, and mitigation planning.
-        </p>
+        </p> *@
     </div>
 
-    <form id="createRiskForm">
+    <div class="risk-panel-body">
 
-        <div class="p-4">
 
-            <div class="row g-4">
+        <form id="createRiskForm">
 
-                <!-- ============================================================ -->
-                <!-- SECTION 1: RISK INFORMATION                                   -->
-                <!-- ============================================================ -->
+            <div class="p-4">
 
-                <div class="col-lg-3 col-md-6">
-                    <label class="form-label required-field" for="RiskDate">
-                        <i class="bi bi-calendar3" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Risk Date
-                        <span class="text-danger">*</span>
-                    </label>
-                    <input type="date" class="form-control modern-input" id="RiskDate" name="RiskDate" required />
-                </div>
-                <div class="col-lg-3 col-md-6">
+                <div class="row g-4">
 
-                    <label for="IdentifiedRisk" class="form-label">
-                        <i class="bi bi-shield-check me-1 text-muted"></i>
-                        Bussiness unit
-                        <span class="text-danger">*</span>
-                    </label>
+                    <!-- ============================================================ -->
+                    <!-- SECTION 1: RISK INFORMATION                                   -->
+                    <!-- ============================================================ -->
 
-                    <select id="IdentifiedRisk" name="IdentifiedRisk" class="form-select" required>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label required-field" for="RiskDate">
+                            <i class="bi bi-calendar3" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Risk Date
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control modern-input" id="RiskDate" name="RiskDate" required />
+                    </div>
+                    <div class="col-lg-3 col-md-6">
 
-                        <option value="">Choose an Bussiness unit...</option>
+                        <label for="IdentifiedRisk" class="form-label">
+                            <i class="bi bi-shield-check me-1 text-muted"></i>
+                            Bussiness unit
+                            <span class="text-danger">*</span>
+                        </label>
 
-                    </select>
+                        <select id="IdentifiedRisk" name="IdentifiedRisk" class="form-select" required>
 
-                    <div class="form-text">
-                        Select the business area where the risk was identified.
+                            <option value="">Choose an Bussiness unit...</option>
+
+                        </select>
+
+                        <div class="form-text">
+                            Select the business area where the risk was identified.
+                        </div>
+
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="SourceOfRisk" class="form-label">
+                            <i class="bi bi-diagram-3 me-1 text-muted"></i>
+                            Cause / Source of Risk
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select id="SourceOfRisk" name="SourceOfRisk" class="form-select" required>
+
+                            <option value="">
+                                Choose the source of risk...
+                            </option>
+
+                        </select>
+
+                        <div class="form-text">
+                            Select the primary source from which the Bussiness unit originates.
+                        </div>
+
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-folder" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Risk Category
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select id="RiskCategory" class="form-select form-select">
+
+                            <option value="">Select Category</option>
+
+                        </select>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Sub Category
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select id="RiskSubCategory" class="form-select form-select" required disabled>
+
+                            <option value="">Select Sub Category</option>
+
+                        </select>
+
+                    </div>
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Risk Event
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select id="RiskEvent" class="form-select form-select" required disabled>
+
+                            <option value="">
+                                Select Risk Event
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <div class="col-12">
+
+                        <label class="form-label fw-semibold">
+                            Risk Description
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <textarea class="form-control" rows="6" id="RiskDescription"
+                                  placeholder="Describe the Bussiness unit..."></textarea>
+
                     </div>
 
-                </div>
-                <div class="col-lg-3 col-md-6">
+                    <!-- ============================================================ -->
+                    <!-- SECTION 2: RISK ASSESSMENT                                   -->
+                    <!-- ============================================================ -->
 
-                    <label for="SourceOfRisk" class="form-label">
-                        <i class="bi bi-diagram-3 me-1 text-muted"></i>
-                        Cause / Source of Risk
-                        <span class="text-danger">*</span>
-                    </label>
+                    <div class="col-lg-3 col-md-6">
 
-                    <select id="SourceOfRisk" name="SourceOfRisk" class="form-select" required>
+                        <label class="form-label required-field" for="Effect">
+                            <i class="bi bi-bullseye" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Effect
+                            <span class="text-danger">*</span>
+                        </label>
 
-                        <option value="">
-                            Choose the source of risk...
-                        </option>
+                        <select class="form-select modern-input" id="Effect" name="Effect" required>
 
-                    </select>
+                            <option value="">
+                                Select Effect
+                            </option>
 
-                    <div class="form-text">
-                        Select the primary source from which the Bussiness unit originates.
+                        </select>
+
+                        <div class="form-text">
+                            Select the potential impact area of the risk.
+                        </div>
+
                     </div>
+                    <div class="col-lg-3 col-md-6">
 
-                </div>
-                <div class="col-lg-3 col-md-6">
-                    <label class="form-label fw-semibold">
-                        <i class="bi bi-folder" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Risk Category
-                        <span class="text-danger">*</span>
-                    </label>
+                        <label class="form-label required-field" for="Probability">
 
-                    <select id="RiskCategory" class="form-select form-select">
+                            <i class="bi bi-percent" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Probability
+                            <span class="text-danger">*</span>
 
-                        <option value="">Select Category</option>
+                        </label>
 
-                    </select>
 
-                </div>
-                <div class="col-md-6">
+                        <select class="form-select modern-input" id="Probability" name="Probability" required>
 
-                    <label class="form-label fw-semibold">
-                        Sub Category
-                        <span class="text-danger">*</span>
-                    </label>
+                            <option value="">
+                                Select Probability
+                            </option>
 
-                    <select id="RiskSubCategory" class="form-select form-select" required disabled>
+                        </select>
 
-                        <option value="">Select Sub Category</option>
-
-                    </select>
-
-                </div>
-                <div class="col-md-6">
-
-                    <label class="form-label fw-semibold">
-                        Risk Event
-                        <span class="text-danger">*</span>
-                    </label>
-
-                    <select id="RiskEvent" class="form-select form-select" required disabled>
-
-                        <option value="">
-                            Select Risk Event
-                        </option>
-
-                    </select>
-
-                </div>
-                <div class="col-12">
-
-                    <label class="form-label fw-semibold">
-                        Risk Description
-                        <span class="text-danger">*</span>
-                    </label>
-
-                    <textarea class="form-control" rows="6" id="RiskDescription"
-                              placeholder="Describe the Bussiness unit..."></textarea>
-
-                </div>
-
-                <!-- ============================================================ -->
-                <!-- SECTION 2: RISK ASSESSMENT                                   -->
-                <!-- ============================================================ -->
-
-                <div class="col-lg-3 col-md-6">
-
-                    <label class="form-label required-field" for="Effect">
-                        <i class="bi bi-bullseye" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Effect
-                        <span class="text-danger">*</span>
-                    </label>
-
-                    <select class="form-select modern-input" id="Effect" name="Effect" required>
-
-                        <option value="">
-                            Select Effect
-                        </option>
-
-                    </select>
-
-                    <div class="form-text">
-                        Select the potential impact area of the risk.
                     </div>
+                    <div class="col-lg-3 col-md-6">
 
-                </div>
-                <div class="col-lg-3 col-md-6">
+                        <label class="form-label required-field" for="ImpactLevel">
 
-                    <label class="form-label required-field" for="Probability">
+                            <i class="bi bi-graph-up-arrow me-1 text-muted"></i>
 
-                        <i class="bi bi-percent" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Probability
-                        <span class="text-danger">*</span>
+                            Impact Level
+                            <span class="text-danger">*</span>
 
-                    </label>
+                        </label>
 
+                        <select class="form-select modern-input" id="ImpactLevel" name="ImpactLevel" required>
 
-                    <select class="form-select modern-input" id="Probability" name="Probability" required>
+                            <option value="">
+                                Select Impact
+                            </option>
 
-                        <option value="">
-                            Select Probability
-                        </option>
+                        </select>
 
-                    </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
 
-                </div>
-                <div class="col-lg-3 col-md-6">
+                        <label class="form-label required-field" for="MitigationRating">
 
-                    <label class="form-label required-field" for="ImpactLevel">
+                            <!-- Shield (best for mitigation/security) -->
+                            <i class="bi bi-shield-check me-1 text-muted"></i>
+                            Mitigation Rating
+                            <span class="text-danger">*</span>
 
-                        <i class="bi bi-graph-up-arrow me-1 text-muted"></i>
+                        </label>
 
-                        Impact Level
-                        <span class="text-danger">*</span>
+                        <select class="form-select modern-input" id="MitigationRating" name="MitigationRating" required>
 
-                    </label>
+                            <option value="">
+                                Select Rating
+                            </option>
 
-                    <select class="form-select modern-input" id="ImpactLevel" name="ImpactLevel" required>
+                        </select>
 
-                        <option value="">
-                            Select Impact
-                        </option>
-
-                    </select>
-
-                </div>
-                <div class="col-lg-3 col-md-6">
-
-                    <label class="form-label required-field" for="MitigationRating">
-
-                        <!-- Shield (best for mitigation/security) -->
-                        <i class="bi bi-shield-check me-1 text-muted"></i>
-                        Mitigation Rating
-                        <span class="text-danger">*</span>
-
-                    </label>
-
-                    <select class="form-select modern-input" id="MitigationRating" name="MitigationRating" required>
-
-                        <option value="">
-                            Select Rating
-                        </option>
-
-                    </select>
-
-                </div>
+                    </div>
 
                
-                <!-- ============================================================ -->
-                <!-- SECTION 3: RISK ASSESSMENT                                   -->
-                <!-- ============================================================ -->
-
-                <div class="col-lg-6">
-
-                    <label class="form-label">
-                        <i class="bi bi-speedometer2 me-1 text-muted"></i>
-                        Inherent Risk Rating
-                    </label>
-
-                    <div id="RiskRatingBadge" class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
-                        Select Probability & Impact
-                    </div>
-
-                </div>
-                <div class="col-lg-6">
-
-                    <label class="form-label">
-                        <i class="bi bi-shield-check me-1 text-muted"></i>
-                        Residual Risk Level
-                    </label>
-
-                    <div id="ResidualRiskBadge" class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
-
-                        Select Mitigation Rating
-
-                    </div>
-
-                </div>
-
-
-
-                <div id="recommendationSection" class="row g-4 d-none">
+                    <!-- ============================================================ -->
+                    <!-- SECTION 3: RISK ASSESSMENT                                   -->
+                    <!-- ============================================================ -->
 
                     <div class="col-lg-6">
-                        <label class="form-label required-field" for="Recommendation">
-                            <i class="bi bi-lightbulb me-1 text-muted"></i>
-                            Recommendation
+
+                        <label class="form-label">
+                            <i class="bi bi-speedometer2 me-1 text-muted"></i>
+                            Inherent Risk Rating
                         </label>
 
-                        <textarea class="form-control modern-input" id="Recommendation" name="Recommendation"
-                                  placeholder="Provide recommended actions..."></textarea>
-                    </div>
+                        <div id="RiskRatingBadge" class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
+                            Select Probability & Impact
+                        </div>
 
-                    <div class="col-lg-4 col-md-6">
-                        <label class="form-label required-field" for="MitigationPlannedDate">
-                            <i class="bi bi-calendar-check me-1 text-muted"></i>
-                            Mitigation Planned Date
+                    </div>
+                    <div class="col-lg-6">
+
+                        <label class="form-label">
+                            <i class="bi bi-shield-check me-1 text-muted"></i>
+                            Residual Risk Level
                         </label>
 
-                        <input type="date" class="form-control modern-input" id="MitigationPlannedDate"
-                               name="MitigationPlannedDate">
+                        <div id="ResidualRiskBadge" class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
+
+                            Select Mitigation Rating
+
+                        </div>
+
                     </div>
 
-                </div>
-                <div class="col-12">
-                    <label class="form-label required-field" for="ExistingMitigation">
-                        <i class="fas fa-check-circle" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Existing Risk Mitigation
-                        <span class="text-danger">*</span>
-                    </label>
-                    <textarea class="form-control modern-input" id="ExistingMitigation" name="ExistingMitigation"
-                              placeholder="Describe all existing controls, safeguards, and mitigation measures currently in place…"
-                              required></textarea>
-                    <span class="field-helper">Include both preventive and detective controls.</span>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label required-field" for="RiskOwner">
-                        <i class="fas fa-user" style="color: var(--gray-400); margin-right: 4px;"></i>
-                        Risk Owner
-                        <span class="text-danger">*</span>
-                    </label>
-                    <input type="text" class="form-control modern-input" id="RiskOwner" name="RiskOwner"
-                           placeholder="Full name or role" required />
-                    <span class="form-text">Person responsible for managing this risk</span>
-                </div>
-                <div class="col-md-6">
 
-                    <label class="form-label" for="RiskAttachment">
-                        <i class="bi bi-paperclip me-1 text-muted"></i>
-                        Risk Attachment
-                    </label>
 
-                    <input type="file" class="form-control modern-input" id="RiskAttachment" name="RiskAttachment"
-                           accept=".pdf,.png,.jpg,.jpeg" />
-                             @* <input type="file" class="form-control modern-input" id="RiskAttachment" name="RiskAttachment"
+                    <div id="recommendationSection" class="row g-4 d-none">
+
+                        <div class="col-lg-6">
+                            <label class="form-label required-field" for="Recommendation">
+                                <i class="bi bi-lightbulb me-1 text-muted"></i>
+                                Recommendation
+                            </label>
+
+                            <textarea class="form-control modern-input" id="Recommendation" name="Recommendation"
+                                      placeholder="Provide recommended actions..."></textarea>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6">
+                            <label class="form-label required-field" for="MitigationPlannedDate">
+                                <i class="bi bi-calendar-check me-1 text-muted"></i>
+                                Mitigation Planned Date
+                            </label>
+
+                            <input type="date" class="form-control modern-input" id="MitigationPlannedDate"
+                                   name="MitigationPlannedDate">
+                        </div>
+
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label required-field" for="ExistingMitigation">
+                            <i class="fas fa-check-circle" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Existing Risk Mitigation
+                            <span class="text-danger">*</span>
+                        </label>
+                        <textarea class="form-control modern-input" id="ExistingMitigation" name="ExistingMitigation"
+                                  placeholder="Describe all existing controls, safeguards, and mitigation measures currently in place…"
+                                  required></textarea>
+                        <span class="field-helper">Include both preventive and detective controls.</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label required-field" for="RiskOwner">
+                            <i class="fas fa-user" style="color: var(--gray-400); margin-right: 4px;"></i>
+                            Risk Owner
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" class="form-control modern-input" id="RiskOwner" name="RiskOwner"
+                               placeholder="Full name or role" required />
+                        <span class="form-text">Person responsible for managing this risk</span>
+                    </div>
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="RiskAttachment">
+                            <i class="bi bi-paperclip me-1 text-muted"></i>
+                            Risk Attachment
+                        </label>
+
+                        <input type="file" class="form-control modern-input" id="RiskAttachment" name="RiskAttachment"
+                               accept=".pdf,.png,.jpg,.jpeg" />
+                        @* <input type="file" class="form-control modern-input" id="RiskAttachment" name="RiskAttachment"
                            accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" /> *@
-                    <span class="form-text">
-                        Optional: Attach supporting documents, evidence, or related files.
-                    </span>
+                        <span class="form-text">
+                            Optional: Attach supporting documents, evidence, or related files.
+                        </span>
+
+                    </div>
 
                 </div>
 
             </div>
+            <input type="hidden" id="InherentRiskRating" name="InherentRiskRating">
+            <input type="hidden" id="ResidualRiskLevel" name="ResidualRiskLevel">
 
-        </div>
-        <input type="hidden" id="InherentRiskRating" name="InherentRiskRating">
-        <input type="hidden" id="ResidualRiskLevel" name="ResidualRiskLevel">
+            <div class="wizard-footer">
 
-        <div class="wizard-footer">
-
-            <button type="reset" class="btn btn-outline-secondary" id="clearFormBtn">
-                <i class="bi bi-arrow-counterclockwise me-2"></i>Clear Form
-            </button>
-            <button type="submit" class="btn btn-success" id="submitRiskBtn">
-                <i class="bi bi-floppy me-2"></i>Register Risk
-            </button>
-        </div>
+                <button type="reset" class="btn btn-outline-secondary" id="clearFormBtn">
+                    <i class="bi bi-arrow-counterclockwise me-2"></i>Clear Form
+                </button>
+                <button type="submit" class="btn btn-success" id="submitRiskBtn">
+                    <i class="bi bi-floppy me-2"></i>Register Risk
+                </button>
+            </div>
 
    
-    </form>
-
+        </form>
+    </div>
 </div>
 
 <!-- Response Modal -->
