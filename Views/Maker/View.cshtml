@@ -14,17 +14,19 @@
 }
 @model List<RiskManagement.Models.RiskRegistration>
 
+<div class="risk-panel">
 
-<div class="card shadow-lg p-4">
-    <div class="card-header bg-transparent border-0 py-3">
-        <div class="d-flex justify-content-between align-items-center">
+    <div class="risk-panel-header">
+        <div class="risk-panel-title">
             <h4 class="fw-bold mb-0">
                 <i class="bi bi-shield-check text-success me-2"></i>
                 Risk Records
             </h4>
         </div>
     </div>
-    <div class="table-responsive">
+
+    <div class="risk-panel-body">
+
 
         @if (Model != null && Model.Any())
         {
@@ -41,7 +43,7 @@
                         <!-- Section 2: Risk Assessment -->
                       
                         <!-- Section 3: Mitigation & Controls -->
-                        <th>Existing Risk Mitigation</th>
+                       @*  <th>Existing Risk Mitigation</th> *@
                         <th>Mitigation Rating</th>
 
                         <!-- Section 4: Ownership & Planning -->
@@ -72,7 +74,7 @@
                                 <td>@user.RiskCategory</td>
 
                                 <!-- Section 3: Mitigation & Controls -->
-                                <td>@user.ExistingRiskMitigation</td>
+                                @* <td>@user.ExistingRiskMitigation</td> *@
                                 <td>@user.MitigationRating</td>
 
                                 <!-- Section 4: Ownership & Planning -->

@@ -1,128 +1,379 @@
 /* =========================================================
-   RISK TABLE - LIGHT / DARK MODE
+   RISK INTELLIGENCE
+   PREMIUM GLASS TABLE — LIGHT / DARK MODE
 ========================================================= */
 
 #dataTable {
     width: 100%;
     margin-bottom: 0;
 
-    color: var(--text-primary);
-    background-color: var(--bg-surface);
+    border-collapse: separate;
+    border-spacing: 0;
 
-    border-color: var(--border);
+    color: var(--text-primary);
+    background: transparent !important;
+
+    border-color: transparent !important;
+
+    font-size: 0.88rem;
 }
 
 
 /* =========================================================
-   TABLE HEADER
+   GLASS TABLE HEADER
 ========================================================= */
 
 #dataTable thead {
-    background: var(--bg-surface-2) !important;
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        rgba(12, 180, 158, 0.12),
+        rgba(0, 220, 255, 0.045),
+        var(--bg-surface-2)
+    ) !important;
 
     color: var(--text-primary) !important;
 }
 
 #dataTable thead th {
-    background: var(--bg-surface-2) !important;
+    background: linear-gradient(
+        135deg,
+        rgba(12, 180, 158, 0.09),
+        rgba(0, 220, 255, 0.045)
+    ) !important;
 
     color: var(--text-primary) !important;
 
-    border-color: var(--border) !important;
+    border-top: 1px solid rgba(0, 220, 255, 0.16) !important;
+    border-bottom: 1px solid rgba(0, 220, 255, 0.22) !important;
+    border-left: 1px solid rgba(148, 163, 184, 0.07) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.07) !important;
 
     font-weight: 600;
+    font-size: 0.79rem;
 
-    padding: 13px 12px;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+
+    padding: 16px 14px;
 
     white-space: nowrap;
+    vertical-align: middle;
+
+    transition: all 0.3s ease;
+}
+
+/* Header text subtle emphasis */
+#dataTable thead th:hover {
+    background: rgba(12, 180, 158, 0.13) !important;
+    color: #35d9c0 !important;
+}
+
+/* Header top light reflection */
+#dataTable thead th {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
 
 /* =========================================================
-   TABLE BODY
+   TABLE BODY — GLASS SURFACE
 ========================================================= */
 
 #dataTable tbody {
-    background-color: var(--bg-surface) !important;
-
+    background: transparent !important;
     color: var(--text-primary) !important;
 }
 
 #dataTable tbody tr {
-    background-color: var(--bg-surface) !important;
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.012) !important;
 
     color: var(--text-primary) !important;
 
-    border-color: var(--border) !important;
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
 
-    transition: var(--transition);
+    border-color: transparent !important;
 }
 
-#dataTable tbody td {
-    background-color: transparent !important;
+/* Alternating rows for visual rhythm */
+#dataTable tbody tr:nth-child(even) {
+    background: rgba(0, 220, 255, 0.025) !important;
+}
 
-    color: var(--text-primary) !important;
-
-    border-color: var(--border) !important;
-
-    padding: 12px;
+#dataTable tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.012) !important;
 }
 
 
 /* =========================================================
-   HOVER
+   TABLE CELLS
+========================================================= */
+
+#dataTable tbody td {
+    background: transparent !important;
+
+    color: var(--text-primary) !important;
+
+    border-top: 1px solid rgba(148, 163, 184, 0.075) !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.075) !important;
+    border-left: 1px solid rgba(148, 163, 184, 0.035) !important;
+    border-right: 1px solid rgba(148, 163, 184, 0.035) !important;
+
+    padding: 14px 13px;
+
+    vertical-align: middle;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   ROW HOVER — LUMINOUS GLASS EFFECT
 ========================================================= */
 
 #dataTable.table-hover tbody tr:hover {
-    background-color: var(--bg-hover) !important;
+    background: linear-gradient(
+        90deg,
+        rgba(12, 180, 158, 0.10),
+        rgba(0, 220, 255, 0.045),
+        rgba(12, 180, 158, 0.025)
+    ) !important;
 
     color: var(--text-primary) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(12, 180, 158, 0.85),
+        inset 0 1px 0 rgba(0, 220, 255, 0.08),
+        inset 0 -1px 0 rgba(0, 220, 255, 0.08);
+}
+
+/* Hover cells */
+#dataTable.table-hover tbody tr:hover td {
+    background: transparent !important;
+
+    color: var(--text-primary) !important;
+
+    border-top-color: rgba(12, 180, 158, 0.14) !important;
+    border-bottom-color: rgba(12, 180, 158, 0.14) !important;
 }
 
 
 /* =========================================================
-   TABLE BORDER
+   SUBTLE HOVER TEXT
+========================================================= */
+
+#dataTable tbody tr:hover td {
+    transition-delay: 0s;
+}
+
+
+/* =========================================================
+   TABLE BORDERS
 ========================================================= */
 
 #dataTable.table-bordered > :not(caption) > * > * {
-    border-color: var(--border) !important;
+    border-color: rgba(148, 163, 184, 0.075) !important;
 }
 
 
 /* =========================================================
-   TABLE RESPONSIVE AREA
+   FIRST & LAST COLUMN EDGE REFINEMENT
+========================================================= */
+
+#dataTable thead th:first-child,
+#dataTable tbody td:first-child {
+    border-left-color: rgba(12, 180, 158, 0.10) !important;
+}
+
+#dataTable thead th:last-child,
+#dataTable tbody td:last-child {
+    border-right-color: rgba(12, 180, 158, 0.10) !important;
+}
+
+
+/* =========================================================
+   TABLE RESPONSIVE WRAPPER
 ========================================================= */
 
 .table-responsive {
     border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.012);
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(12, 180, 158, 0.35) transparent;
+}
+
+/* Horizontal scrollbar */
+.table-responsive::-webkit-scrollbar {
+    height: 7px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: rgba(12, 180, 158, 0.28);
+    border-radius: 20px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: rgba(12, 180, 158, 0.55);
 }
 
 
 /* =========================================================
-   LIGHT MODE
+   ACTION BUTTONS — MATCH GLASS TABLE
 ========================================================= */
 
-:root:not(.dark) #dataTable {
-    background-color: var(--bg-surface);
+#dataTable .reason-btn,
+#dataTable .edit-btn {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+#dataTable .reason-btn:hover,
+#dataTable .edit-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 15px rgba(12, 180, 158, 0.12),
+        0 0 10px rgba(0, 220, 255, 0.06);
+}
+
+#dataTable .reason-btn:active,
+#dataTable .edit-btn:active {
+    transform: scale(0.95);
 }
 
 
 /* =========================================================
-   DARK MODE
+   LIGHT MODE — FROSTED GLASS
 ========================================================= */
 
-.dark #dataTable {
-    background-color: var(--bg-surface);
+body.light-mode #dataTable {
+    color: var(--text-primary);
+    background: transparent !important;
 }
 
-.dark #dataTable thead th {
-    background-color: var(--bg-surface-2) !important;
+
+/* Light header */
+body.light-mode #dataTable thead th {
+    background: linear-gradient(
+        135deg,
+        rgba(12, 180, 158, 0.075),
+        rgba(0, 220, 255, 0.035),
+        rgba(255, 255, 255, 0.85)
+    ) !important;
 
     color: var(--text-primary) !important;
+
+    border-top-color: rgba(12, 180, 158, 0.13) !important;
+    border-bottom-color: rgba(12, 180, 158, 0.20) !important;
+    border-left-color: rgba(15, 23, 42, 0.045) !important;
+    border-right-color: rgba(15, 23, 42, 0.045) !important;
 }
 
-.dark #dataTable tbody td {
-    background-color: var(--bg-surface) !important;
+/* Light header hover */
+body.light-mode #dataTable thead th:hover {
+    background: rgba(12, 180, 158, 0.11) !important;
+    color: #087f70 !important;
+}
 
+
+/* Light alternating rows */
+body.light-mode #dataTable tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+
+body.light-mode #dataTable tbody tr:nth-child(even) {
+    background: rgba(12, 180, 158, 0.025) !important;
+}
+
+
+/* Light cells */
+body.light-mode #dataTable tbody td {
     color: var(--text-primary) !important;
+
+    border-top-color: rgba(15, 23, 42, 0.055) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.055) !important;
+    border-left-color: rgba(15, 23, 42, 0.025) !important;
+    border-right-color: rgba(15, 23, 42, 0.025) !important;
+}
+
+
+/* Light hover */
+body.light-mode #dataTable.table-hover tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(12, 180, 158, 0.095),
+        rgba(0, 220, 255, 0.04),
+        rgba(12, 180, 158, 0.02)
+    ) !important;
+
+    box-shadow:
+        inset 3px 0 0 rgba(12, 180, 158, 0.70),
+        inset 0 1px 0 rgba(12, 180, 158, 0.08),
+        inset 0 -1px 0 rgba(12, 180, 158, 0.08);
+}
+
+body.light-mode #dataTable.table-hover tbody tr:hover td {
+    background: transparent !important;
+
+    border-top-color: rgba(12, 180, 158, 0.12) !important;
+    border-bottom-color: rgba(12, 180, 158, 0.12) !important;
+}
+
+
+/* Light table border */
+body.light-mode #dataTable.table-bordered > :not(caption) > * > * {
+    border-color: rgba(15, 23, 42, 0.055) !important;
+}
+
+
+/* Light wrapper */
+body.light-mode .table-responsive {
+    background: rgba(255, 255, 255, 0.28);
+
+    scrollbar-color: rgba(12, 180, 158, 0.32) transparent;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    #dataTable tbody tr,
+    #dataTable tbody td,
+    #dataTable thead th,
+    #dataTable .reason-btn,
+    #dataTable .edit-btn {
+        transition: none !important;
+    }
+
+    #dataTable .reason-btn:hover,
+    #dataTable .edit-btn:hover {
+        transform: none !important;
+    }
 }

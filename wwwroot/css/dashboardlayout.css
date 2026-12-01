@@ -11,7 +11,7 @@
 
 html,
 body {
-    height: 100%;
+    min-height: 100%;
     margin: 0;
     padding: 0;
 }
@@ -32,17 +32,16 @@ body {
     --sidebar-text: #cbd5e1;
     --sidebar-muted: #8494a8;
 
-    width: 260px;
-    height: 100vh;
-    height: 100dvh;
-
     position: fixed;
     top: 0;
     left: 0;
 
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+
     isolation: isolate;
 
-    /* Scroll only when content exceeds available height */
     overflow-x: hidden;
     overflow-y: auto;
 
@@ -57,22 +56,19 @@ body {
 
     z-index: 1000;
 
-    /* Prevent unnecessary scrollbar space */
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
 }
 
 
 /* =========================================================
-   3. ANIMATED CYAN MESH BACKGROUND
+   3. ANIMATED SIDEBAR MESH
 ========================================================= */
 
 .sidebar::before {
     content: "";
 
     position: absolute;
-
-    /* Keep mesh within sidebar boundaries */
     inset: 0;
 
     z-index: -1;
@@ -104,12 +100,13 @@ body {
 
     background-size: 180% 180%;
 
-    animation: sidebarMeshFlow 18s ease-in-out infinite alternate;
+    animation:
+        sidebarMeshFlow 18s ease-in-out infinite alternate;
 }
 
 
 /* =========================================================
-   4. SUBTLE GRID TEXTURE
+   4. SIDEBAR GRID TEXTURE
 ========================================================= */
 
 .sidebar::after {
@@ -138,6 +135,10 @@ body {
 }
 
 
+/* =========================================================
+   5. SIDEBAR ANIMATION
+========================================================= */
+
 @keyframes sidebarMeshFlow {
     0% {
         background-position: 0% 0%;
@@ -157,7 +158,7 @@ body {
 
 
 /* =========================================================
-   5. SIDEBAR CONTENT LAYER
+   6. SIDEBAR CONTENT LAYER
 ========================================================= */
 
 .sidebar > * {
@@ -167,16 +168,17 @@ body {
 
 
 /* =========================================================
-   6. LOGO SECTION
+   7. LOGO
 ========================================================= */
 
 .logo {
+    position: relative;
+
     height: 70px;
+    padding: 0 25px;
 
     display: flex;
     align-items: center;
-
-    padding: 0 25px;
 
     font-size: 21px;
     font-weight: 750;
@@ -185,8 +187,6 @@ body {
     color: #f1f5f9;
 
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-
-    position: relative;
 }
 
 .logo::after {
@@ -201,17 +201,19 @@ body {
 
     background: linear-gradient(
         90deg,
-        var(--sidebar-cyan),
-        var(--sidebar-primary),
+        #00dcff,
+        #0cb49e,
         transparent
     );
 
     box-shadow: 0 0 12px rgba(0, 220, 255, 0.45);
+
+    pointer-events: none;
 }
 
 
 /* =========================================================
-   7. SIDEBAR NAVIGATION
+   8. SIDEBAR NAVIGATION
 ========================================================= */
 
 .sidebar-menu {
@@ -229,17 +231,17 @@ body {
     padding: 12px 15px;
     margin-bottom: 7px;
 
-    color: var(--sidebar-muted);
+    color: #8494a8;
 
     font-size: 14px;
     font-weight: 500;
 
     text-decoration: none;
 
+    background: transparent;
+
     border: 1px solid transparent;
     border-radius: 11px;
-
-    background: transparent;
 
     transition:
         background 0.3s ease,
@@ -251,13 +253,12 @@ body {
 
 
 /* =========================================================
-   8. NAVIGATION ICONS
+   9. NAVIGATION ICONS
 ========================================================= */
 
 .sidebar-menu a i,
 .sidebar-menu a svg {
     font-size: 17px;
-
     color: #8193a9;
 
     transition:
@@ -268,7 +269,7 @@ body {
 
 
 /* =========================================================
-   9. HOVER EFFECT
+   10. NAVIGATION HOVER
 ========================================================= */
 
 .sidebar-menu a:hover {
@@ -291,7 +292,7 @@ body {
 
 .sidebar-menu a:hover i,
 .sidebar-menu a:hover svg {
-    color: var(--sidebar-cyan);
+    color: #00dcff;
 
     transform: scale(1.12);
 
@@ -300,7 +301,7 @@ body {
 
 
 /* =========================================================
-   10. ACTIVE NAVIGATION
+   11. ACTIVE NAVIGATION
 ========================================================= */
 
 .sidebar-menu a.active,
@@ -340,11 +341,13 @@ body {
 
     border-radius: 0 5px 5px 0;
 
-    background: var(--sidebar-cyan);
+    background: #00dcff;
 
     box-shadow:
-        0 0 7px var(--sidebar-cyan),
+        0 0 7px #00dcff,
         0 0 15px rgba(0, 220, 255, 0.65);
+
+    pointer-events: none;
 }
 
 
@@ -354,7 +357,7 @@ body {
 .sidebar-menu a.active svg,
 .sidebar-menu a[aria-current="page"] i,
 .sidebar-menu a[aria-current="page"] svg {
-    color: var(--sidebar-cyan);
+    color: #00dcff;
 
     filter: drop-shadow(0 0 6px rgba(0, 220, 255, 0.55));
 }
@@ -381,31 +384,27 @@ body {
 
 
 /* =========================================================
-   11. KEYBOARD ACCESSIBILITY
+   12. KEYBOARD ACCESSIBILITY
 ========================================================= */
 
 .sidebar-menu a:focus-visible {
-    outline: 2px solid var(--sidebar-cyan);
+    outline: 2px solid #00dcff;
     outline-offset: 3px;
 }
 
 
 /* =========================================================
-   12. MAIN CONTENT
-========================================================= */
-
-/* =========================================================
-   MAIN CONTENT
-   MATCH SIDEBAR VISUAL IDENTITY
+   13. MAIN CONTENT
+   NO ADDITIONAL STACKING CONTEXT
 ========================================================= */
 
 .main-content {
     margin-left: 260px;
     padding-top: 70px;
+
     min-height: 100vh;
 
     position: relative;
-    isolation: isolate;
 
     background: transparent;
 
@@ -414,7 +413,7 @@ body {
 
 
 /* =========================================================
-   13. TOPBAR
+   14. TOPBAR
 ========================================================= */
 
 .topbar {
@@ -426,23 +425,22 @@ body {
 
     height: 70px;
 
-    background: var(--bg-surface);
-
-    border-bottom: 1px solid var(--border-light);
-
     display: flex;
-
     justify-content: space-between;
     align-items: center;
 
     padding: 0 25px;
 
-    z-index: 9999;
+    background: var(--bg-surface);
+
+    border-bottom: 1px solid var(--border-light);
+
+    z-index: 100;
 }
 
 
 /* =========================================================
-   14. PAGE CONTENT
+   15. PAGE CONTENT
 ========================================================= */
 
 .page-content {
@@ -451,12 +449,11 @@ body {
 
 
 /* =========================================================
-   15. PROFILE BUTTON
+   16. PROFILE BUTTON
 ========================================================= */
 
 .profile-btn {
     border: none;
-
     background: transparent;
 
     color: var(--text-primary);
@@ -468,7 +465,7 @@ body {
 
 
 /* =========================================================
-   16. SIDEBAR SCROLLBAR
+   17. SIDEBAR SCROLLBAR
 ========================================================= */
 
 .sidebar::-webkit-scrollbar {
@@ -490,7 +487,7 @@ body {
 
 
 /* =========================================================
-   17. GLOBAL SCROLLBAR
+   18. GLOBAL SCROLLBAR
 ========================================================= */
 
 body::-webkit-scrollbar {
@@ -503,7 +500,6 @@ body::-webkit-scrollbar-track {
 
 body::-webkit-scrollbar-thumb {
     background: var(--border);
-
     border-radius: 10px;
 }
 
@@ -512,26 +508,26 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 
-
-
-/* ============================================
-   RISK INTELLIGENCE - ACTIVE STYLE CONTAINER
-============================================ */
+/* =========================================================
+   19. RISK INTELLIGENCE PANEL
+   ACTIVE NAVIGATION INSPIRED DESIGN
+========================================================= */
 
 .risk-panel {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+
+    /* Do not clip dropdowns or modal-related content */
+    overflow: visible;
 
     padding: 24px;
 
-    background:
-        linear-gradient(
-            125deg,
-            rgba(12, 180, 158, 0.13),
-            rgba(0, 220, 255, 0.045) 45%,
-            var(--bg-surface) 100%
-        );
+    background: linear-gradient(
+        125deg,
+        rgba(12, 180, 158, 0.13),
+        rgba(0, 220, 255, 0.045) 45%,
+        var(--bg-surface) 100%
+    );
 
     border: 1px solid rgba(0, 220, 255, 0.24);
     border-radius: 18px;
@@ -544,16 +540,19 @@ body::-webkit-scrollbar-thumb:hover {
     color: var(--text-primary);
 
     transition:
-        border-color .3s ease,
-        box-shadow .3s ease,
-        transform .3s ease;
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-/* Subtle illuminated accent */
+
+/* Panel ambient glow */
+
 .risk-panel::before {
     content: "";
+
     position: absolute;
     inset: 0;
+
     z-index: -1;
     pointer-events: none;
 
@@ -568,14 +567,21 @@ body::-webkit-scrollbar-thumb:hover {
             rgba(12, 180, 158, 0.07),
             transparent 40%
         );
+
+    border-radius: inherit;
 }
 
-/* Top illuminated edge */
+
+/* Panel illuminated top edge */
+
 .risk-panel::after {
     content: "";
+
     position: absolute;
+
     top: 0;
     left: 8%;
+
     width: 84%;
     height: 1px;
 
@@ -590,6 +596,7 @@ body::-webkit-scrollbar-thumb:hover {
     pointer-events: none;
 }
 
+
 .risk-panel:hover {
     border-color: rgba(0, 220, 255, 0.38);
 
@@ -599,7 +606,11 @@ body::-webkit-scrollbar-thumb:hover {
         0 0 24px rgba(0, 220, 255, 0.07);
 }
 
-/* Header */
+
+/* =========================================================
+   20. RISK PANEL HEADER
+========================================================= */
+
 .risk-panel-header {
     display: flex;
     align-items: center;
@@ -623,26 +634,35 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .risk-panel-title h4 {
+    margin: 0;
+
     color: var(--text-primary);
+
     font-size: 18px;
     font-weight: 700;
-    margin: 0;
 }
 
-/* Body */
+
+/* =========================================================
+   21. RISK PANEL BODY
+========================================================= */
+
 .risk-panel-body {
     color: var(--text-secondary);
 }
 
-/* Light mode */
+
+/* =========================================================
+   22. LIGHT MODE
+========================================================= */
+
 body.light-mode .risk-panel {
-    background:
-        linear-gradient(
-            125deg,
-            rgba(12, 180, 158, 0.09),
-            rgba(0, 180, 210, 0.035) 45%,
-            #ffffff 100%
-        );
+    background: linear-gradient(
+        125deg,
+        rgba(12, 180, 158, 0.09),
+        rgba(0, 180, 210, 0.035) 45%,
+        #ffffff 100%
+    );
 
     border-color: rgba(12, 140, 145, 0.22);
 
@@ -669,10 +689,8 @@ body.light-mode .risk-panel:hover {
 }
 
 
-
-
 /* =========================================================
-   18. REDUCED MOTION ACCESSIBILITY
+   23. REDUCED MOTION ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -682,7 +700,8 @@ body.light-mode .risk-panel:hover {
 
     .sidebar-menu a,
     .sidebar-menu a i,
-    .sidebar-menu a svg {
+    .sidebar-menu a svg,
+    .risk-panel {
         transition: none;
     }
 }
