@@ -1,6 +1,13 @@
-/* =========================================
-   Dashboard Layout
-========================================= */
+
+/* =========================================================
+   RISK INTELLIGENCE
+   PREMIUM SIDEBAR & DASHBOARD EXPERIENCE
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL LAYOUT
+========================================================= */
 
 html,
 body {
@@ -14,30 +21,139 @@ body {
 }
 
 
-/* =========================================
-   Sidebar
-========================================= */
+/* =========================================================
+   2. PREMIUM SIDEBAR
+   Fixed dark navy identity across both themes
+========================================================= */
 
 .sidebar {
+    --sidebar-bg: #07111f;
+    --sidebar-primary: #0cb49e;
+    --sidebar-cyan: #00dcff;
+    --sidebar-text: #cbd5e1;
+    --sidebar-muted: #8494a8;
+
     width: 260px;
     height: 100vh;
 
     position: fixed;
-    left: 0;
     top: 0;
+    left: 0;
 
-    background: var(--bg-surface);
-    color: var(--text-primary);
+    isolation: isolate;
+    overflow-x: hidden;
+    overflow-y: auto;
 
-    border-right: 1px solid var(--border-light);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+
+    border-right: 1px solid rgba(0, 220, 255, 0.16);
+
+    box-shadow:
+        8px 0 35px rgba(0, 0, 0, 0.25),
+        inset -1px 0 rgba(0, 220, 255, 0.04);
 
     z-index: 1000;
 }
 
+/* Animated cyan mesh background */
 
-/* =========================================
-   Logo
-========================================= */
+.sidebar::before {
+    content: "";
+
+    position: absolute;
+    inset: -40%;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            rgba(0, 220, 255, 0.17),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 85% 35%,
+            rgba(12, 180, 158, 0.15),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 45% 85%,
+            rgba(0, 140, 255, 0.12),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #07111f,
+            #0b192b,
+            #0c2033,
+            #07111f
+        );
+
+    background-size: 180% 180%;
+
+    animation: sidebarMeshFlow 18s ease-in-out infinite alternate;
+}
+
+/* Subtle futuristic grid texture */
+
+.sidebar::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 220, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 220, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    opacity: 0.45;
+}
+
+@keyframes sidebarMeshFlow {
+    0% {
+        background-position: 0% 0%;
+        transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+
+    50% {
+        background-position: 70% 50%;
+        transform: translate3d(2%, 1%, 0) scale(1.04);
+    }
+
+    100% {
+        background-position: 100% 100%;
+        transform: translate3d(-1%, 2%, 0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   3. SIDEBAR CONTENT LAYER
+========================================================= */
+
+.sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   4. LOGO SECTION
+========================================================= */
 
 .logo {
     height: 70px;
@@ -47,64 +163,218 @@ body {
 
     padding: 0 25px;
 
-    font-size: 22px;
-    font-weight: 700;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
 
-    color: var(--text-primary);
+    color: #f1f5f9;
 
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+
+    position: relative;
+}
+
+.logo::after {
+    content: "";
+
+    position: absolute;
+    bottom: -1px;
+    left: 25px;
+
+    width: 55px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--sidebar-cyan),
+        var(--sidebar-primary),
+        transparent
+    );
+
+    box-shadow: 0 0 12px rgba(0, 220, 255, 0.45);
 }
 
 
-/* =========================================
-   Sidebar Menu
-========================================= */
+/* =========================================================
+   5. SIDEBAR NAVIGATION
+========================================================= */
 
 .sidebar-menu {
-    padding: 15px;
+    padding: 22px 13px;
 }
 
+/* Navigation links */
+
 .sidebar-menu a {
+    position: relative;
+
     display: flex;
     align-items: center;
 
-    gap: 12px;
+    gap: 13px;
 
     padding: 12px 15px;
-    margin-bottom: 6px;
+    margin-bottom: 7px;
 
-    color: var(--text-muted);
+    color: var(--sidebar-muted);
+
+    font-size: 14px;
+    font-weight: 500;
 
     text-decoration: none;
 
-    border-radius: 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
 
-    transition: var(--transition);
+    background: transparent;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+/* Icon appearance */
+
+.sidebar-menu a i,
+.sidebar-menu a svg {
+    font-size: 17px;
+
+    color: #8193a9;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* Modern hover effect */
 
 .sidebar-menu a:hover {
-    background: var(--bg-surface-2);
-    color: var(--text-primary);
+    color: #ffffff;
+
+    background: linear-gradient(
+        100deg,
+        rgba(0, 220, 255, 0.12),
+        rgba(12, 180, 158, 0.07)
+    );
+
+    border-color: rgba(0, 220, 255, 0.14);
+
+    transform: translateX(4px);
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.12),
+        inset 0 0 15px rgba(0, 220, 255, 0.025);
 }
 
-.sidebar-menu a.active {
-    background: var(--bg-surface-2);
+.sidebar-menu a:hover i,
+.sidebar-menu a:hover svg {
+    color: var(--sidebar-cyan);
 
-    color: var(--text-primary);
+    transform: scale(1.12);
 
-    font-weight: 600;
-
-    border-left: 4px solid var(--primary);
-}
-
-.sidebar-menu a.active:hover {
-    color: var(--text-primary);
+    filter: drop-shadow(0 0 5px rgba(0, 220, 255, 0.45));
 }
 
 
-/* =========================================
-   Main Content
-========================================= */
+/* =========================================================
+   6. PREMIUM ACTIVE NAVIGATION
+========================================================= */
+
+.sidebar-menu a.active,
+.sidebar-menu a[aria-current="page"] {
+
+    color: #ffffff;
+
+    font-weight: 650;
+
+    background: linear-gradient(
+        105deg,
+        rgba(0, 220, 255, 0.17),
+        rgba(12, 180, 158, 0.12),
+        rgba(12, 180, 158, 0.04)
+    );
+
+    border: 1px solid rgba(0, 220, 255, 0.23);
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.18),
+        inset 0 0 18px rgba(0, 220, 255, 0.045);
+}
+
+/* Glowing active indicator */
+
+.sidebar-menu a.active::before,
+.sidebar-menu a[aria-current="page"]::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -1px;
+    top: 22%;
+
+    width: 3px;
+    height: 56%;
+
+    border-radius: 0 5px 5px 0;
+
+    background: var(--sidebar-cyan);
+
+    box-shadow:
+        0 0 7px var(--sidebar-cyan),
+        0 0 15px rgba(0, 220, 255, 0.65);
+}
+
+/* Active icon */
+
+.sidebar-menu a.active i,
+.sidebar-menu a.active svg,
+.sidebar-menu a[aria-current="page"] i,
+.sidebar-menu a[aria-current="page"] svg {
+
+    color: var(--sidebar-cyan);
+
+    filter: drop-shadow(0 0 6px rgba(0, 220, 255, 0.55));
+}
+
+/* Active hover */
+
+.sidebar-menu a.active:hover,
+.sidebar-menu a[aria-current="page"]:hover {
+
+    background: linear-gradient(
+        105deg,
+        rgba(0, 220, 255, 0.22),
+        rgba(12, 180, 158, 0.16)
+    );
+
+    border-color: rgba(0, 220, 255, 0.35);
+
+    transform: translateX(4px);
+
+    box-shadow:
+        0 6px 22px rgba(0, 0, 0, 0.2),
+        0 0 14px rgba(0, 220, 255, 0.07);
+}
+
+
+/* =========================================================
+   7. KEYBOARD ACCESSIBILITY
+========================================================= */
+
+.sidebar-menu a:focus-visible {
+    outline: 2px solid var(--sidebar-cyan);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   8. MAIN CONTENT
+========================================================= */
 
 .main-content {
     margin-left: 260px;
@@ -114,12 +384,15 @@ body {
     min-height: 100vh;
 
     background: var(--bg-main);
+
+    transition: background 0.3s ease;
 }
 
 
-/* =========================================
-   Topbar
-========================================= */
+/* =========================================================
+   9. TOPBAR
+   Continues following the theme toggle
+========================================================= */
 
 .topbar {
     position: fixed;
@@ -135,7 +408,6 @@ body {
     border-bottom: 1px solid var(--border-light);
 
     display: flex;
-
     justify-content: space-between;
     align-items: center;
 
@@ -145,48 +417,88 @@ body {
 }
 
 
-/* =========================================
-   Page Content
-========================================= */
+/* =========================================================
+   10. PAGE CONTENT
+========================================================= */
 
 .page-content {
     padding: 25px;
 }
 
 
-/* =========================================
-   Profile Button
-========================================= */
+/* =========================================================
+   11. PROFILE BUTTON
+========================================================= */
 
 .profile-btn {
     border: none;
-
     background: transparent;
 
     color: var(--text-primary);
 
     cursor: pointer;
+
+    transition: color 0.25s ease;
 }
 
 
-/* =========================================
-   Scrollbar
-========================================= */
+/* =========================================================
+   12. SIDEBAR SCROLLBAR
+========================================================= */
 
-::-webkit-scrollbar {
-    width: 8px;
+.sidebar::-webkit-scrollbar {
+    width: 5px;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--bg-main);
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--border);
-
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(0, 220, 255, 0.17);
     border-radius: 10px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 220, 255, 0.4);
+}
+
+
+/* =========================================================
+   13. GLOBAL SCROLLBAR
+========================================================= */
+
+body::-webkit-scrollbar {
+    width: 8px;
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
     background: var(--text-disabled);
+}
+
+
+/* =========================================================
+   14. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar::before {
+        animation: none;
+    }
+
+    .sidebar-menu a,
+    .sidebar-menu a i,
+    .sidebar-menu a svg {
+        transition: none;
+    }
 }
