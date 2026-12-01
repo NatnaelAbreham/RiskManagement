@@ -62,7 +62,10 @@ namespace RiskManagement.Controllers
                 role = "125451";
             else if (dto.Role == "Admin")
                 role = "124551";
+            else if (dto.Role == "RM&C")
+                role = "126551";
             else
+
             {
                 return BadRequest(new
                 {

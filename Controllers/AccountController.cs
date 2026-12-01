@@ -137,6 +137,7 @@ namespace RiskManagement.Controllers
                 "124451" => "Maker",
                 "125451" => "Checker",
                 "124551" => "Admin",
+                "126551" => "RM&C",
                 _ => "Unknown"
             };
 
@@ -165,6 +166,7 @@ namespace RiskManagement.Controllers
                 "Maker" => "/Maker/Register",
                 "Checker" => "/Checker/Dashboard",
                 "Admin" => "/Admin/Dashboard",
+                "RM&C" => "/RM&C/Dashboard",
                 _ => "/Account/Login"
             };
 
