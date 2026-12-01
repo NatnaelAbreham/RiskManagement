@@ -23,7 +23,6 @@ body {
 
 /* =========================================================
    2. PREMIUM SIDEBAR
-   Fixed dark navy identity across both themes
 ========================================================= */
 
 .sidebar {
@@ -35,12 +34,15 @@ body {
 
     width: 260px;
     height: 100vh;
+    height: 100dvh;
 
     position: fixed;
     top: 0;
     left: 0;
 
     isolation: isolate;
+
+    /* Scroll only when content exceeds available height */
     overflow-x: hidden;
     overflow-y: auto;
 
@@ -54,15 +56,24 @@ body {
         inset -1px 0 rgba(0, 220, 255, 0.04);
 
     z-index: 1000;
+
+    /* Prevent unnecessary scrollbar space */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
 }
 
-/* Animated cyan mesh background */
+
+/* =========================================================
+   3. ANIMATED CYAN MESH BACKGROUND
+========================================================= */
 
 .sidebar::before {
     content: "";
 
     position: absolute;
-    inset: -40%;
+
+    /* Keep mesh within sidebar boundaries */
+    inset: 0;
 
     z-index: -1;
     pointer-events: none;
@@ -96,7 +107,10 @@ body {
     animation: sidebarMeshFlow 18s ease-in-out infinite alternate;
 }
 
-/* Subtle futuristic grid texture */
+
+/* =========================================================
+   4. SUBTLE GRID TEXTURE
+========================================================= */
 
 .sidebar::after {
     content: "";
@@ -123,6 +137,7 @@ body {
     opacity: 0.45;
 }
 
+
 @keyframes sidebarMeshFlow {
     0% {
         background-position: 0% 0%;
@@ -142,7 +157,7 @@ body {
 
 
 /* =========================================================
-   3. SIDEBAR CONTENT LAYER
+   5. SIDEBAR CONTENT LAYER
 ========================================================= */
 
 .sidebar > * {
@@ -152,7 +167,7 @@ body {
 
 
 /* =========================================================
-   4. LOGO SECTION
+   6. LOGO SECTION
 ========================================================= */
 
 .logo {
@@ -196,14 +211,12 @@ body {
 
 
 /* =========================================================
-   5. SIDEBAR NAVIGATION
+   7. SIDEBAR NAVIGATION
 ========================================================= */
 
 .sidebar-menu {
     padding: 22px 13px;
 }
-
-/* Navigation links */
 
 .sidebar-menu a {
     position: relative;
@@ -236,7 +249,10 @@ body {
         box-shadow 0.3s ease;
 }
 
-/* Icon appearance */
+
+/* =========================================================
+   8. NAVIGATION ICONS
+========================================================= */
 
 .sidebar-menu a i,
 .sidebar-menu a svg {
@@ -250,7 +266,10 @@ body {
         filter 0.3s ease;
 }
 
-/* Modern hover effect */
+
+/* =========================================================
+   9. HOVER EFFECT
+========================================================= */
 
 .sidebar-menu a:hover {
     color: #ffffff;
@@ -281,12 +300,11 @@ body {
 
 
 /* =========================================================
-   6. PREMIUM ACTIVE NAVIGATION
+   10. ACTIVE NAVIGATION
 ========================================================= */
 
 .sidebar-menu a.active,
 .sidebar-menu a[aria-current="page"] {
-
     color: #ffffff;
 
     font-weight: 650;
@@ -305,11 +323,11 @@ body {
         inset 0 0 18px rgba(0, 220, 255, 0.045);
 }
 
-/* Glowing active indicator */
+
+/* Active indicator */
 
 .sidebar-menu a.active::before,
 .sidebar-menu a[aria-current="page"]::before {
-
     content: "";
 
     position: absolute;
@@ -329,23 +347,23 @@ body {
         0 0 15px rgba(0, 220, 255, 0.65);
 }
 
+
 /* Active icon */
 
 .sidebar-menu a.active i,
 .sidebar-menu a.active svg,
 .sidebar-menu a[aria-current="page"] i,
 .sidebar-menu a[aria-current="page"] svg {
-
     color: var(--sidebar-cyan);
 
     filter: drop-shadow(0 0 6px rgba(0, 220, 255, 0.55));
 }
 
+
 /* Active hover */
 
 .sidebar-menu a.active:hover,
 .sidebar-menu a[aria-current="page"]:hover {
-
     background: linear-gradient(
         105deg,
         rgba(0, 220, 255, 0.22),
@@ -363,7 +381,7 @@ body {
 
 
 /* =========================================================
-   7. KEYBOARD ACCESSIBILITY
+   11. KEYBOARD ACCESSIBILITY
 ========================================================= */
 
 .sidebar-menu a:focus-visible {
@@ -373,7 +391,7 @@ body {
 
 
 /* =========================================================
-   8. MAIN CONTENT
+   12. MAIN CONTENT
 ========================================================= */
 
 .main-content {
@@ -390,8 +408,7 @@ body {
 
 
 /* =========================================================
-   9. TOPBAR
-   Continues following the theme toggle
+   13. TOPBAR
 ========================================================= */
 
 .topbar {
@@ -408,6 +425,7 @@ body {
     border-bottom: 1px solid var(--border-light);
 
     display: flex;
+
     justify-content: space-between;
     align-items: center;
 
@@ -418,7 +436,7 @@ body {
 
 
 /* =========================================================
-   10. PAGE CONTENT
+   14. PAGE CONTENT
 ========================================================= */
 
 .page-content {
@@ -427,11 +445,12 @@ body {
 
 
 /* =========================================================
-   11. PROFILE BUTTON
+   15. PROFILE BUTTON
 ========================================================= */
 
 .profile-btn {
     border: none;
+
     background: transparent;
 
     color: var(--text-primary);
@@ -443,7 +462,7 @@ body {
 
 
 /* =========================================================
-   12. SIDEBAR SCROLLBAR
+   16. SIDEBAR SCROLLBAR
 ========================================================= */
 
 .sidebar::-webkit-scrollbar {
@@ -455,17 +474,17 @@ body {
 }
 
 .sidebar::-webkit-scrollbar-thumb {
-    background: rgba(0, 220, 255, 0.17);
+    background: transparent;
     border-radius: 10px;
 }
 
-.sidebar::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 220, 255, 0.4);
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background: rgba(0, 220, 255, 0.3);
 }
 
 
 /* =========================================================
-   13. GLOBAL SCROLLBAR
+   17. GLOBAL SCROLLBAR
 ========================================================= */
 
 body::-webkit-scrollbar {
@@ -478,6 +497,7 @@ body::-webkit-scrollbar-track {
 
 body::-webkit-scrollbar-thumb {
     background: var(--border);
+
     border-radius: 10px;
 }
 
@@ -487,11 +507,10 @@ body::-webkit-scrollbar-thumb:hover {
 
 
 /* =========================================================
-   14. REDUCED MOTION ACCESSIBILITY
+   18. REDUCED MOTION ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     .sidebar::before {
         animation: none;
     }
