@@ -722,7 +722,7 @@
                         </section>
 
 
-                    <!-- STEP 03: CONTROLS & MITIGATION -->
+                     <!-- STEP 03: CONTROLS & MITIGATION -->
                     <section class="registration-step-panel mitigation-step" data-step="3" hidden>
 
                             <div class="risk-mitigation-form">
@@ -875,64 +875,253 @@
                     </section>
 
 
+                    <!-- STEP 04: OWNERSHIP & REVIEW -->
+                    <section class="registration-step-panel ownership-step" data-step="4" hidden>
+
+                                <div class="risk-ownership-form">
+
+                                    <!-- Risk ownership -->
+                                    <div class="ownership-section">
+
+                                        <div class="ownership-section-heading">
+                                            <div class="ownership-section-icon">
+                                                <i class="bi bi-person-badge"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Risk Ownership</h4>
+                                                <p>Assign responsibility for managing and monitoring this risk.</p>
+                                            </div>
+                                            <span class="section-index">01</span>
+                                        </div>
+
+                                        <div class="row g-4">
+
+                                            <div class="col-lg-6">
+                                                <label class="form-label" for="RiskOwner">
+                                                    Risk Owner <span class="required-star">*</span>
+                                                </label>
+
+                                                <div class="ownership-input-wrapper">
+                                                    <i class="bi bi-person"></i>
+
+                                                    <select id="RiskOwner" name="RiskOwner"
+                                                            class="form-select registration-input" required>
+                                                        <option value="">Select responsible person...</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Select the individual accountable for managing this risk.
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-6">
+                                                <label class="form-label" for="RiskReviewDate">
+                                                    Next Review Date
+                                                </label>
+
+                                                <div class="ownership-input-wrapper">
+                                                    <i class="bi bi-calendar-event"></i>
+
+                                                    <input type="date" id="RiskReviewDate" name="RiskReviewDate"
+                                                           class="form-control registration-input" />
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Set the expected date for reviewing this risk.
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Supporting documents -->
+                                    <div class="ownership-section">
+
+                                        <div class="ownership-section-heading">
+                                            <div class="ownership-section-icon">
+                                                <i class="bi bi-paperclip"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Supporting Documentation</h4>
+                                                <p>Attach documents that provide evidence or additional context.</p>
+                                            </div>
+                                            <span class="section-index">02</span>
+                                        </div>
+
+                                        <div class="document-upload-area">
+
+                                            <div class="document-upload-icon">
+                                                <i class="bi bi-cloud-arrow-up"></i>
+                                            </div>
+
+                                            <h5>Upload Risk Documents</h5>
+
+                                            <p>
+                                                Attach supporting reports, evidence, screenshots,
+                                                policies, or other relevant documents.
+                                            </p>
+
+                                            <label for="RiskAttachment" class="document-upload-button">
+                                                <i class="bi bi-folder2-open"></i>
+                                                Choose Documents
+                                            </label>
+
+                                            <input type="file" id="RiskAttachment" name="RiskAttachment"
+                                                   class="document-file-input" multiple />
+
+                                            <div class="document-upload-hint">
+                                                <i class="bi bi-info-circle"></i>
+                                                <span>Accepted file types and size limits are subject to the system's upload
+                                                    policy.</span>
+                                                </div>
+
+                                                <div id="selectedFiles" class="selected-files-list">
+                                                    <!-- Selected file information will be displayed here later. -->
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Final review -->
+                                        <div class="ownership-section final-review-section">
+
+                                            <div class="ownership-section-heading">
+                                                <div class="ownership-section-icon">
+                                                    <i class="bi bi-clipboard2-check"></i>
+                                                </div>
+                                                <div>
+                                                    <h4>Registration Review</h4>
+                                                    <p>Review the information before submitting the risk registration.</p>
+                                                </div>
+                                                <span class="section-index">03</span>
+                                            </div>
+
+                                            <div class="review-information">
+
+                                                <div class="review-information-icon">
+                                                    <i class="bi bi-shield-check"></i>
+                                                </div>
+
+                                                <div>
+                                                    <h5>Ready for final verification?</h5>
+                                                    <p>
+                                                        Before submission, ensure that the risk description,
+                                                        assessment, mitigation measures, ownership, and
+                                                        supporting documents are accurate and complete.
+                                                    </p>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="review-checklist">
+
+                                                <div class="review-checklist-item">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    <span>Risk identification information is complete.</span>
+                                                </div>
+
+                                                <div class="review-checklist-item">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    <span>Probability and impact have been assessed.</span>
+                                                </div>
+
+                                                <div class="review-checklist-item">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    <span>Existing controls and mitigation measures have been reviewed.</span>
+                                                </div>
+
+                                                <div class="review-checklist-item">
+                                                    <i class="bi bi-check-circle"></i>
+                                                    <span>Risk ownership has been assigned.</span>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Submission notice -->
+                                        <div class="registration-completion-note">
+                                            <div class="completion-note-icon">
+                                                <i class="bi bi-lock"></i>
+                                            </div>
+
+                                            <div>
+                                                <strong>Final submission</strong>
+                                                <p>
+                                                    Submitting this registration will send the risk information
+                                                    to the system for processing according to the organization's
+                                                    risk management procedures.
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                    </section>
 
 
-                        </div>
+
+
+
+                            </div>
 
                 
 
 
-                        <!-- =========================================
+                            <!-- =========================================
                      WORKSPACE FOOTER
                 ========================================== -->
 
-                        <div class="registration-footer">
+                            <div class="registration-footer">
 
-                            <div class="footer-information">
-                                <i class="bi bi-info-circle"></i>
-                                <span>Your progress will be guided step by step.</span>
+                                <div class="footer-information">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Your progress will be guided step by step.</span>
+                                </div>
+
+                                <div class="footer-actions">
+
+                                    <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+
+                                        <i class="bi bi-arrow-left"></i>
+                                        Previous
+
+                                    </button>
+
+                                    <button type="button" class="btn btn-primary registration-next">
+
+                                        Continue
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
                             </div>
 
-                            <div class="footer-actions">
+                        </form>
 
-                                <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+                    </div>
 
-                                    <i class="bi bi-arrow-left"></i>
-                                    Previous
+                </div>
 
-                                </button>
 
-                                <button type="button" class="btn btn-primary registration-next">
+                <!-- =========================================
+         BOTTOM INFORMATION
+    ========================================== -->
 
-                                    Continue
-                                    <i class="bi bi-arrow-right"></i>
+                <div class="registration-security-note">
 
-                                </button>
+                    <i class="bi bi-shield-lock"></i>
 
-                            </div>
-
-                        </div>
-
-                    </form>
+                    <span>
+                        Risk information is managed within the organization's
+                        authorized risk management environment.
+                    </span>
 
                 </div>
 
             </div>
-
-
-            <!-- =========================================
-         BOTTOM INFORMATION
-    ========================================== -->
-
-            <div class="registration-security-note">
-
-                <i class="bi bi-shield-lock"></i>
-
-                <span>
-                    Risk information is managed within the organization's
-                    authorized risk management environment.
-                </span>
-
-            </div>
-
-        </div>
