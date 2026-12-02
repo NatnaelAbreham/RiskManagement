@@ -603,6 +603,309 @@ body.light-mode .stepper-item.active .stepper-circle {
 
 
 /* =========================================================
+   STEP 01 - RISK IDENTIFICATION
+========================================================= */
+
+.risk-identification-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+
+/* =========================================================
+   SECTION CONTAINERS
+========================================================= */
+
+.risk-identification-form .identification-section {
+    position: relative;
+
+    padding: 1.5rem;
+
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-light);
+    border-radius: 15px;
+
+    transition: border-color .25s ease;
+}
+
+.risk-identification-form .identification-section:hover {
+    border-color: rgba(12, 180, 158, .3);
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.identification-section-heading {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.1rem;
+
+    border-bottom: 1px solid var(--border-light);
+}
+
+.identification-section-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 1.15rem;
+}
+
+.identification-section-heading h4 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: .98rem;
+    font-weight: 750;
+}
+
+.identification-section-heading p {
+    margin: .3rem 0 0;
+
+    color: var(--text-muted);
+    font-size: .78rem;
+}
+
+.section-index {
+    margin-left: auto;
+
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    font-weight: 800;
+    opacity: .45;
+}
+
+
+/* =========================================================
+   FIELD LABELS
+========================================================= */
+
+.risk-identification-form .form-label {
+    display: block;
+
+    margin-bottom: .6rem;
+
+    color: var(--text-secondary);
+    font-size: .84rem;
+    font-weight: 650;
+}
+
+.risk-identification-form .required-star {
+    margin-left: 3px;
+    color: #f87171;
+}
+
+
+/* =========================================================
+   INPUT WRAPPERS
+========================================================= */
+
+.registration-input-wrapper {
+    position: relative;
+}
+
+.registration-input-wrapper .input-leading-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    color: var(--text-muted);
+    font-size: 1rem;
+
+    pointer-events: none;
+}
+
+.registration-input-wrapper .registration-input {
+    min-height: 49px;
+
+    padding-left: 42px;
+
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+
+    font-size: .86rem;
+
+    transition: all .25s ease;
+}
+
+.registration-input-wrapper .registration-input:focus {
+    background: var(--bg-surface) !important;
+
+    border-color: var(--primary) !important;
+
+    box-shadow:
+        0 0 0 3px var(--primary-light),
+        0 4px 14px rgba(12, 180, 158, .08) !important;
+}
+
+.registration-input-wrapper:focus-within .input-leading-icon {
+    color: var(--primary);
+}
+
+
+/* Date input */
+
+.registration-input-wrapper input[type="date"] {
+    color-scheme: dark;
+}
+
+body.light-mode .registration-input-wrapper input[type="date"] {
+    color-scheme: light;
+}
+
+
+/* Disabled dropdown */
+
+.registration-input-wrapper .registration-input:disabled {
+    background: var(--bg-hover) !important;
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+
+/* Helper text */
+
+.risk-identification-form .form-text {
+    margin-top: .5rem;
+
+    color: var(--text-muted) !important;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RISK DESCRIPTION
+========================================================= */
+
+.registration-textarea {
+    width: 100%;
+    min-height: 175px;
+
+    padding: 1rem 1.1rem;
+
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+
+    border: 1px solid var(--border) !important;
+    border-radius: 11px !important;
+
+    font-size: .88rem;
+    line-height: 1.7;
+
+    resize: vertical;
+
+    transition: all .25s ease;
+}
+
+.registration-textarea:focus {
+    background: var(--bg-surface) !important;
+
+    border-color: var(--primary) !important;
+
+    box-shadow:
+        0 0 0 3px var(--primary-light),
+        0 4px 14px rgba(12, 180, 158, .08) !important;
+}
+
+.registration-textarea::placeholder {
+    color: var(--text-muted) !important;
+    opacity: .7;
+}
+
+.description-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+    margin-top: .7rem;
+
+    color: var(--text-muted);
+    font-size: .74rem;
+}
+
+.description-footer i {
+    margin-right: .3rem;
+    color: var(--primary);
+}
+
+.description-counter {
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+body.light-mode .risk-identification-form .identification-section {
+    background: var(--bg-surface-2);
+}
+
+body.light-mode .registration-input-wrapper .registration-input,
+body.light-mode .registration-textarea {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}
+
+body.light-mode .registration-input-wrapper input[type="date"] {
+    color-scheme: light;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .risk-identification-form {
+        gap: 1.25rem;
+    }
+
+    .risk-identification-form .identification-section {
+        padding: 1.15rem;
+    }
+
+    .identification-section-heading {
+        gap: .7rem;
+    }
+
+    .section-index {
+        font-size: 1rem;
+    }
+
+    .description-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================================
    12. RESPONSIVE
 ========================================================= */
 
