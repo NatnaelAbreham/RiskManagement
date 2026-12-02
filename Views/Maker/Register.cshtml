@@ -722,63 +722,217 @@
                         </section>
 
 
+                    <!-- STEP 03: CONTROLS & MITIGATION -->
+                    <section class="registration-step-panel mitigation-step" data-step="3" hidden>
 
-                    </div>
+                            <div class="risk-mitigation-form">
+
+                                <!-- Existing risk effects -->
+                                <div class="mitigation-section">
+
+                                    <div class="mitigation-section-heading">
+                                        <div class="mitigation-section-icon">
+                                            <i class="bi bi-exclamation-diamond"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Potential Risk Effects</h4>
+                                            <p>Describe the consequences if the identified risk occurs.</p>
+                                        </div>
+                                        <span class="section-index">01</span>
+                                    </div>
+
+                                    <div class="mitigation-field">
+                                        <label class="form-label" for="Effect">
+                                            Potential Effects <span class="required-star">*</span>
+                                        </label>
+
+                                        <textarea id="Effect" name="Effect" class="form-control registration-textarea"
+                                                  rows="5"
+                                                  placeholder="Describe the possible operational, financial, reputational, compliance, or strategic consequences..."
+                                                  required></textarea>
+
+                                        <div class="mitigation-field-hint">
+                                            <i class="bi bi-lightbulb"></i>
+                                            <span>Focus on the impact this risk could have on the organization.</span>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Existing controls -->
+                                <div class="mitigation-section">
+
+                                    <div class="mitigation-section-heading">
+                                        <div class="mitigation-section-icon">
+                                            <i class="bi bi-shield-check"></i>
+                                        </div>
+                                        <div>
+                                            <h4>Existing Mitigation Controls</h4>
+                                            <p>Document the controls and measures already in place.</p>
+                                        </div>
+                                        <span class="section-index">02</span>
+                                    </div>
+
+                                    <div class="mitigation-field">
+                                        <label class="form-label" for="ExistingMitigation">
+                                            Current Controls and Mitigation Measures
+                                        </label>
+
+                                        <textarea id="ExistingMitigation" name="ExistingMitigation"
+                                                  class="form-control registration-textarea" rows="5"
+                                                  placeholder="Describe the existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
+
+                                        <div class="mitigation-field-hint">
+                                            <i class="bi bi-info-circle"></i>
+                                            <span>Include controls that are currently implemented, not only proposed
+                                                actions.</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Mitigation effectiveness -->
+                                    <div class="mitigation-section">
+
+                                        <div class="mitigation-section-heading">
+                                            <div class="mitigation-section-icon">
+                                                <i class="bi bi-speedometer2"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Control Effectiveness</h4>
+                                                <p>Evaluate how effectively the current controls manage the risk.</p>
+                                            </div>
+                                            <span class="section-index">03</span>
+                                        </div>
+
+                                        <div class="row g-4">
+
+                                            <div class="col-lg-7">
+                                                <label class="form-label" for="MitigationRating">
+                                                    Mitigation Rating <span class="required-star">*</span>
+                                                </label>
+
+                                                <div class="mitigation-select-wrapper">
+                                                    <i class="bi bi-shield-lock"></i>
+
+                                                    <select id="MitigationRating" name="MitigationRating"
+                                                            class="form-select registration-input" required>
+                                                        <option value="">Select mitigation rating...</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Select the rating that reflects the effectiveness of existing mitigation
+                                                    measures.
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-5">
+                                                <label class="form-label" for="MitigationPlannedDate">
+                                                    Planned Mitigation Date
+                                                </label>
+
+                                                <div class="mitigation-select-wrapper">
+                                                    <i class="bi bi-calendar-check"></i>
+
+                                                    <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
+                                                           class="form-control registration-input" />
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Target date for implementing planned mitigation actions.
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Recommendation section -->
+                                    <div id="recommendationSection" class="mitigation-recommendation">
+
+                                        <div class="recommendation-icon">
+                                            <i class="bi bi-lightbulb"></i>
+                                        </div>
+
+                                        <div class="recommendation-content">
+                                            <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
+                                            <h4>Mitigation Recommendation</h4>
+                                            <p>
+                                                Review the current controls and identify additional measures
+                                                that may be needed to reduce the remaining risk exposure.
+                                            </p>
+
+                                            <!-- Preserve any existing recommendation fields or
+                     dynamically generated content inside this section. -->
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                    </section>
+
+
+
+
+                        </div>
 
                 
 
 
-                    <!-- =========================================
+                        <!-- =========================================
                      WORKSPACE FOOTER
                 ========================================== -->
 
-                    <div class="registration-footer">
+                        <div class="registration-footer">
 
-                        <div class="footer-information">
-                            <i class="bi bi-info-circle"></i>
-                            <span>Your progress will be guided step by step.</span>
+                            <div class="footer-information">
+                                <i class="bi bi-info-circle"></i>
+                                <span>Your progress will be guided step by step.</span>
+                            </div>
+
+                            <div class="footer-actions">
+
+                                <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Previous
+
+                                </button>
+
+                                <button type="button" class="btn btn-primary registration-next">
+
+                                    Continue
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
                         </div>
 
-                        <div class="footer-actions">
+                    </form>
 
-                            <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+                </div>
 
-                                <i class="bi bi-arrow-left"></i>
-                                Previous
+            </div>
 
-                            </button>
 
-                            <button type="button" class="btn btn-primary registration-next">
+            <!-- =========================================
+         BOTTOM INFORMATION
+    ========================================== -->
 
-                                Continue
-                                <i class="bi bi-arrow-right"></i>
+            <div class="registration-security-note">
 
-                            </button>
+                <i class="bi bi-shield-lock"></i>
 
-                        </div>
-
-                    </div>
-
-                </form>
+                <span>
+                    Risk information is managed within the organization's
+                    authorized risk management environment.
+                </span>
 
             </div>
 
         </div>
-
-
-        <!-- =========================================
-         BOTTOM INFORMATION
-    ========================================== -->
-
-        <div class="registration-security-note">
-
-            <i class="bi bi-shield-lock"></i>
-
-            <span>
-                Risk information is managed within the organization's
-                authorized risk management environment.
-            </span>
-
-        </div>
-
-    </div>
