@@ -205,23 +205,291 @@
 
                 <div class="registration-step-content">
 
-                    <!-- STEP 1 CONTENT WILL BE ADDED HERE -->
+                   
+<!-- =========================================
+     STEP 01: RISK IDENTIFICATION
+========================================== -->
 
-                    <div class="registration-empty-state">
+<div class="risk-identification-form">
 
-                        <div class="empty-state-icon">
-                            <i class="bi bi-layers"></i>
-                        </div>
+    <!-- SECTION 1: RISK CONTEXT -->
 
-                        <h4>Let's identify the risk</h4>
+    <div class="identification-section">
 
-                        <p>
-                            The risk identification form will appear here.
-                            We'll organize the fields into clear,
-                            manageable sections.
-                        </p>
+        <div class="identification-section-heading">
 
-                    </div>
+            <div class="identification-section-icon">
+                <i class="bi bi-diagram-3"></i>
+            </div>
+
+            <div>
+                <h4>Risk Context</h4>
+                <p>Identify where and when the risk originated.</p>
+            </div>
+
+            <span class="section-index">01</span>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Risk Date -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="RiskDate">
+                    Risk Date
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-calendar3 input-leading-icon"></i>
+
+                    <input type="date"
+                           class="form-control registration-input"
+                           id="RiskDate"
+                           name="RiskDate"
+                           required />
+
+                </div>
+
+                <div class="form-text">
+                    Date when the risk was identified.
+                </div>
+
+            </div>
+
+
+            <!-- Business Unit -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="IdentifiedRisk">
+                    Business Unit
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-building input-leading-icon"></i>
+
+                    <select id="IdentifiedRisk"
+                            name="IdentifiedRisk"
+                            class="form-select registration-input"
+                            required>
+
+                        <option value="">Choose a business unit...</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-text">
+                    Select the business area where the risk was identified.
+                </div>
+
+            </div>
+
+
+            <!-- Source of Risk -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="SourceOfRisk">
+                    Cause / Source of Risk
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-diagram-2 input-leading-icon"></i>
+
+                    <select id="SourceOfRisk"
+                            name="SourceOfRisk"
+                            class="form-select registration-input"
+                            required>
+
+                        <option value="">Choose the source of risk...</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-text">
+                    Select the primary source of the risk.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECTION 2: RISK CLASSIFICATION -->
+
+    <div class="identification-section">
+
+        <div class="identification-section-heading">
+
+            <div class="identification-section-icon">
+                <i class="bi bi-collection"></i>
+            </div>
+
+            <div>
+                <h4>Risk Classification</h4>
+                <p>Organize the risk according to its category and event.</p>
+            </div>
+
+            <span class="section-index">02</span>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Risk Category -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="RiskCategory">
+                    Risk Category
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-folder2 input-leading-icon"></i>
+
+                    <select id="RiskCategory"
+                            name="RiskCategory"
+                            class="form-select registration-input"
+                            required>
+
+                        <option value="">Select category...</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Sub Category -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="RiskSubCategory">
+                    Sub Category
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-folder2-open input-leading-icon"></i>
+
+                    <select id="RiskSubCategory"
+                            name="RiskSubCategory"
+                            class="form-select registration-input"
+                            required
+                            disabled>
+
+                        <option value="">Select subcategory...</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Risk Event -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <label class="form-label" for="RiskEvent">
+                    Risk Event
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="registration-input-wrapper">
+
+                    <i class="bi bi-lightning-charge input-leading-icon"></i>
+
+                    <select id="RiskEvent"
+                            name="RiskEvent"
+                            class="form-select registration-input"
+                            required
+                            disabled>
+
+                        <option value="">Select risk event...</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECTION 3: RISK DESCRIPTION -->
+
+    <div class="identification-section description-section">
+
+        <div class="identification-section-heading">
+
+            <div class="identification-section-icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <div>
+                <h4>Risk Description</h4>
+                <p>Explain the risk event and how it could affect the organization.</p>
+            </div>
+
+            <span class="section-index">03</span>
+
+        </div>
+
+
+        <div class="description-field">
+
+            <label class="form-label" for="RiskDescription">
+                Describe the identified risk
+                <span class="required-star">*</span>
+            </label>
+
+            <textarea class="form-control registration-textarea"
+                      rows="6"
+                      id="RiskDescription"
+                      name="RiskDescription"
+                      placeholder="Describe what could happen, how it may happen, and the circumstances that could cause this risk..."
+                      required></textarea>
+
+            <div class="description-footer">
+
+                <span>
+                    <i class="bi bi-lightbulb"></i>
+                    Be specific and describe the potential risk event.
+                </span>
+
+                <span class="description-counter">
+                    Detailed description
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 
                 </div>
 
