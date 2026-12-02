@@ -1,26 +1,26 @@
-/* =========================================
-   Risk Registration
-========================================= */
 
-.card {
-    border-radius: var(--radius-lg);
-    background: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-}
+/* =========================================================
+   RISK REGISTRATION
+   PREMIUM GLASS FORM
+   Uses existing .risk-panel
+========================================================= */
 
-/* =========================================
-   Header
-========================================= */
+
+/* =========================================================
+   1. REGISTRATION HEADER
+========================================================= */
 
 .registration-header {
-    padding: 1.75rem 2rem;
-    border-bottom: 1px solid var(--border-light);
+    padding: 1.5rem 1.75rem;
+
+    background: rgba(0, 220, 255, 0.025);
+
+    border-bottom: 1px solid rgba(0, 220, 255, 0.13);
 }
 
 .registration-header h3 {
-    margin-bottom: .35rem;
+    margin-bottom: 0.35rem;
+
     color: var(--text-primary);
     font-weight: 700;
 }
@@ -30,262 +30,413 @@
     color: var(--text-muted);
 }
 
-/* =========================================
-   Wizard
-========================================= */
+
+/* =========================================================
+   2. WIZARD
+========================================================= */
 
 .wizard {
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 2rem;
+
+    background: rgba(0, 220, 255, 0.018);
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
 }
 
 .wizard-step {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     min-width: 140px;
+    position: relative;
+    z-index: 1;
 }
 
 .wizard-step span {
-    margin-top: .75rem;
-    font-size: .9rem;
+    margin-top: 0.75rem;
+
     color: var(--text-muted);
+    font-size: 0.88rem;
+
     transition: var(--transition);
 }
 
-.circle {
 
+/* Wizard circle */
+
+.circle {
     width: 48px;
     height: 48px;
-
-    border-radius: 50%;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    font-weight: 600;
+    border-radius: 50%;
 
-    border: 2px solid var(--border);
     background: var(--bg-surface-2);
     color: var(--text-secondary);
 
-    transition: var(--transition);
+    border: 1px solid var(--border);
 
+    font-weight: 600;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    transition: var(--transition);
 }
 
-/* completed */
+
+/* Completed */
 
 .wizard-step.completed .circle {
+    background: linear-gradient(135deg, #0cb49e, #079b87);
 
-    background: var(--success);
-    border-color: var(--success);
+    border-color: #0cb49e;
     color: white;
 
+    box-shadow: 0 0 15px rgba(12, 180, 158, 0.2);
 }
 
-/* active */
+
+/* Active */
 
 .wizard-step.active .circle {
+    background: linear-gradient(135deg, #0cb49e, #00a9c7);
 
-    background: var(--primary);
-    border-color: var(--primary);
+    border-color: #38e1d0;
     color: white;
 
-    box-shadow: 0 0 0 6px var(--primary-light);
-
+    box-shadow:
+        0 0 0 5px rgba(12, 180, 158, 0.12),
+        0 0 20px rgba(0, 220, 255, 0.18);
 }
 
 .wizard-step.active span {
-
     color: var(--primary);
-    font-weight: 600;
-
+    font-weight: 700;
 }
 
-/* line */
+
+/* Connector */
 
 .line {
-
     flex: 1;
+
     height: 3px;
+    min-width: 25px;
+
+    margin: 0 12px;
+    margin-bottom: 25px;
+
+    border-radius: 20px;
 
     background: var(--border);
 
-    margin: 0 12px;
-    border-radius: 20px;
-
+    transition: var(--transition);
 }
 
 .line.active {
-
-    background: var(--primary);
-
+    background: linear-gradient(90deg, #0cb49e, #00dcff);
 }
 
-/* =========================================
-   Form
-========================================= */
+
+/* =========================================================
+   3. FORM BODY
+========================================================= */
 
 .form-body {
-
     padding: 2rem;
-
+    background: transparent;
 }
 
-.form-label {
+.registration-page .form-label {
+    display: block;
+
+    margin-bottom: 0.5rem;
 
     color: var(--text-secondary);
     font-weight: 600;
-    margin-bottom: .5rem;
-
 }
 
-.form-control,
-.form-select {
 
-    background: var(--bg-surface-2);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
+/* Inputs */
 
-    border-radius: var(--radius-sm);
+.registration-page .form-control,
+.registration-page .form-select {
     min-height: 48px;
 
+    padding: 0.7rem 0.9rem;
+
+    background: var(--bg-surface-2) !important;
+    color: var(--text-primary) !important;
+
+    border: 1px solid var(--border) !important;
+    border-radius: 10px;
+
+    box-shadow: none;
+
     transition: var(--transition);
-
 }
 
-textarea.form-control {
-
-    min-height: 160px;
-
+.registration-page textarea.form-control {
+    min-height: 140px;
+    resize: vertical;
 }
 
-.form-control:focus,
-.form-select:focus {
 
-    border-color: var(--primary);
-    box-shadow: 0 0 0 .2rem var(--primary-light);
+/* Focus */
 
+.registration-page .form-control:focus,
+.registration-page .form-select:focus {
+    background: var(--bg-surface-2) !important;
+
+    color: var(--text-primary) !important;
+
+    border-color: var(--primary) !important;
+
+    box-shadow: 0 0 0 3px rgba(12, 180, 158, 0.12) !important;
 }
 
-/* =========================================
-   Footer
-========================================= */
+
+/* Placeholder */
+
+.registration-page .form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+
+/* Dropdown options */
+
+.registration-page .form-select option {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+   4. FORM SECTION HEADERS
+========================================================= */
+
+.registration-page .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid rgba(0, 220, 255, 0.14);
+}
+
+.registration-page .section-header::before {
+    content: "";
+
+    width: 4px;
+    height: 22px;
+
+    border-radius: 5px;
+
+    background: linear-gradient(180deg, #00dcff, #0cb49e);
+
+    box-shadow: 0 0 10px rgba(12, 180, 158, 0.2);
+}
+
+.registration-page .section-header h5 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   5. FOOTER
+========================================================= */
 
 .wizard-footer {
-
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 
     padding: 1.5rem 2rem;
 
-    border-top: 1px solid var(--border-light);
+    background: rgba(0, 220, 255, 0.025);
 
-    background: var(--bg-surface);
-
+    border-top: 1px solid rgba(0, 220, 255, 0.13);
 }
 
-/* =========================================
-   Buttons
-========================================= */
 
-.btn-primary {
+/* =========================================================
+   6. BUTTONS
+========================================================= */
 
-    background: var(--primary);
-    border-color: var(--primary);
+.registration-page .btn-primary {
+    background: linear-gradient(135deg, #0cb49e, #079b87);
 
+    border: 1px solid #0cb49e;
+    color: white;
+
+    font-weight: 600;
+    border-radius: 9px;
+
+    transition: var(--transition);
 }
 
-.btn-primary:hover {
+.registration-page .btn-primary:hover {
+    background: linear-gradient(135deg, #10cbb1, #0aa994);
 
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
+    border-color: #10cbb1;
 
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 18px rgba(12, 180, 158, 0.2);
 }
 
-.btn-outline-secondary {
+.registration-page .btn-outline-secondary {
+    background: transparent;
 
-    border-color: var(--border);
+    border: 1px solid var(--border);
     color: var(--text-secondary);
 
+    border-radius: 9px;
+
+    transition: var(--transition);
 }
 
-.btn-outline-secondary:hover {
+.registration-page .btn-outline-secondary:hover {
+    background: rgba(12, 180, 158, 0.08);
 
-    background: var(--bg-hover);
+    border-color: var(--primary);
     color: var(--text-primary);
-    border-color: var(--border);
-
 }
 
 
-.risk-very-low{
-    background:var(--risk-very-low);
-    color:#fff;
+/* =========================================================
+   7. RISK RATING BADGES
+========================================================= */
+
+.registration-page .risk-very-low {
+    background: var(--risk-very-low);
+    color: #fff;
 }
 
-.risk-low{
-    background:var(--risk-low);
-    color:#111827;
+.registration-page .risk-low {
+    background: var(--risk-low);
+    color: #111827;
 }
 
-.risk-medium{
-    background:var(--risk-medium);
-    color:#fff;
+.registration-page .risk-medium {
+    background: var(--risk-medium);
+    color: #fff;
 }
 
-.risk-high{
-    background:var(--risk-high);
-    color:#fff;
+.registration-page .risk-high {
+    background: var(--risk-high);
+    color: #fff;
 }
 
-.risk-very-high{
-    background:var(--risk-very-high);
-    color:#fff;
-}
-.risk-badge {
-    transition: all 0.6s ease;
+.registration-page .risk-very-high {
+    background: var(--risk-very-high);
+    color: #fff;
 }
 
-.section-header {
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color);
+.registration-page .risk-badge {
+    transition: all 0.3s ease;
 }
 
-.section-header h5 {
-    font-weight: 600;
+
+/* =========================================================
+   8. LIGHT MODE
+========================================================= */
+
+body.light-mode .wizard {
+    background: rgba(12, 180, 158, 0.025);
+    border-bottom-color: rgba(15, 23, 42, 0.07);
 }
 
-/* =========================================
-   Responsive
-========================================= */
+body.light-mode .wizard-footer {
+    background: rgba(255, 255, 255, 0.25);
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
 
-@media (max-width:768px) {
+body.light-mode .circle {
+    background: #f1f5f9;
+    border-color: #dbe4ec;
+    color: #64748b;
+}
+
+body.light-mode .registration-page .form-control,
+body.light-mode .registration-page .form-select {
+    background: rgba(255, 255, 255, 0.85) !important;
+    color: var(--text-primary) !important;
+
+    border-color: rgba(15, 23, 42, 0.13) !important;
+}
+
+body.light-mode .registration-page .form-control:focus,
+body.light-mode .registration-page .form-select:focus {
+    background: #fff !important;
+}
+
+body.light-mode .registration-page .form-select option {
+    background: #fff;
+    color: #172033;
+}
+
+body.light-mode .registration-page .section-header {
+    border-bottom-color: rgba(12, 180, 158, 0.16);
+}
+
+
+/* =========================================================
+   9. RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
 
     .wizard {
-
         overflow-x: auto;
         justify-content: flex-start;
-        padding: 1.5rem;
-
+        padding: 1.5rem 1rem;
     }
 
     .wizard-step {
-
         min-width: 110px;
-
     }
 
-    .registration-header,
+    .line {
+        min-width: 20px;
+        margin-left: 6px;
+        margin-right: 6px;
+    }
+
     .form-body,
     .wizard-footer {
-
         padding: 1.25rem;
+    }
 
+    .wizard-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================================
+   10. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wizard *,
+    .registration-page * {
+        transition: none !important;
     }
 
 }
