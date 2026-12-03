@@ -481,7 +481,7 @@
                  
                    
                     <!-- STEP 02: RISK ASSESSMENT -->
-                    <section class="registration-step-panel assessment-step" data-step="2" >
+                    <section class="registration-step-panel assessment-step" data-step="2">
 
                         <div class="risk-assessment-form">
 
@@ -732,12 +732,13 @@
   
 
 
+                       
                         <!-- STEP 03: CONTROLS & MITIGATION -->
-                        <section class="registration-step-panel mitigation-step" data-step="3" >
+                        <section class="registration-step-panel mitigation-step" data-step="3">
 
                             <div class="risk-mitigation-form">
 
-                                <!-- Existing risk effects -->
+                                <!-- SECTION 01: POTENTIAL EFFECTS -->
                                 <div class="mitigation-section">
 
                                     <div class="mitigation-section-heading">
@@ -756,7 +757,7 @@
                                             Potential Effects <span class="required-star">*</span>
                                         </label>
 
-                                        <select id="Effect" name="Effect" class="assessment-select" required>
+                                        <select id="Effect" name="Effect" class="form-select registration-input" required>
                                             <option value="">Select Potential Effect</option>
                                         </select>
 
@@ -768,7 +769,8 @@
 
                                 </div>
 
-                                <!-- Existing controls -->
+
+                                <!-- SECTION 02: EXISTING CONTROLS -->
                                 <div class="mitigation-section">
 
                                     <div class="mitigation-section-heading">
@@ -789,7 +791,7 @@
 
                                         <textarea id="ExistingMitigation" name="ExistingMitigation"
                                                   class="form-control registration-textarea" rows="5"
-                                                  placeholder="Describe the existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
+                                                  placeholder="Describe existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
 
                                         <div class="mitigation-field-hint">
                                             <i class="bi bi-info-circle"></i>
@@ -800,80 +802,358 @@
 
                                     </div>
 
-                                    <!-- Mitigation effectiveness -->
-                                    <div class="mitigation-section">
+
+                                    <!-- SECTION 03: RESIDUAL RISK ASSESSMENT -->
+                                    <div class="mitigation-section residual-assessment-section">
 
                                         <div class="mitigation-section-heading">
                                             <div class="mitigation-section-icon">
                                                 <i class="bi bi-speedometer2"></i>
                                             </div>
                                             <div>
-                                                <h4>Control Effectiveness</h4>
-                                                <p>Evaluate how effectively the current controls manage the risk.</p>
+                                                <h4>Residual Risk Assessment</h4>
+                                                <p>Evaluate the remaining risk after considering existing mitigation controls.
+                                                </p>
                                             </div>
                                             <span class="section-index">03</span>
                                         </div>
 
-                                        <div class="row g-4">
 
-                                            <div class="col-lg-7">
-                                                <label class="form-label" for="MitigationRating">
+                                        <!-- RATING SELECTIONS -->
+                                        <div class="residual-selection-grid">
+
+                                            <!-- INHERENT RISK -->
+                                            <div class="residual-selection-card">
+
+                                                <div class="residual-selection-icon">
+                                                    <i class="bi bi-graph-up-arrow"></i>
+                                                </div>
+
+                                                <label for="InherentRiskDisplay">
+                                                    Inherent Risk Rating
+                                                </label>
+
+                                                <input type="text" id="InherentRiskDisplay"
+                                                       class="form-control registration-input" value=""
+                                                       placeholder="Calculated from Step 2" readonly />
+
+                                                <small>
+                                                    Automatically calculated from probability and impact.
+                                                </small>
+
+                                            </div>
+
+
+                                            <!-- MITIGATION RATING -->
+                                            <div class="residual-selection-card">
+
+                                                <div class="residual-selection-icon">
+                                                    <i class="bi bi-shield-lock"></i>
+                                                </div>
+
+                                                <label for="MitigationRating">
                                                     Mitigation Rating <span class="required-star">*</span>
                                                 </label>
 
-                                                <div class="mitigation-select-wrapper">
-                                                    <i class="bi bi-shield-lock"></i>
+                                                <select id="MitigationRating" name="MitigationRating"
+                                                        class="form-select registration-input" required>
+                                                    <option value="">Select mitigation rating...</option>
+                                                </select>
 
-                                                    <select id="MitigationRating" name="MitigationRating"
-                                                            class="form-select registration-input" required>
-                                                        <option value="">Select mitigation rating...</option>
-                                                    </select>
+                                                <small>
+                                                    Rate the effectiveness of existing mitigation measures.
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- RESIDUAL RISK MATRIX -->
+                                        <div class="residual-matrix-panel">
+
+                                            <div class="residual-matrix-heading">
+                                                <div>
+                                                    <h5>Residual Risk Matrix</h5>
+                                                    <p>
+                                                        Select a mitigation rating to identify the remaining
+                                                        risk exposure.
+                                                    </p>
                                                 </div>
 
-                                                <div class="form-text">
-                                                    Select the rating that reflects the effectiveness of existing mitigation
-                                                    measures.
+                                                <span class="residual-matrix-tag">
+                                                    <i class="bi bi-grid-3x3"></i>
+                                                    5 × 5 MATRIX
+                                                </span>
+                                            </div>
+
+
+                                            <div class="residual-matrix-container">
+
+                                                <div class="residual-matrix-y-label">
+                                                    INHERENT RISK
+                                                </div>
+
+                                                <div class="residual-matrix-content">
+
+                                                    <!-- COLUMN HEADINGS -->
+                                                    <div class="residual-column-labels">
+                                                        <span>VERY WEAK</span>
+                                                        <span>WEAK</span>
+                                                        <span>MODERATE</span>
+                                                        <span>STRONG</span>
+                                                        <span>VERY STRONG</span>
+                                                    </div>
+
+
+                                                    <!-- MATRIX ROWS -->
+                                                    <div class="residual-matrix">
+
+                                                        <!-- VERY HIGH -->
+                                                        <div class="residual-matrix-row">
+                                                            <div class="residual-matrix-cell matrix-very-high"
+                                                                 data-inherent="Very High" data-mitigation="VeryWeak">
+                                                                <span class="residual-cell-result">Very High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-high"
+                                                                 data-inherent="Very High" data-mitigation="Weak">
+                                                                <span class="residual-cell-result">Very High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-high"
+                                                                 data-inherent="Very High" data-mitigation="Moderate">
+                                                                <span class="residual-cell-result">Very High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-high"
+                                                                 data-inherent="Very High" data-mitigation="Strong">
+                                                                <span class="residual-cell-result">High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-moderate"
+                                                                 data-inherent="Very High" data-mitigation="VeryStrong">
+                                                                <span class="residual-cell-result">Moderate</span>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <!-- HIGH -->
+                                                        <div class="residual-matrix-row">
+                                                            <div class="residual-matrix-cell matrix-high" data-inherent="High"
+                                                                 data-mitigation="VeryWeak">
+                                                                <span class="residual-cell-result">High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-high" data-inherent="High"
+                                                                 data-mitigation="Weak">
+                                                                <span class="residual-cell-result">High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-high" data-inherent="High"
+                                                                 data-mitigation="Moderate">
+                                                                <span class="residual-cell-result">High</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-moderate"
+                                                                 data-inherent="High" data-mitigation="Strong">
+                                                                <span class="residual-cell-result">Moderate</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-low" data-inherent="High"
+                                                                 data-mitigation="VeryStrong">
+                                                                <span class="residual-cell-result">Low</span>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <!-- MODERATE -->
+                                                        <div class="residual-matrix-row">
+                                                            <div class="residual-matrix-cell matrix-moderate"
+                                                                 data-inherent="Moderate" data-mitigation="VeryWeak">
+                                                                <span class="residual-cell-result">Moderate</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-moderate"
+                                                                 data-inherent="Moderate" data-mitigation="Weak">
+                                                                <span class="residual-cell-result">Moderate</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-moderate"
+                                                                 data-inherent="Moderate" data-mitigation="Moderate">
+                                                                <span class="residual-cell-result">Moderate</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-low"
+                                                                 data-inherent="Moderate" data-mitigation="Strong">
+                                                                <span class="residual-cell-result">Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Moderate" data-mitigation="VeryStrong">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <!-- LOW -->
+                                                        <div class="residual-matrix-row">
+                                                            <div class="residual-matrix-cell matrix-low" data-inherent="Low"
+                                                                 data-mitigation="VeryWeak">
+                                                                <span class="residual-cell-result">Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-low" data-inherent="Low"
+                                                                 data-mitigation="Weak">
+                                                                <span class="residual-cell-result">Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-low" data-inherent="Low"
+                                                                 data-mitigation="Moderate">
+                                                                <span class="residual-cell-result">Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Low" data-mitigation="Strong">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Low" data-mitigation="VeryStrong">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                        </div>
+
+
+                                                        <!-- VERY LOW -->
+                                                        <div class="residual-matrix-row">
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Very Low" data-mitigation="VeryWeak">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Very Low" data-mitigation="Weak">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Very Low" data-mitigation="Moderate">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Very Low" data-mitigation="Strong">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                            <div class="residual-matrix-cell matrix-very-low"
+                                                                 data-inherent="Very Low" data-mitigation="VeryStrong">
+                                                                <span class="residual-cell-result">Very Low</span>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+
+                                                    <!-- X AXIS -->
+                                                    <div class="residual-matrix-x-label">
+                                                        MITIGATION EFFECTIVENESS
+                                                    </div>
+
                                                 </div>
                                             </div>
 
-                                            <div class="col-lg-5">
-                                                <label class="form-label" for="MitigationPlannedDate">
-                                                    Planned Mitigation Date
-                                                </label>
 
-                                                <div class="mitigation-select-wrapper">
-                                                    <i class="bi bi-calendar-check"></i>
+                                            <!-- MATRIX LEGEND -->
+                                            <div class="residual-matrix-legend">
 
-                                                    <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
-                                                           class="form-control registration-input" />
+                                                <div class="residual-legend-item">
+                                                    <span class="residual-legend-dot legend-very-low"></span>
+                                                    Very Low
                                                 </div>
 
-                                                <div class="form-text">
-                                                    Target date for implementing planned mitigation actions.
+                                                <div class="residual-legend-item">
+                                                    <span class="residual-legend-dot legend-low"></span>
+                                                    Low
+                                                </div>
+
+                                                <div class="residual-legend-item">
+                                                    <span class="residual-legend-dot legend-moderate"></span>
+                                                    Moderate
+                                                </div>
+
+                                                <div class="residual-legend-item">
+                                                    <span class="residual-legend-dot legend-high"></span>
+                                                    High
+                                                </div>
+
+                                                <div class="residual-legend-item">
+                                                    <span class="residual-legend-dot legend-very-high"></span>
+                                                    Very High
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="residual-matrix-note">
+                                                <i class="bi bi-info-circle"></i>
+                                                <span>
+                                                    Residual risk represents the remaining exposure after
+                                                    considering the effectiveness of existing controls.
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+
+                                        <!-- RESIDUAL RESULT -->
+                                        <div class="residual-result-panel">
+
+                                            <div class="residual-result-info">
+                                                <div class="residual-result-icon">
+                                                    <i class="bi bi-shield-check"></i>
+                                                </div>
+
+                                                <div>
+                                                    <h5>Calculated Residual Risk</h5>
+                                                    <p>Automatically determined from inherent risk and mitigation rating.</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="residual-result-value">
+                                                <span class="residual-result-caption">RESIDUAL RISK LEVEL</span>
+
+                                                <div id="ResidualRiskBadge" class="residual-result-badge">
+                                                    <i class="bi bi-hourglass-split"></i>
+                                                    <span>Select Mitigation Rating</span>
                                                 </div>
                                             </div>
 
                                         </div>
 
-                                    </div>
 
-                                    <!-- Recommendation section -->
-                                    <div id="recommendationSection" class="mitigation-recommendation">
+                                        <!-- PLANNED MITIGATION DATE -->
+                                        <div class="residual-date-field">
 
-                                        <div class="recommendation-icon">
-                                            <i class="bi bi-lightbulb"></i>
+                                            <label class="form-label" for="MitigationPlannedDate">
+                                                Planned Mitigation Date
+                                            </label>
+
+                                            <div class="mitigation-select-wrapper">
+                                                <i class="bi bi-calendar-check"></i>
+
+                                                <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
+                                                       class="form-control registration-input" />
+                                            </div>
+
+                                            <div class="form-text">
+                                                Target date for implementing additional mitigation actions.
+                                            </div>
+
                                         </div>
 
-                                        <div class="recommendation-content">
-                                            <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
-                                            <h4>Mitigation Recommendation</h4>
-                                            <p>
-                                                Review the current controls and identify additional measures
-                                                that may be needed to reduce the remaining risk exposure.
-                                            </p>
 
-                                            <!-- Preserve any existing recommendation fields or
-                     dynamically generated content inside this section. -->
+                                        <!-- RECOMMENDATION -->
+                                        <div id="recommendationSection" class="mitigation-recommendation d-none">
+
+                                            <div class="recommendation-icon">
+                                                <i class="bi bi-lightbulb"></i>
+                                            </div>
+
+                                            <div class="recommendation-content">
+                                                <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
+                                                <h4>Mitigation Recommendation</h4>
+
+                                                <p>
+                                                    Review the current controls and identify additional measures
+                                                    needed to reduce the remaining risk exposure.
+                                                </p>
+
+                                                <textarea id="Recommendation" name="Recommendation"
+                                                          class="form-control registration-textarea" rows="4"
+                                                          placeholder="Describe the additional actions required to reduce the residual risk..."></textarea>
+                                            </div>
 
                                         </div>
 
@@ -881,7 +1161,10 @@
 
                                 </div>
 
+                                <input type="hidden" id="ResidualRiskLevel" name="ResidualRiskLevel" value="" />
+
                             </section>
+
 
 
                     

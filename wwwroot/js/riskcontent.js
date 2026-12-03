@@ -258,47 +258,49 @@ const MitigationRatings = [
   { value: "VeryStrong", text: "Very Strong" }
 ];
 
+
 const ResidualRiskMatrix = {
-  "Very High": {
-    VeryWeak: "Very High",
-    Weak: "Very High",
-    Moderate: "Very High",
-    Strong: "High",
-    VeryStrong: "Medium"
-  },
+    "Very High": {
+        VeryWeak: "Very High",
+        Weak: "Very High",
+        Moderate: "Very High",
+        Strong: "High",
+        VeryStrong: "Moderate"
+    },
 
-  "High": {
-    VeryWeak: "High",
-    Weak: "High",
-    Moderate: "High",
-    Strong: "Medium",
-    VeryStrong: "Low"
-  },
+    "High": {
+        VeryWeak: "High",
+        Weak: "High",
+        Moderate: "High",
+        Strong: "Moderate",
+        VeryStrong: "Low"
+    },
 
-  "Moderate": {
-    VeryWeak: "Moderate",
-    Weak: "Moderate",
-    Moderate: "Moderate",
-    Strong: "Low",
-    VeryStrong: "Very Low"
-  },
+    "Moderate": {
+        VeryWeak: "Moderate",
+        Weak: "Moderate",
+        Moderate: "Moderate",
+        Strong: "Low",
+        VeryStrong: "Very Low"
+    },
 
-  "Low": {
-    VeryWeak: "Low",
-    Weak: "Low",
-    Moderate: "Low",
-    Strong: "Very Low",
-    VeryStrong: "Very Low"
-  },
+    "Low": {
+        VeryWeak: "Low",
+        Weak: "Low",
+        Moderate: "Low",
+        Strong: "Very Low",
+        VeryStrong: "Very Low"
+    },
 
-  "Very Low": {
-    VeryWeak: "Very Low",
-    Weak: "Very Low",
-    Moderate: "Very Low",
-    Strong: "Very Low",
-    VeryStrong: "Very Low"
-  }
+    "Very Low": {
+        VeryWeak: "Very Low",
+        Weak: "Very Low",
+        Moderate: "Very Low",
+        Strong: "Very Low",
+        VeryStrong: "Very Low"
+    }
 };
+
 
 /* new inherent risk calculation */
 
