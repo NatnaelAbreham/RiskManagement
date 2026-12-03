@@ -164,14 +164,6 @@ const riskCategories = {
 
 };
 
-/* const Probabilities = [
-  { value: "Rare", text: "Rare", score: 1 },
-  { value: "Unlikely", text: "Unlikely", score: 2 },
-  { value: "Possible", text: "Possible", score: 3 },
-  { value: "Likely", text: "Likely", score: 4 },
-  { value: "AlmostCertain", text: "Almost Certain", score: 5 }
-]; */
-
 const Causes = [
   { value: "AbsenceOfInternalControl", text: "Absence Of Internal Control" },
   { value: "AbuseOfAuthority", text: "Abuse Of Authority" },
@@ -243,23 +235,12 @@ const RiskCategories = [
   { value: "CustomerProductRisk", text: "Customer & Product Risk" }
 ];
 
-
-/* const ImpactLevels = [
-  { value: "VeryLow", text: "Very Low", score: 1 },
-  { value: "Low", text: "Low", score: 2 },
-  { value: "Medium", text: "Medium", score: 3 },
-  { value: "High", text: "High", score: 4 },
-  { value: "VeryHigh", text: "Very High", score: 5 }
-]; */
-
-
 const RiskRatings = [
   { value: "Low", text: "Low" },
   { value: "Medium", text: "Medium" },
   { value: "High", text: "High" },
   { value: "Extreme", text: "Extreme" }
 ];
-
 
 const ResidualRiskLevels = [
   { value: "Low", text: "Low" },
@@ -277,49 +258,6 @@ const MitigationRatings = [
   { value: "VeryStrong", text: "Very Strong" }
 ];
 
-/* const RiskMatrix = {
-
-  Rare: {
-    VeryLow: "Very Low",
-    Low: "Very Low",
-    Medium: "Low",
-    High: "Low",
-    VeryHigh: "Medium"
-  },
-
-  Unlikely: {
-    VeryLow: "Very Low",
-    Low: "Low",
-    Medium: "Medium",
-    High: "Medium",
-    VeryHigh: "High"
-  },
-
-  Possible: {
-    VeryLow: "Low",
-    Low: "Medium",
-    Medium: "Medium",
-    High: "High",
-    VeryHigh: "High"
-  },
-
-  Likely: {
-    VeryLow: "Low",
-    Low: "Medium",
-    Medium: "High",
-    High: "High",
-    VeryHigh: "Very High"
-  },
-
-  AlmostCertain: {
-    VeryLow: "Medium",
-    Low: "Medium",
-    Medium: "Medium",
-    High: "Very High",
-    VeryHigh: "Very High"
-  }
-
-}; */
 const ResidualRiskMatrix = {
   "Very High": {
     VeryWeak: "Very High",
@@ -361,9 +299,6 @@ const ResidualRiskMatrix = {
     VeryStrong: "Very Low"
   }
 };
-
-
-
 
 /* new inherent risk calculation */
 
