@@ -163,97 +163,86 @@ let inherentRiskRating = "";
 
 function updateRiskRating() {
 
-  const probability = probabilitySelect.value;
-  const impact = impactSelect.value;
+    const probability = probabilitySelect.value;
+    const impact = impactSelect.value;
 
-  if (!probability || !impact) {
+    // Clear previous matrix selection
+    document.querySelectorAll(".risk-matrix .matrix-cell")
+        .forEach(cell => cell.classList.remove("selected"));
 
-    badge.className =
-      "badge fs-6 px-4 py-3 rounded-pill bg-secondary";
+    const resultText = document.getElementById("InherentRiskResultText");
 
-    badge.textContent =
-      "Select Probability & Impact";
+    if (!probability || !impact) {
 
-    inherentRiskRating = "";
+        inherentRiskRating = "";
 
-    document.getElementById("InherentRiskRating").value = "";
+        document.getElementById("InherentRiskRating").value = "";
+        document.getElementById("ResidualRiskLevel").value = "";
 
-    document.getElementById("ResidualRiskLevel").value = "";
+        resultText.textContent = "Awaiting Assessment";
 
-    updateResidualRisk();
+        //updateResidualRisk();
 
-    return;
-  }
+        return;
+    }
 
-  // Get Probability score
-  const probabilityScore = Probabilities.find(
-    p => p.value === probability
-  )?.score;
+    const probabilityScore = Probabilities.find(
+        p => p.value === probability
+    )?.score;
 
-  // Get Impact score
-  const impactScore = ImpactLevels.find(
-    i => i.value === impact
-  )?.score;
+    const impactScore = ImpactLevels.find(
+        i => i.value === impact
+    )?.score;
 
-  // Calculate risk score
-  const inherentRiskScore =
-    probabilityScore * impactScore;
+    const inherentRiskScore = probabilityScore * impactScore;
 
-  // Determine risk rating
-  if (inherentRiskScore == 1 ) {
-    inherentRiskRating = "Very Low";
-  }
-  else if (inherentRiskScore > 1 && inherentRiskScore <= 4) {
-    inherentRiskRating = "Low";
-  }
-  else if (inherentRiskScore >= 5 && inherentRiskScore <= 9) {
-    inherentRiskRating = "Moderate";
-  }
-  else if (inherentRiskScore >= 10 && inherentRiskScore <= 15) {
-    inherentRiskRating = "High";
-  }
-  else if (inherentRiskScore >= 16 && inherentRiskScore <= 25) {
-    inherentRiskRating = "Very High";
-  }
+    // Determine risk classification
+    if (inherentRiskScore === 1) {
+        inherentRiskRating = "Very Low";
+    }
+    else if (inherentRiskScore <= 4) {
+        inherentRiskRating = "Low";
+    }
+    else if (inherentRiskScore <= 9) {
+        inherentRiskRating = "Moderate";
+    }
+    else if (inherentRiskScore <= 15) {
+        inherentRiskRating = "High";
+    }
+    else {
+        inherentRiskRating = "Very High";
+    }
 
-  // Reset badge classes
-  badge.className =
-    "badge fs-6 px-4 py-3 rounded-pill risk-badge";
+    // Matrix rows are ordered probability 5, 4, 3, 2, 1.
+    const rowIndex = 5 - probabilityScore;
+    const columnIndex = impactScore - 1;
 
-  // Apply rating color
-  switch (inherentRiskRating) {
+    const matrixRows = document.querySelectorAll(
+        ".risk-matrix .matrix-row"
+    );
 
-  case "Very Low":
-    badge.classList.add("risk-very-low");
-    break;
+    const selectedRow = matrixRows[rowIndex];
 
-  case "Low":
-    badge.classList.add("risk-low");
-    break;
+    if (selectedRow) {
 
-  case "Moderate":
-    badge.classList.add("risk-medium");
-    break;
+        const cells = selectedRow.querySelectorAll(".matrix-cell");
+        const selectedCell = cells[columnIndex];
 
-  case "High":
-    badge.classList.add("risk-high");
-    break;
+        if (selectedCell) {
+            selectedCell.classList.add("selected");
+        }
+    }
 
-  case "Very High":
-    badge.classList.add("risk-very-high");
-    break;
-}
+    // Update result
+    resultText.textContent =
+        `${inherentRiskRating} (${inherentRiskScore}/25)`;
 
-  // Display rating and score
-  badge.textContent =
-    `${inherentRiskRating} (${inherentRiskScore}/25)`;
+    // Store calculated rating
+    document.getElementById("InherentRiskRating").value =
+        inherentRiskRating;
 
-  // Store rating
-  document.getElementById("InherentRiskRating").value =
-    inherentRiskRating;
-
-  // Update residual risk
-  updateResidualRisk();
+    // Recalculate residual risk
+   // updateResidualRisk();
 }
 
 const residualBadge = document.getElementById("ResidualRiskBadge");

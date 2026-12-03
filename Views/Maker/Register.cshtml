@@ -5,12 +5,13 @@
 
 @section Styles {
     <link href="~/css/register.css" rel="stylesheet" />
+    <link href="~/css/matrix.css" rel="stylesheet" />
 }
 
 @section Scripts {
     <script src="~/js/riskcontent.js"></script>
     <script src="~/js/riskregistration.js"></script>
-    <script src="~/js/matrix.js"></script>
+    @* <script src="~/js/matrix.js"></script> *@
 }
 
 <div class="risk-registration">
@@ -203,15 +204,19 @@
         <div class="risk-panel-body registration-panel-body">
 
             <form id="createRiskForm" autocomplete="off">
+                <input type="hidden" id="InherentRiskRating" name="InherentRiskRating">
+                <input type="hidden" id="ResidualRiskLevel" name="ResidualRiskLevel">
 
                 <div class="registration-step-content">
 
                    
+                 
+
                     <!-- =========================================
                        STEP 01: RISK IDENTIFICATION
                     ========================================== -->
 
-                    <div class="risk-identification-form">
+                    <div class="risk-identification-form" hidden>
 
                         <!-- SECTION 1: RISK CONTEXT -->
 
@@ -473,36 +478,28 @@
                         </div>
 
                     </div>
-
-
                  
                    
-                    <!-- =====================================================
-                      STEP 02: RISK ASSESSMENT
-                    ===================================================== -->
-
-                    <section class="registration-step-panel assessment-step" data-step="2" hidden>
+                    <!-- STEP 02: RISK ASSESSMENT -->
+                    <section class="registration-step-panel assessment-step" data-step="2">
 
                         <div class="risk-assessment-form">
 
-                            <!-- 01. RISK EVALUATION -->
+                            <!-- Assessment inputs -->
                             <div class="assessment-section">
-
                                 <div class="assessment-section-heading">
                                     <div class="assessment-section-icon">
                                         <i class="bi bi-sliders"></i>
                                     </div>
-
                                     <div>
                                         <h4>Risk Evaluation</h4>
                                         <p>Evaluate the likelihood and potential impact of this risk.</p>
                                     </div>
-
                                     <span class="section-index">01</span>
                                 </div>
 
                                 <div class="row g-4">
-
+                                
                                     <!-- Probability -->
                                     <div class="col-lg-6">
                                         <label class="form-label" for="Probability">
@@ -515,16 +512,10 @@
                                             </div>
 
                                             <div class="assessment-field-content">
-                                                <select id="Probability" name="Probability"
-                                                        class="form-select registration-input assessment-select" required>
-                                                    <option value="">Select probability...</option>
-                                                    <option value="1">1 - Rare</option>
-                                                    <option value="2">2 - Unlikely</option>
-                                                    <option value="3">3 - Possible</option>
-                                                    <option value="4">4 - Likely</option>
-                                                    <option value="5">5 - Almost Certain</option>
+                                                <select class="form-select assessment-select" id="Probability"
+                                                        name="Probability" required>
+                                                    <option value="" selected disabled>Select Probability</option>
                                                 </select>
-
                                                 <small>How likely is this risk to occur?</small>
                                             </div>
                                         </div>
@@ -542,16 +533,10 @@
                                             </div>
 
                                             <div class="assessment-field-content">
-                                                <select id="ImpactLevel" name="ImpactLevel"
-                                                        class="form-select registration-input assessment-select" required>
-                                                    <option value="">Select impact level...</option>
-                                                    <option value="1">1 - Very Low</option>
-                                                    <option value="2">2 - Low</option>
-                                                    <option value="3">3 - Moderate</option>
-                                                    <option value="4">4 - High</option>
-                                                    <option value="5">5 - Very High</option>
+                                                <select class="form-select assessment-select" id="ImpactLevel"
+                                                        name="ImpactLevel" required>
+                                                    <option value="" selected disabled>Select Impact</option>
                                                 </select>
-
                                                 <small>How severe would the consequences be?</small>
                                             </div>
                                         </div>
@@ -560,37 +545,30 @@
                                 </div>
                             </div>
 
-
-                            <!-- 02. INHERENT RISK MATRIX -->
+                            <!-- Risk matrix -->
                             <div class="assessment-section matrix-section">
 
                                 <div class="assessment-section-heading">
                                     <div class="assessment-section-icon">
                                         <i class="bi bi-grid-3x3"></i>
                                     </div>
-
                                     <div>
                                         <h4>Inherent Risk Matrix</h4>
-                                        <p>
-                                            Identify the inherent risk exposure using the
-                                            probability and impact assessment.
+                                        <p>Use the matrix to understand the relationship between probability and impact.
                                         </p>
                                     </div>
-
                                     <span class="section-index">02</span>
                                 </div>
 
                                 <div class="risk-matrix-container">
 
-                                    <div class="matrix-y-axis">
-                                        <span>PROBABILITY</span>
+                                    <div class="matrix-axis-label matrix-y-label">
+                                        PROBABILITY
                                     </div>
 
                                     <div class="risk-matrix-content">
 
-                                        <!-- Impact axis labels -->
                                         <div class="matrix-column-labels">
-                                            <span class="matrix-axis-spacer"></span>
                                             <span>VERY LOW</span>
                                             <span>LOW</span>
                                             <span>MODERATE</span>
@@ -598,90 +576,61 @@
                                             <span>VERY HIGH</span>
                                         </div>
 
-                                        <!-- Matrix -->
-                                        <div class="risk-matrix" id="inherentRiskMatrix">
+                                        
+                                        <div class="risk-matrix">
 
                                             <!-- Probability 5 -->
                                             <div class="matrix-row">
                                                 <span class="matrix-row-label">5</span>
-
-                                                <div class="matrix-cell matrix-medium" data-probability="5"
-                                                     data-impact="1" data-score="5">5</div>
-                                                <div class="matrix-cell matrix-high" data-probability="5"
-                                                     data-impact="2" data-score="10">10</div>
-                                                <div class="matrix-cell matrix-high" data-probability="5"
-                                                     data-impact="3" data-score="15">15</div>
-                                                <div class="matrix-cell matrix-extreme" data-probability="5"
-                                                     data-impact="4" data-score="20">20</div>
-                                                <div class="matrix-cell matrix-extreme" data-probability="5"
-                                                     data-impact="5" data-score="25">25</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="5">5</div>
+                                                <div class="matrix-cell matrix-high" data-score="10">10</div>
+                                                <div class="matrix-cell matrix-high" data-score="15">15</div>
+                                                <div class="matrix-cell matrix-very-high" data-score="20">20</div>
+                                                <div class="matrix-cell matrix-very-high" data-score="25">25</div>
                                             </div>
 
                                             <!-- Probability 4 -->
                                             <div class="matrix-row">
                                                 <span class="matrix-row-label">4</span>
-
-                                                <div class="matrix-cell matrix-low" data-probability="4" data-impact="1"
-                                                     data-score="4">4</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="4"
-                                                     data-impact="2" data-score="8">8</div>
-                                                <div class="matrix-cell matrix-high" data-probability="4"
-                                                     data-impact="3" data-score="12">12</div>
-                                                <div class="matrix-cell matrix-high" data-probability="4"
-                                                     data-impact="4" data-score="16">16</div>
-                                                <div class="matrix-cell matrix-extreme" data-probability="4"
-                                                     data-impact="5" data-score="20">20</div>
+                                                <div class="matrix-cell matrix-low" data-score="4">4</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="8">8</div>
+                                                <div class="matrix-cell matrix-high" data-score="12">12</div>
+                                                <div class="matrix-cell matrix-high" data-score="16">16</div>
+                                                <div class="matrix-cell matrix-very-high" data-score="20">20</div>
                                             </div>
 
                                             <!-- Probability 3 -->
                                             <div class="matrix-row">
                                                 <span class="matrix-row-label">3</span>
-
-                                                <div class="matrix-cell matrix-low" data-probability="3" data-impact="1"
-                                                     data-score="3">3</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="3"
-                                                     data-impact="2" data-score="6">6</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="3"
-                                                     data-impact="3" data-score="9">9</div>
-                                                <div class="matrix-cell matrix-high" data-probability="3"
-                                                     data-impact="4" data-score="12">12</div>
-                                                <div class="matrix-cell matrix-high" data-probability="3"
-                                                     data-impact="5" data-score="15">15</div>
+                                                <div class="matrix-cell matrix-low" data-score="3">3</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="6">6</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="9">9</div>
+                                                <div class="matrix-cell matrix-high" data-score="12">12</div>
+                                                <div class="matrix-cell matrix-high" data-score="15">15</div>
                                             </div>
 
                                             <!-- Probability 2 -->
                                             <div class="matrix-row">
                                                 <span class="matrix-row-label">2</span>
-
-                                                <div class="matrix-cell matrix-low" data-probability="2" data-impact="1"
-                                                     data-score="2">2</div>
-                                                <div class="matrix-cell matrix-low" data-probability="2" data-impact="2"
-                                                     data-score="4">4</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="2"
-                                                     data-impact="3" data-score="6">6</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="2"
-                                                     data-impact="4" data-score="8">8</div>
-                                                <div class="matrix-cell matrix-high" data-probability="2"
-                                                     data-impact="5" data-score="10">10</div>
+                                                <div class="matrix-cell matrix-low" data-score="2">2</div>
+                                                <div class="matrix-cell matrix-low" data-score="4">4</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="6">6</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="8">8</div>
+                                                <div class="matrix-cell matrix-high" data-score="10">10</div>
                                             </div>
 
                                             <!-- Probability 1 -->
                                             <div class="matrix-row">
                                                 <span class="matrix-row-label">1</span>
-
-                                                <div class="matrix-cell matrix-low" data-probability="1" data-impact="1"
-                                                     data-score="1">1</div>
-                                                <div class="matrix-cell matrix-low" data-probability="1" data-impact="2"
-                                                     data-score="2">2</div>
-                                                <div class="matrix-cell matrix-low" data-probability="1" data-impact="3"
-                                                     data-score="3">3</div>
-                                                <div class="matrix-cell matrix-low" data-probability="1" data-impact="4"
-                                                     data-score="4">4</div>
-                                                <div class="matrix-cell matrix-medium" data-probability="1"
-                                                     data-impact="5" data-score="5">5</div>
+                                                <div class="matrix-cell matrix-very-low" data-score="1">1</div>
+                                                <div class="matrix-cell matrix-low" data-score="2">2</div>
+                                                <div class="matrix-cell matrix-low" data-score="3">3</div>
+                                                <div class="matrix-cell matrix-low" data-score="4">4</div>
+                                                <div class="matrix-cell matrix-moderate" data-score="5">5</div>
                                             </div>
 
                                         </div>
+
 
                                         <div class="matrix-x-axis">
                                             <span>IMPACT LEVEL</span>
@@ -690,242 +639,89 @@
                                     </div>
                                 </div>
 
-
-                                <!-- Matrix legend -->
                                 <div class="matrix-legend">
                                     <div class="legend-item">
-                                        <span class="legend-dot legend-low"></span>
-                                        <span>Low (1–4)</span>
+                                        <span class="legend-dot matrix-very-low"></span>
+                                        Very Low
                                     </div>
 
                                     <div class="legend-item">
-                                        <span class="legend-dot legend-medium"></span>
-                                        <span>Moderate (5–9)</span>
+                                        <span class="legend-dot matrix-low"></span>
+                                        Low
                                     </div>
 
                                     <div class="legend-item">
-                                        <span class="legend-dot legend-high"></span>
-                                        <span>High (10–15)</span>
+                                        <span class="legend-dot matrix-moderate"></span>
+                                        Moderate
                                     </div>
 
                                     <div class="legend-item">
-                                        <span class="legend-dot legend-extreme"></span>
-                                        <span>Very High (16–25)</span>
+                                        <span class="legend-dot matrix-high"></span>
+                                        High
+                                    </div>
+
+                                    <div class="legend-item">
+                                        <span class="legend-dot matrix-very-high"></span>
+                                        Very High
                                     </div>
                                 </div>
 
                                 <div class="matrix-note">
                                     <i class="bi bi-info-circle"></i>
-                                    <span>
-                                        Risk Score = Probability × Impact. The selected matrix
-                                        position represents inherent exposure before mitigation controls.
-                                    </span>
-                                </div>
-
-                            </div>
-
-
-                            <!-- 03. INHERENT RISK RESULT -->
-                            <div class="assessment-result-section">
-
-                                <div class="assessment-result-heading">
-                                    <div>
-                                        <span class="result-eyebrow">RISK ANALYSIS RESULT</span>
-                                        <h4>Inherent Risk Rating</h4>
-                                        <p>The risk exposure before considering mitigation controls.</p>
-                                    </div>
-
-                                    <div class="result-shield">
-                                        <i class="bi bi-shield-exclamation"></i>
-                                    </div>
-                                </div>
-
-                                <div class="assessment-result-card">
-
-                                    <div class="result-score-area">
-                                        <span class="result-caption">CURRENT RISK LEVEL</span>
-
-                                        <div id="RiskRatingBadge" class="risk-rating-badge">
-                                            <i class="bi bi-hourglass-split"></i>
-                                            <span>Awaiting Assessment</span>
-                                        </div>
-
-                                        <span class="result-description">
-                                            Select probability and impact to calculate the
-                                            inherent risk rating.
-                                        </span>
-                                    </div>
-
-                                    <div class="result-divider"></div>
-
-                                    <div class="result-formula">
-                                        <span class="formula-label">ASSESSMENT FORMULA</span>
-
-                                        <div class="formula-expression">
-                                            <span>Probability</span>
-                                            <i class="bi bi-x-lg"></i>
-                                            <span>Impact</span>
-                                        </div>
-
-                                        <small>Risk Score = Probability × Impact</small>
+                                    <span>The matrix displays the potential risk score based on probability multiplied
+                                        by impact. Final classifications should follow your organization's approved
+                                        risk-rating thresholds.</span>
                                     </div>
 
                                 </div>
 
-                                <input type="hidden" id="InherentRiskRating" name="InherentRiskRating" value="" />
+                                <!-- Inherent risk result -->
+                                <div class="assessment-result-section">
 
-                            </div>
-
-                        </div>
-                    </section>
-
-
-
-                    <!-- STEP 03: CONTROLS & MITIGATION -->
-                    <section class="registration-step-panel mitigation-step" data-step="3" hidden>
-
-                        <div class="risk-mitigation-form">
-
-                            <!-- Existing risk effects -->
-                            <div class="mitigation-section">
-
-                                <div class="mitigation-section-heading">
-                                    <div class="mitigation-section-icon">
-                                        <i class="bi bi-exclamation-diamond"></i>
-                                    </div>
-                                    <div>
-                                        <h4>Potential Risk Effects</h4>
-                                        <p>Describe the consequences if the identified risk occurs.</p>
-                                    </div>
-                                    <span class="section-index">01</span>
-                                </div>
-
-                                <div class="mitigation-field">
-                                    <label class="form-label" for="Effect">
-                                        Potential Effects <span class="required-star">*</span>
-                                    </label>
-
-                                    <textarea id="Effect" name="Effect" class="form-control registration-textarea"
-                                              rows="5"
-                                              placeholder="Describe the possible operational, financial, reputational, compliance, or strategic consequences..."
-                                              required></textarea>
-
-                                    <div class="mitigation-field-hint">
-                                        <i class="bi bi-lightbulb"></i>
-                                        <span>Focus on the impact this risk could have on the organization.</span>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <!-- Existing controls -->
-                            <div class="mitigation-section">
-
-                                <div class="mitigation-section-heading">
-                                    <div class="mitigation-section-icon">
-                                        <i class="bi bi-shield-check"></i>
-                                    </div>
-                                    <div>
-                                        <h4>Existing Mitigation Controls</h4>
-                                        <p>Document the controls and measures already in place.</p>
-                                    </div>
-                                    <span class="section-index">02</span>
-                                </div>
-
-                                <div class="mitigation-field">
-                                    <label class="form-label" for="ExistingMitigation">
-                                        Current Controls and Mitigation Measures
-                                    </label>
-
-                                    <textarea id="ExistingMitigation" name="ExistingMitigation"
-                                              class="form-control registration-textarea" rows="5"
-                                              placeholder="Describe the existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
-
-                                    <div class="mitigation-field-hint">
-                                        <i class="bi bi-info-circle"></i>
-                                        <span>Include controls that are currently implemented, not only proposed
-                                            actions.</span>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <!-- Mitigation effectiveness -->
-                                <div class="mitigation-section">
-
-                                    <div class="mitigation-section-heading">
-                                        <div class="mitigation-section-icon">
-                                            <i class="bi bi-speedometer2"></i>
-                                        </div>
+                                    <div class="assessment-result-heading">
                                         <div>
-                                            <h4>Control Effectiveness</h4>
-                                            <p>Evaluate how effectively the current controls manage the risk.</p>
+                                            <span class="result-eyebrow">RISK ANALYSIS RESULT</span>
+                                            <h4>Inherent Risk Rating</h4>
+                                            <p>The risk exposure before considering mitigation controls.</p>
                                         </div>
-                                        <span class="section-index">03</span>
+
+                                        <div class="result-shield">
+                                            <i class="bi bi-shield-exclamation"></i>
+                                        </div>
                                     </div>
 
-                                    <div class="row g-4">
+                                    <div class="assessment-result-card">
 
-                                        <div class="col-lg-7">
-                                            <label class="form-label" for="MitigationRating">
-                                                Mitigation Rating <span class="required-star">*</span>
-                                            </label>
+                                        <div class="result-score-area">
+                                            <span class="result-caption">CURRENT RISK LEVEL</span>
 
-                                            <div class="mitigation-select-wrapper">
-                                                <i class="bi bi-shield-lock"></i>
-
-                                                <select id="MitigationRating" name="MitigationRating"
-                                                        class="form-select registration-input" required>
-                                                    <option value="">Select mitigation rating...</option>
-                                                </select>
+                                            <div id="InherentRiskResult" class="risk-rating-badge">
+                                                <i class="bi bi-shield-check"></i>
+                                                <span id="InherentRiskResultText">
+                                                    Awaiting Assessment
+                                                </span>
                                             </div>
 
-                                            <div class="form-text">
-                                                Select the rating that reflects the effectiveness of existing mitigation
-                                                measures.
-                                            </div>
+                                            <span class="result-description">
+                                                Select probability and impact to calculate the inherent risk rating.
+                                            </span>
                                         </div>
 
-                                        <div class="col-lg-5">
-                                            <label class="form-label" for="MitigationPlannedDate">
-                                                Planned Mitigation Date
-                                            </label>
+                                        <div class="result-divider"></div>
 
-                                            <div class="mitigation-select-wrapper">
-                                                <i class="bi bi-calendar-check"></i>
-
-                                                <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
-                                                       class="form-control registration-input" />
+                                        <div class="result-formula">
+                                            <span class="formula-label">ASSESSMENT FORMULA</span>
+                                            <div class="formula-expression">
+                                                <span>Probability</span>
+                                                <i class="bi bi-x-lg"></i>
+                                                <span>Impact</span>
                                             </div>
-
-                                            <div class="form-text">
-                                                Target date for implementing planned mitigation actions.
-                                            </div>
+                                            <small>Risk Score = Probability × Impact</small>
                                         </div>
 
                                     </div>
 
-                                </div>
-
-                                <!-- Recommendation section -->
-                                <div id="recommendationSection" class="mitigation-recommendation">
-
-                                    <div class="recommendation-icon">
-                                        <i class="bi bi-lightbulb"></i>
-                                    </div>
-
-                                    <div class="recommendation-content">
-                                        <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
-                                        <h4>Mitigation Recommendation</h4>
-                                        <p>
-                                            Review the current controls and identify additional measures
-                                            that may be needed to reduce the remaining risk exposure.
-                                        </p>
-
-                                        <!-- Preserve any existing recommendation fields or
-                     dynamically generated content inside this section. -->
-
-                                    </div>
+                                    <input type="hidden" id="InherentRiskRating" name="InherentRiskRating" value="" />
 
                                 </div>
 
@@ -933,243 +729,392 @@
 
                         </section>
 
+  
 
-                    
-                        <!-- STEP 04: OWNERSHIP & REVIEW -->
-                        <section class="registration-step-panel ownership-step" data-step="4" hidden>
 
-                            <div class="risk-ownership-form">
+                        <!-- STEP 03: CONTROLS & MITIGATION -->
+                        <section class="registration-step-panel mitigation-step" data-step="3" hidden>
 
-                                <!-- Risk ownership -->
-                                <div class="ownership-section">
+                            <div class="risk-mitigation-form">
 
-                                    <div class="ownership-section-heading">
-                                        <div class="ownership-section-icon">
-                                            <i class="bi bi-person-badge"></i>
+                                <!-- Existing risk effects -->
+                                <div class="mitigation-section">
+
+                                    <div class="mitigation-section-heading">
+                                        <div class="mitigation-section-icon">
+                                            <i class="bi bi-exclamation-diamond"></i>
                                         </div>
                                         <div>
-                                            <h4>Risk Ownership</h4>
-                                            <p>Assign responsibility for managing and monitoring this risk.</p>
+                                            <h4>Potential Risk Effects</h4>
+                                            <p>Describe the consequences if the identified risk occurs.</p>
                                         </div>
                                         <span class="section-index">01</span>
                                     </div>
 
-                                    <div class="row g-4">
+                                    <div class="mitigation-field">
+                                        <label class="form-label" for="Effect">
+                                            Potential Effects <span class="required-star">*</span>
+                                        </label>
 
-                                        <div class="col-lg-12">
-                                            <label class="form-label" for="RiskOwner">
-                                                Risk Owner <span class="required-star">*</span>
-                                            </label>
+                                        <select id="Effect" name="Effect" class="assessment-select" required>
+                                            <option value="">Select Potential Effect</option>
+                                        </select>
 
-                                            <div class="ownership-input-wrapper">
-                                                <i class="bi bi-person"></i>
-
-                                                <input type="text" id="RiskOwner" name="RiskOwner"
-                                                       class="form-control registration-input"
-                                                       placeholder="Enter the responsible person's name..." autocomplete="off"
-                                                       required />
-                                            </div>
-
-                                            <div class="form-text">
-                                                Enter the name of the individual accountable for managing this risk.
-                                            </div>
+                                        <div class="mitigation-field-hint">
+                                            <i class="bi bi-lightbulb"></i>
+                                            <span>Focus on the impact this risk could have on the organization.</span>
                                         </div>
-
                                     </div>
 
                                 </div>
 
-                                <!-- Supporting documents -->
-                                <div class="ownership-section">
+                                <!-- Existing controls -->
+                                <div class="mitigation-section">
 
-                                    <div class="ownership-section-heading">
-                                        <div class="ownership-section-icon">
-                                            <i class="bi bi-paperclip"></i>
+                                    <div class="mitigation-section-heading">
+                                        <div class="mitigation-section-icon">
+                                            <i class="bi bi-shield-check"></i>
                                         </div>
                                         <div>
-                                            <h4>Supporting Documentation</h4>
-                                            <p>Attach documents that provide evidence or additional context.</p>
+                                            <h4>Existing Mitigation Controls</h4>
+                                            <p>Document the controls and measures already in place.</p>
                                         </div>
                                         <span class="section-index">02</span>
                                     </div>
 
-                                    <div class="document-upload-area">
-
-                                        <div class="document-upload-icon">
-                                            <i class="bi bi-cloud-arrow-up"></i>
-                                        </div>
-
-                                        <h5>Upload Risk Documents</h5>
-
-                                        <p>
-                                            Attach supporting reports, evidence, screenshots,
-                                            policies, or other relevant documents.
-                                        </p>
-
-                                        <label for="RiskAttachment" class="document-upload-button">
-                                            <i class="bi bi-folder2-open"></i>
-                                            Choose Documents
+                                    <div class="mitigation-field">
+                                        <label class="form-label" for="ExistingMitigation">
+                                            Current Controls and Mitigation Measures
                                         </label>
 
-                                        <input type="file" id="RiskAttachment" name="RiskAttachment"
-                                               class="document-file-input" multiple />
+                                        <textarea id="ExistingMitigation" name="ExistingMitigation"
+                                                  class="form-control registration-textarea" rows="5"
+                                                  placeholder="Describe the existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
 
-                                        <div class="document-upload-hint">
+                                        <div class="mitigation-field-hint">
                                             <i class="bi bi-info-circle"></i>
-                                            <span>
-                                                Accepted file types and size limits are subject to
-                                                the system's upload policy.
-                                            </span>
+                                            <span>Include controls that are currently implemented, not only proposed
+                                                actions.</span>
+                                            </div>
                                         </div>
 
-                                        <div id="selectedFiles" class="selected-files-list">
-                                            <!-- Selected file information will be displayed here later. -->
+                                    </div>
+
+                                    <!-- Mitigation effectiveness -->
+                                    <div class="mitigation-section">
+
+                                        <div class="mitigation-section-heading">
+                                            <div class="mitigation-section-icon">
+                                                <i class="bi bi-speedometer2"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Control Effectiveness</h4>
+                                                <p>Evaluate how effectively the current controls manage the risk.</p>
+                                            </div>
+                                            <span class="section-index">03</span>
+                                        </div>
+
+                                        <div class="row g-4">
+
+                                            <div class="col-lg-7">
+                                                <label class="form-label" for="MitigationRating">
+                                                    Mitigation Rating <span class="required-star">*</span>
+                                                </label>
+
+                                                <div class="mitigation-select-wrapper">
+                                                    <i class="bi bi-shield-lock"></i>
+
+                                                    <select id="MitigationRating" name="MitigationRating"
+                                                            class="form-select registration-input" required>
+                                                        <option value="">Select mitigation rating...</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Select the rating that reflects the effectiveness of existing mitigation
+                                                    measures.
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-5">
+                                                <label class="form-label" for="MitigationPlannedDate">
+                                                    Planned Mitigation Date
+                                                </label>
+
+                                                <div class="mitigation-select-wrapper">
+                                                    <i class="bi bi-calendar-check"></i>
+
+                                                    <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
+                                                           class="form-control registration-input" />
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Target date for implementing planned mitigation actions.
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Recommendation section -->
+                                    <div id="recommendationSection" class="mitigation-recommendation">
+
+                                        <div class="recommendation-icon">
+                                            <i class="bi bi-lightbulb"></i>
+                                        </div>
+
+                                        <div class="recommendation-content">
+                                            <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
+                                            <h4>Mitigation Recommendation</h4>
+                                            <p>
+                                                Review the current controls and identify additional measures
+                                                that may be needed to reduce the remaining risk exposure.
+                                            </p>
+
+                                            <!-- Preserve any existing recommendation fields or
+                     dynamically generated content inside this section. -->
+
                                         </div>
 
                                     </div>
 
                                 </div>
 
-                                <!-- Final review -->
-                                <div class="ownership-section final-review-section">
+                            </section>
 
-                                    <div class="ownership-section-heading">
-                                        <div class="ownership-section-icon">
-                                            <i class="bi bi-clipboard2-check"></i>
+
+                    
+                            <!-- STEP 04: OWNERSHIP & REVIEW -->
+                            <section class="registration-step-panel ownership-step" data-step="4" hidden>
+
+                                <div class="risk-ownership-form">
+
+                                    <!-- Risk ownership -->
+                                    <div class="ownership-section">
+
+                                        <div class="ownership-section-heading">
+                                            <div class="ownership-section-icon">
+                                                <i class="bi bi-person-badge"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Risk Ownership</h4>
+                                                <p>Assign responsibility for managing and monitoring this risk.</p>
+                                            </div>
+                                            <span class="section-index">01</span>
                                         </div>
-                                        <div>
-                                            <h4>Registration Review</h4>
-                                            <p>Review the information before submitting the risk registration.</p>
+
+                                        <div class="row g-4">
+
+                                            <div class="col-lg-12">
+                                                <label class="form-label" for="RiskOwner">
+                                                    Risk Owner <span class="required-star">*</span>
+                                                </label>
+
+                                                <div class="ownership-input-wrapper">
+                                                    <i class="bi bi-person"></i>
+
+                                                    <input type="text" id="RiskOwner" name="RiskOwner"
+                                                           class="form-control registration-input"
+                                                           placeholder="Enter the responsible person's name..." autocomplete="off"
+                                                           required />
+                                                </div>
+
+                                                <div class="form-text">
+                                                    Enter the name of the individual accountable for managing this risk.
+                                                </div>
+                                            </div>
+
                                         </div>
-                                        <span class="section-index">03</span>
+
                                     </div>
 
-                                    <div class="review-information">
+                                    <!-- Supporting documents -->
+                                    <div class="ownership-section">
 
-                                        <div class="review-information-icon">
-                                            <i class="bi bi-shield-check"></i>
+                                        <div class="ownership-section-heading">
+                                            <div class="ownership-section-icon">
+                                                <i class="bi bi-paperclip"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Supporting Documentation</h4>
+                                                <p>Attach documents that provide evidence or additional context.</p>
+                                            </div>
+                                            <span class="section-index">02</span>
+                                        </div>
+
+                                        <div class="document-upload-area">
+
+                                            <div class="document-upload-icon">
+                                                <i class="bi bi-cloud-arrow-up"></i>
+                                            </div>
+
+                                            <h5>Upload Risk Documents</h5>
+
+                                            <p>
+                                                Attach supporting reports, evidence, screenshots,
+                                                policies, or other relevant documents.
+                                            </p>
+
+                                            <label for="RiskAttachment" class="document-upload-button">
+                                                <i class="bi bi-folder2-open"></i>
+                                                Choose Documents
+                                            </label>
+
+                                            <input type="file" id="RiskAttachment" name="RiskAttachment"
+                                                   class="document-file-input" multiple />
+
+                                            <div class="document-upload-hint">
+                                                <i class="bi bi-info-circle"></i>
+                                                <span>
+                                                    Accepted file types and size limits are subject to
+                                                    the system's upload policy.
+                                                </span>
+                                            </div>
+
+                                            <div id="selectedFiles" class="selected-files-list">
+                                                <!-- Selected file information will be displayed here later. -->
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Final review -->
+                                    <div class="ownership-section final-review-section">
+
+                                        <div class="ownership-section-heading">
+                                            <div class="ownership-section-icon">
+                                                <i class="bi bi-clipboard2-check"></i>
+                                            </div>
+                                            <div>
+                                                <h4>Registration Review</h4>
+                                                <p>Review the information before submitting the risk registration.</p>
+                                            </div>
+                                            <span class="section-index">03</span>
+                                        </div>
+
+                                        <div class="review-information">
+
+                                            <div class="review-information-icon">
+                                                <i class="bi bi-shield-check"></i>
+                                            </div>
+
+                                            <div>
+                                                <h5>Ready for final verification?</h5>
+                                                <p>
+                                                    Before submission, ensure that the risk description,
+                                                    assessment, mitigation measures, ownership, and
+                                                    supporting documents are accurate and complete.
+                                                </p>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="review-checklist">
+
+                                            <div class="review-checklist-item">
+                                                <i class="bi bi-check-circle"></i>
+                                                <span>Risk identification information is complete.</span>
+                                            </div>
+
+                                            <div class="review-checklist-item">
+                                                <i class="bi bi-check-circle"></i>
+                                                <span>Probability and impact have been assessed.</span>
+                                            </div>
+
+                                            <div class="review-checklist-item">
+                                                <i class="bi bi-check-circle"></i>
+                                                <span>Existing controls and mitigation measures have been reviewed.</span>
+                                            </div>
+
+                                            <div class="review-checklist-item">
+                                                <i class="bi bi-check-circle"></i>
+                                                <span>Risk ownership has been assigned.</span>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Submission notice -->
+                                    <div class="registration-completion-note">
+
+                                        <div class="completion-note-icon">
+                                            <i class="bi bi-lock"></i>
                                         </div>
 
                                         <div>
-                                            <h5>Ready for final verification?</h5>
+                                            <strong>Final submission</strong>
                                             <p>
-                                                Before submission, ensure that the risk description,
-                                                assessment, mitigation measures, ownership, and
-                                                supporting documents are accurate and complete.
+                                                Submitting this registration will send the risk information
+                                                to the system for processing according to the organization's
+                                                risk management procedures.
                                             </p>
                                         </div>
 
                                     </div>
 
-                                    <div class="review-checklist">
-
-                                        <div class="review-checklist-item">
-                                            <i class="bi bi-check-circle"></i>
-                                            <span>Risk identification information is complete.</span>
-                                        </div>
-
-                                        <div class="review-checklist-item">
-                                            <i class="bi bi-check-circle"></i>
-                                            <span>Probability and impact have been assessed.</span>
-                                        </div>
-
-                                        <div class="review-checklist-item">
-                                            <i class="bi bi-check-circle"></i>
-                                            <span>Existing controls and mitigation measures have been reviewed.</span>
-                                        </div>
-
-                                        <div class="review-checklist-item">
-                                            <i class="bi bi-check-circle"></i>
-                                            <span>Risk ownership has been assigned.</span>
-                                        </div>
-
-                                    </div>
-
                                 </div>
 
-                                <!-- Submission notice -->
-                                <div class="registration-completion-note">
+                            </section>
 
-                                    <div class="completion-note-icon">
-                                        <i class="bi bi-lock"></i>
-                                    </div>
-
-                                    <div>
-                                        <strong>Final submission</strong>
-                                        <p>
-                                            Submitting this registration will send the risk information
-                                            to the system for processing according to the organization's
-                                            risk management procedures.
-                                        </p>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </section>
-
-
-
-
-
-
-                    </div>
+                        </div>
 
                 
 
 
-                    <!-- =========================================
+                        <!-- =========================================
                      WORKSPACE FOOTER
                 ========================================== -->
 
-                    <div class="registration-footer">
+                        <div class="registration-footer">
 
-                        <div class="footer-information">
-                            <i class="bi bi-info-circle"></i>
-                            <span>Your progress will be guided step by step.</span>
+                            <div class="footer-information">
+                                <i class="bi bi-info-circle"></i>
+                                <span>Your progress will be guided step by step.</span>
+                            </div>
+
+                            <div class="footer-actions">
+
+                                <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+
+                                    <i class="bi bi-arrow-left"></i>
+                                    Previous
+
+                                </button>
+
+                                <button type="button" class="btn btn-primary registration-next">
+
+                                    Continue
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </button>
+
+                            </div>
+
                         </div>
 
-                        <div class="footer-actions">
+                    </form>
 
-                            <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+                </div>
 
-                                <i class="bi bi-arrow-left"></i>
-                                Previous
+            </div>
 
-                            </button>
 
-                            <button type="button" class="btn btn-primary registration-next">
+            <!-- =========================================
+         BOTTOM INFORMATION
+    ========================================== -->
 
-                                Continue
-                                <i class="bi bi-arrow-right"></i>
+            <div class="registration-security-note">
 
-                            </button>
+                <i class="bi bi-shield-lock"></i>
 
-                        </div>
-
-                    </div>
-
-                </form>
+                <span>
+                    Risk information is managed within the organization's
+                    authorized risk management environment.
+                </span>
 
             </div>
 
         </div>
-
-
-        <!-- =========================================
-         BOTTOM INFORMATION
-    ========================================== -->
-
-        <div class="registration-security-note">
-
-            <i class="bi bi-shield-lock"></i>
-
-            <span>
-                Risk information is managed within the organization's
-                authorized risk management environment.
-            </span>
-
-        </div>
-
-    </div>
