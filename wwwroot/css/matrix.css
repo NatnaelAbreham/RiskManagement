@@ -284,15 +284,24 @@ body.light-mode .risk-registration .assessment-field-content select.assessment-s
     box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
 }
 
-/* Matrix risk levels */
 
-.risk-registration .matrix-low {
+/* =========================================================
+   MATRIX RISK CLASSIFICATIONS
+========================================================= */
+
+.risk-registration .matrix-very-low {
     color: #4ade80;
     background: rgba(34, 197, 94, 0.15);
     border-color: rgba(34, 197, 94, 0.25);
 }
 
-.risk-registration .matrix-medium {
+.risk-registration .matrix-low {
+    color: #a3e635;
+    background: rgba(132, 204, 22, 0.15);
+    border-color: rgba(132, 204, 22, 0.28);
+}
+
+.risk-registration .matrix-moderate {
     color: #facc15;
     background: rgba(234, 179, 8, 0.16);
     border-color: rgba(234, 179, 8, 0.28);
@@ -304,51 +313,27 @@ body.light-mode .risk-registration .assessment-field-content select.assessment-s
     border-color: rgba(249, 115, 22, 0.3);
 }
 
-.risk-registration .matrix-extreme {
+.risk-registration .matrix-very-high {
     color: #f87171;
     background: rgba(239, 68, 68, 0.17);
     border-color: rgba(239, 68, 68, 0.3);
 }
 
-.risk-registration .matrix-x-axis {
-    margin-top: 13px;
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 0.68rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
 
-/* Matrix legend */
 
-.risk-registration .matrix-legend {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin-top: 1.3rem;
-}
+/* =========================================================
+   MATRIX LEGEND
+========================================================= */
 
-.risk-registration .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--text-secondary);
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-
-.risk-registration .legend-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-}
-
-.risk-registration .legend-low {
+.risk-registration .legend-very-low {
     background: #22c55e;
 }
 
-.risk-registration .legend-medium {
+.risk-registration .legend-low {
+    background: #84cc16;
+}
+
+.risk-registration .legend-moderate {
     background: #eab308;
 }
 
@@ -356,28 +341,10 @@ body.light-mode .risk-registration .assessment-field-content select.assessment-s
     background: #f97316;
 }
 
-.risk-registration .legend-extreme {
+.risk-registration .legend-very-high {
     background: #ef4444;
 }
 
-.risk-registration .matrix-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-    margin-top: 1.3rem;
-    padding: 12px 14px;
-    color: var(--text-muted);
-    background: rgba(12, 180, 158, 0.06);
-    border: 1px solid rgba(12, 180, 158, 0.13);
-    border-radius: 9px;
-    font-size: 0.77rem;
-    line-height: 1.6;
-}
-
-.risk-registration .matrix-note i {
-    margin-top: 2px;
-    color: var(--primary);
-}
 
 /* =========================================================
    INHERENT RISK RESULT
@@ -533,12 +500,22 @@ body.light-mode .risk-registration .matrix-note {
     background: rgba(12, 180, 158, 0.06);
 }
 
-body.light-mode .risk-registration .matrix-low {
+
+/* =========================================================
+   LIGHT MODE MATRIX CLASSIFICATIONS
+========================================================= */
+
+body.light-mode .risk-registration .matrix-very-low {
     color: #15803d;
     background: rgba(34, 197, 94, 0.13);
 }
 
-body.light-mode .risk-registration .matrix-medium {
+body.light-mode .risk-registration .matrix-low {
+    color: #4d7c0f;
+    background: rgba(132, 204, 22, 0.15);
+}
+
+body.light-mode .risk-registration .matrix-moderate {
     color: #a16207;
     background: rgba(234, 179, 8, 0.15);
 }
@@ -548,9 +525,130 @@ body.light-mode .risk-registration .matrix-high {
     background: rgba(249, 115, 22, 0.13);
 }
 
-body.light-mode .risk-registration .matrix-extreme {
+body.light-mode .risk-registration .matrix-very-high {
     color: #b91c1c;
     background: rgba(239, 68, 68, 0.13);
+}
+
+
+
+
+
+/* =========================================================
+   MATRIX COLUMN LABELS
+========================================================= */
+
+.risk-registration .matrix-column-labels {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 9px;
+}
+
+.risk-registration .matrix-column-labels span {
+    display: block;
+    padding: 0.6rem 0.2rem;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+/* =========================================================
+   MATRIX LEGEND
+========================================================= */
+
+.risk-registration .matrix-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.7rem;
+    padding: 1rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.risk-registration .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.risk-registration .legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.risk-registration .legend-very-low {
+    background: #22c55e;
+}
+
+.risk-registration .legend-low {
+    background: #84cc16;
+}
+
+.risk-registration .legend-moderate {
+    background: #eab308;
+}
+
+.risk-registration .legend-high {
+    background: #f97316;
+}
+
+.risk-registration .legend-very-high {
+    background: #ef4444;
+}
+
+/* =========================================================
+   MATRIX INFORMATION NOTE
+========================================================= */
+
+.risk-registration .matrix-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    color: var(--text-secondary);
+    background: rgba(12, 180, 158, 0.07);
+    border: 1px solid rgba(12, 180, 158, 0.16);
+    border-radius: 10px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.risk-registration .matrix-note i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--primary);
+}
+
+
+.risk-registration .matrix-x-axis {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.risk-registration .matrix-x-axis span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
 }
 
 /* =========================================================
