@@ -181,7 +181,7 @@ function updateRiskRating() {
 
         resultText.textContent = "Awaiting Assessment";
 
-        //updateResidualRisk();
+        updateResidualRisk();
 
         return;
     }
@@ -242,85 +242,129 @@ function updateRiskRating() {
         inherentRiskRating;
 
     // Recalculate residual risk
-   // updateResidualRisk();
+   updateResidualRisk();
 }
+
 
 const residualBadge = document.getElementById("ResidualRiskBadge");
+
+const residualCells = document.querySelectorAll(
+    ".residual-matrix-cell"
+);
+
 function updateResidualRisk() {
 
-  const mitigation = mitigationSelect.value;
+    const mitigation = mitigationSelect.value;
 
-  if (!inherentRiskRating || !mitigation) {
+    // Clear previous matrix selection
+    residualCells.forEach(cell => {
+        cell.classList.remove("selected");
+    });
 
-    document.getElementById("ResidualRiskLevel").value = "";
-    residualBadge.className =
-      "badge fs-6 px-4 py-3 rounded-pill bg-secondary";
+    // Keep the inherent risk display synchronized
+    const inherentDisplay = document.getElementById("InherentRiskDisplay");
 
-    residualBadge.textContent =
-      "Select Mitigation Rating";
+    if (inherentDisplay) {
+        inherentDisplay.value = inherentRiskRating || "";
+    }
 
-    return;
-  }
+    // Check whether both values are available
+    if (!inherentRiskRating || !mitigation) {
 
+        document.getElementById("ResidualRiskLevel").value = "";
 
-  const residual =
-    ResidualRiskMatrix[inherentRiskRating][mitigation];
+        residualBadge.className = "residual-result-badge";
+        residualBadge.innerHTML = `
+            <i class="bi bi-hourglass-split"></i>
+            <span>Select Mitigation Rating</span>
+        `;
 
+        recommendationSection.classList.add("d-none");
 
-  residualBadge.className =
-    "badge fs-6 px-4 py-3 rounded-pill risk-badge";
+        recommendation.required = false;
+        mitigationDate.required = false;
 
+        return;
+    }
 
-  switch (residual) {
+    // Calculate residual risk
+    const residual = ResidualRiskMatrix[inherentRiskRating]?.[mitigation];
 
-    case "Very Low":
-      residualBadge.classList.add("risk-very-low");
-      break;
+    if (!residual) {
+        console.error("Residual risk calculation failed:", {
+            inherentRiskRating,
+            mitigation
+        });
+        return;
+    }
 
-    case "Low":
-      residualBadge.classList.add("risk-low");
-      break;
+    // Find and highlight the matching matrix cell
+    const selectedCell = document.querySelector(
+        `.residual-matrix-cell[data-inherent="${inherentRiskRating}"][data-mitigation="${mitigation}"]`
+    );
 
-    case "Moderate":
-      residualBadge.classList.add("risk-medium");
-      break;
+    if (selectedCell) {
+        selectedCell.classList.add("selected");
+    }
 
-    case "High":
-      residualBadge.classList.add("risk-high");
-      break;
+    // Update result badge
+    residualBadge.className = "residual-result-badge";
 
-    case "Very High":
-      residualBadge.classList.add("risk-very-high");
-      break;
-  }
+    switch (residual) {
 
+        case "Very Low":
+            residualBadge.classList.add("risk-very-low");
+            break;
 
-  residualBadge.textContent = residual;
-  document.getElementById("ResidualRiskLevel").value = residual;
+        case "Low":
+            residualBadge.classList.add("risk-low");
+            break;
 
-  if (
-    residual === "Moderate" ||
-    residual === "High" ||
-    residual === "Very High"
-) {
+        case "Moderate":
+            residualBadge.classList.add("risk-medium");
+            break;
 
-    recommendationSection.classList.remove("d-none");
+        case "High":
+            residualBadge.classList.add("risk-high");
+            break;
 
-    recommendation.required = true;
-    mitigationDate.required = true;
+        case "Very High":
+            residualBadge.classList.add("risk-very-high");
+            break;
+    }
 
-  }
-  else {
+    residualBadge.innerHTML = `
+        <i class="bi bi-shield-check"></i>
+        <span>${residual}</span>
+    `;
 
-    recommendationSection.classList.add("d-none");
+    // Update hidden field
+    document.getElementById("ResidualRiskLevel").value = residual;
 
-    recommendation.required = false;
-    mitigationDate.required = false;
+    // Recommendation rules
+    if (
+        residual === "Moderate" ||
+        residual === "High" ||
+        residual === "Very High"
+    ) {
 
-    recommendation.value = "";
-    mitigationDate.value = "";
-  }
+        recommendationSection.classList.remove("d-none");
+
+        recommendation.required = true;
+        mitigationDate.required = true;
+
+    } else {
+
+        recommendationSection.classList.add("d-none");
+
+        recommendation.required = false;
+        mitigationDate.required = false;
+
+        recommendation.value = "";
+        mitigationDate.value = "";
+    }
 }
+
 
 
 
