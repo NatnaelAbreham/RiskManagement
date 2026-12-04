@@ -481,3 +481,116 @@ form.addEventListener("submit", async function (e) {
 });
 
 
+
+
+
+/* =========================================================
+   SUPPORTING DOCUMENTS - FILE SELECTION
+========================================================= */
+
+const attachmentInput = document.getElementById("RiskAttachment");
+const selectedFilesContainer = document.getElementById("selectedFiles");
+
+function formatFileSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function getFileIcon(fileName) {
+    const extension = fileName.split(".").pop().toLowerCase();
+
+    const icons = {
+        pdf: "bi-file-earmark-pdf",
+        doc: "bi-file-earmark-word",
+        docx: "bi-file-earmark-word",
+        xls: "bi-file-earmark-excel",
+        xlsx: "bi-file-earmark-excel",
+        png: "bi-file-earmark-image",
+        jpg: "bi-file-earmark-image",
+        jpeg: "bi-file-earmark-image",
+        gif: "bi-file-earmark-image",
+        txt: "bi-file-earmark-text"
+    };
+
+    return icons[extension] || "bi-file-earmark";
+}
+
+function displaySelectedFiles() {
+
+    selectedFilesContainer.innerHTML = "";
+
+    const files = Array.from(attachmentInput.files);
+
+    if (files.length === 0) {
+        const emptyMessage = document.createElement("div");
+        emptyMessage.className = "no-files-message";
+        emptyMessage.textContent = "No documents selected yet.";
+
+        selectedFilesContainer.appendChild(emptyMessage);
+        return;
+    }
+
+    files.forEach((file, index) => {
+
+        const fileItem = document.createElement("div");
+        fileItem.className = "selected-file-item";
+
+        const fileIcon = document.createElement("div");
+        fileIcon.className = "selected-file-icon";
+
+        const icon = document.createElement("i");
+        icon.className = `bi ${getFileIcon(file.name)}`;
+
+        fileIcon.appendChild(icon);
+
+        const fileInfo = document.createElement("div");
+        fileInfo.className = "selected-file-info";
+
+        const fileName = document.createElement("span");
+        fileName.className = "selected-file-name";
+        fileName.textContent = file.name;
+        fileName.title = file.name;
+
+        const fileSize = document.createElement("span");
+        fileSize.className = "selected-file-size";
+        fileSize.textContent = formatFileSize(file.size);
+
+        fileInfo.append(fileName, fileSize);
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-selected-file";
+        removeButton.setAttribute("aria-label", `Remove ${file.name}`);
+        removeButton.title = "Remove file";
+        removeButton.innerHTML = '<i class="bi bi-x-lg"></i>';
+
+        removeButton.addEventListener("click", function () {
+
+            const dataTransfer = new DataTransfer();
+
+            Array.from(attachmentInput.files).forEach((currentFile, currentIndex) => {
+                if (currentIndex !== index) {
+                    dataTransfer.items.add(currentFile);
+                }
+            });
+
+            attachmentInput.files = dataTransfer.files;
+
+            displaySelectedFiles();
+        });
+
+        fileItem.append(fileIcon, fileInfo, removeButton);
+
+        selectedFilesContainer.appendChild(fileItem);
+    });
+}
+
+// Display selected documents
+attachmentInput.addEventListener("change", displaySelectedFiles);
+
+// Initial empty state
+displaySelectedFiles();
+
+

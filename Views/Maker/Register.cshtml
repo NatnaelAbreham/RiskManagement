@@ -482,7 +482,7 @@
                  
                    
                     <!-- STEP 02: RISK ASSESSMENT -->
-                    <section class="registration-step-panel assessment-step" data-step="2">
+                    <section class="registration-step-panel assessment-step" data-step="2" hidden>
 
                         <div class="risk-assessment-form">
 
@@ -732,10 +732,9 @@
 
   
 
-
                        
                         <!-- STEP 03: CONTROLS & MITIGATION -->
-                        <section class="registration-step-panel mitigation-step" data-step="3">
+                        <section class="registration-step-panel mitigation-step" data-step="3" hidden>
 
                             <div class="risk-mitigation-form">
 
@@ -1114,14 +1113,16 @@
                                         </div>
 
 
-                                        <!-- RECOMMENDATION -->
+                                        <!-- RECOMMENDATION & PLANNED MITIGATION DATE -->
                                         <div id="recommendationSection" class="mitigation-recommendation d-none">
 
-                                            <div class="recommendation-icon">
-                                                <i class="bi bi-lightbulb"></i>
-                                            </div>
-
+                                            <!-- RECOMMENDATION -->
                                             <div class="recommendation-content">
+
+                                                <div class="recommendation-icon">
+                                                    <i class="bi bi-lightbulb"></i>
+                                                </div>
+
                                                 <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
                                                 <h4>Mitigation Recommendation</h4>
 
@@ -1133,26 +1134,27 @@
                                                 <textarea id="Recommendation" name="Recommendation"
                                                           class="form-control registration-textarea" rows="4"
                                                           placeholder="Describe the additional actions required to reduce the residual risk..."></textarea>
+
                                             </div>
 
-                                        </div>
+                                            <!-- PLANNED MITIGATION DATE -->
+                                            <div class="residual-date-field">
 
-                                        <!-- PLANNED MITIGATION DATE -->
-                                        <div class="residual-date-field">
+                                                <label class="form-label" for="MitigationPlannedDate">
+                                                    Planned Mitigation Date
+                                                </label>
 
-                                            <label class="form-label" for="MitigationPlannedDate">
-                                                Planned Mitigation Date
-                                            </label>
+                                                <div class="mitigation-select-wrapper">
+                                                    <i class="bi bi-calendar-check"></i>
 
-                                            <div class="mitigation-select-wrapper">
-                                                <i class="bi bi-calendar-check"></i>
+                                                    <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
+                                                           class="form-control registration-input" />
+                                                </div>
 
-                                                <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
-                                                       class="form-control registration-input" />
-                                            </div>
+                                                <div class="form-text">
+                                                    Target date for implementing additional mitigation actions.
+                                                </div>
 
-                                            <div class="form-text">
-                                                Target date for implementing additional mitigation actions.
                                             </div>
 
                                         </div>
@@ -1169,7 +1171,7 @@
 
                     
                             <!-- STEP 04: OWNERSHIP & REVIEW -->
-                            <section class="registration-step-panel ownership-step" data-step="4" hidden>
+                            <section class="registration-step-panel ownership-step" data-step="4" >
 
                                 <div class="risk-ownership-form">
 
