@@ -6,6 +6,7 @@
 @section Styles {
     <link href="~/css/register.css" rel="stylesheet" />
     <link href="~/css/matrix.css" rel="stylesheet" />
+    <link href="~/css/residual.css" rel="stylesheet" />
 }
 
 @section Scripts {
@@ -1113,27 +1114,6 @@
                                         </div>
 
 
-                                        <!-- PLANNED MITIGATION DATE -->
-                                        <div class="residual-date-field">
-
-                                            <label class="form-label" for="MitigationPlannedDate">
-                                                Planned Mitigation Date
-                                            </label>
-
-                                            <div class="mitigation-select-wrapper">
-                                                <i class="bi bi-calendar-check"></i>
-
-                                                <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
-                                                       class="form-control registration-input" />
-                                            </div>
-
-                                            <div class="form-text">
-                                                Target date for implementing additional mitigation actions.
-                                            </div>
-
-                                        </div>
-
-
                                         <!-- RECOMMENDATION -->
                                         <div id="recommendationSection" class="mitigation-recommendation d-none">
 
@@ -1153,6 +1133,26 @@
                                                 <textarea id="Recommendation" name="Recommendation"
                                                           class="form-control registration-textarea" rows="4"
                                                           placeholder="Describe the additional actions required to reduce the residual risk..."></textarea>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- PLANNED MITIGATION DATE -->
+                                        <div class="residual-date-field">
+
+                                            <label class="form-label" for="MitigationPlannedDate">
+                                                Planned Mitigation Date
+                                            </label>
+
+                                            <div class="mitigation-select-wrapper">
+                                                <i class="bi bi-calendar-check"></i>
+
+                                                <input type="date" id="MitigationPlannedDate" name="MitigationPlannedDate"
+                                                       class="form-control registration-input" />
+                                            </div>
+
+                                            <div class="form-text">
+                                                Target date for implementing additional mitigation actions.
                                             </div>
 
                                         </div>
