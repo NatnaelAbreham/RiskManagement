@@ -12,7 +12,7 @@
 @section Scripts {
     <script src="~/js/riskcontent.js"></script>
     <script src="~/js/riskregistration.js"></script>
-    @* <script src="~/js/matrix.js"></script> *@
+    <script src="~/js/riskwizard.js"></script>
 }
 
 <div class="risk-registration">
@@ -205,9 +205,9 @@
         <div class="risk-panel-body registration-panel-body">
 
             <form id="createRiskForm" autocomplete="off">
-                <input type="hidden" id="InherentRiskRating" name="InherentRiskRating">
+                @* <input type="hidden" id="InherentRiskRating" name="InherentRiskRating">
                 <input type="hidden" id="ResidualRiskLevel" name="ResidualRiskLevel">
-
+ *@
                 <div class="registration-step-content">
 
                    
@@ -786,12 +786,13 @@
 
                                     <div class="mitigation-field">
                                         <label class="form-label" for="ExistingMitigation">
-                                            Current Controls and Mitigation Measures
+                                            Current Controls and Mitigation Measures <span class="required-star">*</span>
                                         </label>
 
                                         <textarea id="ExistingMitigation" name="ExistingMitigation"
                                                   class="form-control registration-textarea" rows="5"
-                                                  placeholder="Describe existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."></textarea>
+                                                  placeholder="Describe existing policies, procedures, systems, safeguards, or other measures currently used to control this risk..."
+                                                  required></textarea>
 
                                         <div class="mitigation-field-hint">
                                             <i class="bi bi-info-circle"></i>
@@ -1124,7 +1125,7 @@
                                                 </div>
 
                                                 <span class="recommendation-eyebrow">RISK IMPROVEMENT</span>
-                                                <h4>Mitigation Recommendation</h4>
+                                                <h4>Mitigation Recommendation <span class="required-star">*</span></h4>
 
                                                 <p>
                                                     Review the current controls and identify additional measures
@@ -1141,7 +1142,7 @@
                                             <div class="residual-date-field">
 
                                                 <label class="form-label" for="MitigationPlannedDate">
-                                                    Planned Mitigation Date
+                                                    Planned Mitigation Date <span class="required-star">*</span>
                                                 </label>
 
                                                 <div class="mitigation-select-wrapper">
@@ -1363,17 +1364,15 @@
                             <div class="footer-actions">
 
                                 <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
-
-                                    <i class="bi bi-arrow-left"></i>
-                                    Previous
-
+                                    <i class="bi bi-arrow-left"></i> Previous
                                 </button>
 
                                 <button type="button" class="btn btn-primary registration-next">
+                                    Continue <i class="bi bi-arrow-right"></i>
+                                </button>
 
-                                    Continue
-                                    <i class="bi bi-arrow-right"></i>
-
+                                <button type="submit" class="btn btn-success" id="submitRiskBtn" hidden>
+                                    <i class="bi bi-floppy me-2"></i>Register Risk
                                 </button>
 
                             </div>

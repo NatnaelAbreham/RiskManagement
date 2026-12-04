@@ -1338,6 +1338,34 @@ body.light-mode .risk-registration .review-checklist-item {
     background: var(--bg-surface);
 }
 
+
+
+
+
+
+
+/* =========================================================
+   WIZARD - COMPLETED STEPS
+========================================================= */
+
+.risk-registration .stepper-item.completed .stepper-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.risk-registration .stepper-item.completed .step-number {
+    color: var(--primary);
+}
+
+.risk-registration .stepper-connector.completed span {
+    background: var(--primary);
+}
+
+
+
+
+
 /* Responsive */
 
 @media (max-width: 768px) {
