@@ -76,7 +76,7 @@
 
             <!-- STEP 1 -->
 
-            <div class="stepper-item active">
+           <div class="stepper-item active" data-step="1">
 
                 <div class="stepper-circle">
                     <i class="bi bi-clipboard2-plus"></i>
@@ -98,7 +98,7 @@
 
             <!-- STEP 2 -->
 
-            <div class="stepper-item">
+            <div class="stepper-item" data-step="2">
 
                 <div class="stepper-circle">
                     <i class="bi bi-graph-up-arrow"></i>
@@ -120,7 +120,7 @@
 
             <!-- STEP 3 -->
 
-            <div class="stepper-item">
+            <div class="stepper-item" data-step="3">
 
                 <div class="stepper-circle">
                     <i class="bi bi-shield-check"></i>
@@ -142,7 +142,7 @@
 
             <!-- STEP 4 -->
 
-            <div class="stepper-item">
+            <div class="stepper-item" data-step="4">
 
                 <div class="stepper-circle">
                     <i class="bi bi-clipboard2-check"></i>
@@ -216,8 +216,8 @@
                     <!-- =========================================
                        STEP 01: RISK IDENTIFICATION
                     ========================================== -->
-
-                    <div class="risk-identification-form" hidden>
+                    <div class="risk-identification-form registration-step-panel identification-step" data-step="1">
+                        @* <div class="risk-identification-form" > *@
 
                         <!-- SECTION 1: RISK CONTEXT -->
 
@@ -1171,7 +1171,7 @@
 
                     
                             <!-- STEP 04: OWNERSHIP & REVIEW -->
-                            <section class="registration-step-panel ownership-step" data-step="4" >
+                            <section class="registration-step-panel ownership-step" data-step="4" hidden>
 
                                 <div class="risk-ownership-form">
 
@@ -1247,7 +1247,7 @@
                                             </label>
 
                                             <input type="file" id="RiskAttachment" name="RiskAttachment"
-                                                   class="document-file-input" multiple />
+                                                   class="document-file-input" accept=".pdf,.png,.jpg,.jpeg" />
 
                                             <div class="document-upload-hint">
                                                 <i class="bi bi-info-circle"></i>
