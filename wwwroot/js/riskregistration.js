@@ -376,7 +376,7 @@ mitigationSelect.addEventListener("change", updateResidualRisk);
 
 
 
-const form = document.getElementById("createRiskForm");
+/* const form = document.getElementById("createRiskForm");
 const modalDiv = document.getElementById("responseModal");
 
 form.addEventListener("submit", async function (e) {
@@ -478,7 +478,179 @@ form.addEventListener("submit", async function (e) {
 
     modalElement.show();
   }
+}); */
+
+/* =========================================================
+   RISK REGISTRATION - FORM SUBMISSION
+========================================================= */
+
+const form = document.getElementById("createRiskForm");
+
+const submissionOverlay = document.getElementById("submissionOverlay");
+
+const successSection = document.getElementById("submissionSuccess");
+const errorSection = document.getElementById("submissionError");
+
+const submitButton = document.getElementById("submitRiskBtn");
+
+const doneButton = document.getElementById("submissionDone");
+const retryButton = document.getElementById("submissionRetry");
+
+
+function showSubmissionResult(success, result = {}) {
+
+    submissionOverlay.hidden = false;
+
+    successSection.hidden = !success;
+    errorSection.hidden = success;
+
+    if (success) {
+
+        document.getElementById("submissionRiskId").textContent =
+            result.riskId ?? "Registered";
+
+    } else {
+
+        document.getElementById("submissionErrorMessage").textContent =
+            result.message || "We couldn't complete your risk registration. Please try again.";
+    }
+
+}
+
+
+function closeSubmissionResult() {
+    submissionOverlay.hidden = true;
+}
+
+
+// SUBMIT FORM
+
+form.addEventListener("submit", async function (e) {
+
+    e.preventDefault();
+
+    if (submitButton.disabled) return;
+
+    const originalButtonContent = submitButton.innerHTML;
+
+    try {
+
+        submitButton.disabled = true;
+
+        submitButton.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Registering...
+        `;
+
+        const data = {
+
+            RiskDate: document.getElementById("RiskDate").value,
+            IdentifiedRisk: document.getElementById("IdentifiedRisk").value,
+            SourceOfRisk: document.getElementById("SourceOfRisk").value,
+            RiskCategory: document.getElementById("RiskCategory").value,
+
+            RiskSubCategory: document.getElementById("RiskSubCategory").value,
+            RiskEvent: document.getElementById("RiskEvent").value,
+
+            RiskEventDescription: document.getElementById("RiskDescription").value,
+
+            Effect: document.getElementById("Effect").value,
+            Probability: document.getElementById("Probability").value,
+            ImpactLevel: document.getElementById("ImpactLevel").value,
+
+            InherentRiskRating: document.getElementById("InherentRiskRating").value,
+            ResidualRiskLevel: document.getElementById("ResidualRiskLevel").value,
+
+            ExistingRiskMitigation: document.getElementById("ExistingMitigation").value,
+            MitigationRating: document.getElementById("MitigationRating").value,
+            Recommendation: document.getElementById("Recommendation").value,
+
+            MitigationPlannedDate: document.getElementById("MitigationPlannedDate").value,
+            RiskOwner: document.getElementById("RiskOwner").value
+
+        };
+
+        const formData = new FormData();
+
+        Object.entries(data).forEach(([key, value]) => {
+            formData.append(key, value ?? "");
+        });
+
+        const fileInput = document.getElementById("RiskAttachment");
+
+        if (fileInput.files.length > 0) {
+            formData.append("file", fileInput.files[0]);
+        }
+
+        const response = await fetch("/Maker/createrisk", {
+            method: "POST",
+            body: formData
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch {
+            result = {};
+        }
+
+        if (response.ok) {
+
+            showSubmissionResult(true, result);
+
+        } else {
+
+            showSubmissionResult(false, {
+                message: result.message || "Failed to register risk. Please review your information and try again."
+            });
+
+        }
+
+    } catch (error) {
+
+        console.error("Risk registration error:", error);
+
+        showSubmissionResult(false, {
+            message: "Unable to connect to the server. Please check your connection and try again."
+        });
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonContent;
+
+    }
+
 });
+
+
+// SUCCESS - DONE
+
+doneButton.addEventListener("click", function () {
+
+    closeSubmissionResult();
+
+    form.reset();
+
+    // Refresh file preview if your existing file-preview logic provides this.
+    document.getElementById("RiskAttachment")
+        ?.dispatchEvent(new Event("change", { bubbles: true }));
+
+    // Return wizard to the first step.
+    form.dispatchEvent(new CustomEvent("risk:resetWizard"));
+
+});
+
+
+// ERROR - RETURN TO FORM
+
+retryButton.addEventListener("click", function () {
+
+    closeSubmissionResult();
+
+});
+
 
 
 

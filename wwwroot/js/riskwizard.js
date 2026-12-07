@@ -116,6 +116,12 @@ document.addEventListener("DOMContentLoaded", function () {
         // No next button on the final review step.
         nextButton.hidden = currentStep === 4;
 
+        const submitButton = document.getElementById("submitRiskBtn");
+
+        if (submitButton) {
+            submitButton.hidden = currentStep !== 4;
+        }
+
         // Start each step at the top
         document.querySelector(".registration-workspace")
             ?.scrollIntoView({
@@ -177,6 +183,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    // RESET WIZARD AFTER SUCCESSFUL REGISTRATION
+    form.addEventListener("risk:resetWizard", function () {
+        showStep(1);
+    });
     // Initialize wizard
     showStep(1);
 

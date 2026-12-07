@@ -1364,6 +1364,22 @@ body.light-mode .risk-registration .review-checklist-item {
 
 
 
+/* =========================================
+   DATE PICKER THEME SUPPORT
+========================================= */
+
+/* DARK MODE */
+.registration-input-wrapper input[type="date"],
+.mitigation-select-wrapper input[type="date"] {
+    color-scheme: dark;
+}
+
+/* LIGHT MODE */
+body.light-mode .registration-input-wrapper input[type="date"],
+body.light-mode .mitigation-select-wrapper input[type="date"] {
+    color-scheme: light;
+}
+
 
 
 /* Responsive */

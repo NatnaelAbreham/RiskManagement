@@ -7,6 +7,7 @@
     <link href="~/css/register.css" rel="stylesheet" />
     <link href="~/css/matrix.css" rel="stylesheet" />
     <link href="~/css/residual.css" rel="stylesheet" />
+    <link href="~/css/modalmodern.css" rel="stylesheet" />
 }
 
 @section Scripts {
@@ -1381,6 +1382,7 @@
 
                     </form>
 
+
                 </div>
 
             </div>
@@ -1399,6 +1401,70 @@
                     authorized risk management environment.
                 </span>
 
+            </div>
+
+            <!-- MODERN SUBMISSION FEEDBACK -->
+            <div id="submissionOverlay" class="submission-overlay" hidden>
+
+                <div class="submission-card">
+
+                    <div class="submission-glow"></div>
+
+                    <!-- Success State -->
+                    <div id="submissionSuccess" hidden>
+
+                        <div class="submission-icon success-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+
+                        <span class="submission-eyebrow">
+                            RISK REGISTRATION
+                        </span>
+
+                        <h2>Successfully Registered!</h2>
+
+                        <p class="submission-description">
+                            Your risk registration has been submitted successfully.
+                            Thank you for contributing to stronger risk management.
+                        </p>
+
+                        <div class="submission-reference">
+                            <span>REGISTRATION REFERENCE</span>
+                            <strong id="submissionRiskId">—</strong>
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <button type="button" class="submission-action success-action" id="submissionDone">
+                            Done <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="submissionError" hidden>
+
+                        <div class="submission-icon error-icon">
+                            <i class="bi bi-exclamation-lg"></i>
+                        </div>
+
+                        <span class="submission-eyebrow">
+                            SUBMISSION FAILED
+                        </span>
+
+                        <h2>Something Went Wrong</h2>
+
+                        <p class="submission-description" id="submissionErrorMessage">
+                            We couldn't complete your risk registration.
+                            Please try again.
+                        </p>
+
+                        <button type="button" class="submission-action error-action" id="submissionRetry">
+                            Return to Form <i class="bi bi-arrow-left"></i>
+                        </button>
+
+                    </div>
+
+                </div>
             </div>
 
         </div>
