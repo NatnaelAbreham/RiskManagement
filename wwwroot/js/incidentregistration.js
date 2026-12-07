@@ -112,15 +112,42 @@ form.addEventListener("submit", async function (e) {
 
         Status: document.getElementById("Status").value
     };
-    console.log("daa",data);
-    const response = await fetch("/Maker/createincident", {
+    // console.log("daa",data);
+
+    const formData = new FormData();
+
+    Object.entries(data).forEach(([key, value]) => {
+        formData.append(key, value ?? "");
+    });
+
+    const fileInput = document.getElementById("RiskAttachment");
+
+    if (fileInput.files.length > 0) {
+        formData.append("file", fileInput.files[0]);
+    }
+
+   /*  const response = await fetch("/Maker/createincident", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify(data)
-    });
-    const result = await response.json();
+    }); */
+
+    const response = await fetch("/Maker/createincident", {
+            method: "POST",
+            body: formData
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch {
+            result = {};
+        }
+
+  
     const modalElement = new bootstrap.Modal(modalDiv);
     const modalTitle = document.getElementById("modalTitle");
     const messageBox = document.getElementById("modalMessage");

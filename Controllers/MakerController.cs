@@ -119,13 +119,23 @@ namespace RiskManagement.Controllers
         }
 
         [HttpPost("createincident")]
-        public async Task<IActionResult> CreateIncident(
-        [FromBody] IncidentRegistrationDto dto)
+        public async Task<IActionResult> CreateIncident([FromForm] IncidentRegistrationDto dto, [FromForm] IFormFile? file)
         {
             var email = User.FindFirst(ClaimTypes.Email)?.Value;
 
             if (string.IsNullOrEmpty(email))
                 return Unauthorized();
+
+            string? filePath = null;
+
+            if (file != null)
+            {
+                filePath = await _fileStorageService.SaveFileAsync(
+                    file,
+                    "RiskDocuments",
+                    true);
+            }
+
 
             var incidentId = await GenerateRiskId(dto.IdentifiedRisk);
 
@@ -200,6 +210,7 @@ namespace RiskManagement.Controllers
                 // =========================
 
                 Status = dto.Status,
+                FilePath = filePath,
 
 
                 // =========================

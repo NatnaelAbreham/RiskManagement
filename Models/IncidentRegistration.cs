@@ -88,6 +88,7 @@ namespace RiskManagement.Models
 
         public string BranchName { get; set; }
 
+        public string? FilePath { get; set; }
 
         // =========================
         // Approval Information
