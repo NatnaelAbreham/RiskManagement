@@ -27,75 +27,152 @@
 
 
 /* =========================================================
-   2. PANEL HEADER
+   2. PAGE HEADER
 ========================================================= */
 
-.registration-panel-header {
+.registration-page-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
 }
 
-.panel-heading-content {
+.registration-heading {
     display: flex;
     align-items: center;
     gap: 1rem;
     min-width: 0;
 }
 
-.registration-header-icon {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
+.registration-heading-icon {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
     display: grid;
     place-items: center;
     color: var(--primary);
     background: rgba(12, 180, 158, .12);
     border: 1px solid rgba(12, 180, 158, .22);
-    border-radius: 13px;
-    font-size: 1.4rem;
+    border-radius: 15px;
+    font-size: 1.45rem;
 }
 
-.panel-step-label {
+.registration-eyebrow {
     display: block;
-    margin-bottom: .3rem;
+    margin-bottom: .35rem;
     color: var(--primary);
     font-size: .68rem;
     font-weight: 750;
     letter-spacing: 1.2px;
 }
 
-.registration-panel-header h2 {
+.registration-heading h1 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 1.2rem;
+    font-size: 1.45rem;
     font-weight: 750;
 }
 
-.registration-panel-header p {
-    margin: .35rem 0 0;
+.registration-heading p {
+    margin: .4rem 0 0;
     color: var(--text-muted);
-    font-size: .83rem;
+    font-size: .84rem;
     line-height: 1.5;
+}
+
+.registration-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    flex-shrink: 0;
+    padding: .65rem 1rem;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: .78rem;
+    font-weight: 650;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light);
 }
 
 
 /* =========================================================
-   3. STEPPER
+   3. REGISTRATION PROGRESS
+========================================================= */
+
+.registration-progress {
+    margin-bottom: 1.5rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.registration-progress .progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+}
+
+.progress-label {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--primary);
+    font-size: .65rem;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.progress-heading h5 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.progress-counter {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    color: var(--text-muted);
+    font-size: .85rem;
+    font-weight: 650;
+}
+
+.progress-counter span {
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   4. STEPPER
 ========================================================= */
 
 .registration-stepper {
     display: flex;
     align-items: center;
     width: 100%;
-    margin-bottom: 1.5rem;
-    padding: 1.5rem 1.8rem;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .registration-stepper .stepper-item {
@@ -121,10 +198,34 @@
     transition: all .25s ease;
 }
 
-.registration-stepper .stepper-label {
+.registration-stepper .stepper-circle i {
+    font-size: 1.1rem;
+}
+
+.registration-stepper .stepper-text {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 0;
+}
+
+.registration-stepper .step-number {
+    color: var(--text-muted);
+    font-size: .62rem;
+    font-weight: 750;
+    letter-spacing: .8px;
+}
+
+.registration-stepper .stepper-text strong {
     color: var(--text-secondary);
     font-size: .82rem;
     font-weight: 700;
+    white-space: nowrap;
+}
+
+.registration-stepper .stepper-text small {
+    color: var(--text-muted);
+    font-size: .7rem;
     white-space: nowrap;
 }
 
@@ -136,7 +237,8 @@
                 0 5px 16px rgba(12, 180, 158, .18);
 }
 
-.registration-stepper .stepper-item.active .stepper-label {
+.registration-stepper .stepper-item.active .stepper-text strong,
+.registration-stepper .stepper-item.active .step-number {
     color: var(--primary);
 }
 
@@ -146,7 +248,11 @@
     border-color: var(--primary);
 }
 
-.registration-stepper .stepper-item.completed .stepper-label {
+.registration-stepper .stepper-item.completed .stepper-text strong {
+    color: var(--primary);
+}
+
+.registration-stepper .stepper-item.completed .step-number {
     color: var(--primary);
 }
 
@@ -174,7 +280,7 @@
 
 
 /* =========================================================
-   4. PANEL BODY AND STEP VISIBILITY
+   5. FORM CONTAINER
 ========================================================= */
 
 .registration-panel-body {
@@ -205,7 +311,7 @@
 
 
 /* =========================================================
-   5. SECTION HEADINGS
+   6. SECTION HEADINGS
 ========================================================= */
 
 .registration-section-heading {
@@ -215,6 +321,10 @@
     margin-bottom: 1.5rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-light);
+}
+
+.registration-section-heading > div {
+    min-width: 0;
 }
 
 .registration-section-heading > i {
@@ -240,6 +350,7 @@
     margin: .25rem 0 0;
     color: var(--text-muted);
     font-size: .78rem;
+    line-height: 1.5;
 }
 
 .section-eyebrow {
@@ -259,7 +370,91 @@
 
 
 /* =========================================================
-   6. FORM LABELS AND INPUTS
+   7. NESTED INCIDENT SUBSECTIONS
+========================================================= */
+
+.incident-subsection {
+    position: relative;
+    padding: 24px;
+    margin-top: 22px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color .25s ease,
+                background .25s ease;
+}
+
+.incident-subsection:hover {
+    border-color: var(--primary);
+}
+
+.incident-subsection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.incident-subsection-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.incident-subsection-heading > div > i {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.incident-subsection-heading h5 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: .98rem;
+    font-weight: 650;
+}
+
+.incident-subsection-heading > span {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    border-radius: 8px;
+    font-size: .75rem;
+    font-weight: 700;
+}
+
+.incident-subsection .form-label {
+    color: var(--text-primary);
+    font-weight: 550;
+}
+
+.incident-subsection .form-text {
+    color: var(--text-secondary);
+}
+
+.incident-review-section {
+    border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+
+/* =========================================================
+   8. FORM LABELS AND INPUTS
 ========================================================= */
 
 .registration-step-panel .form-label {
@@ -279,7 +474,8 @@
     border: 1px solid var(--border) !important;
     border-radius: 10px !important;
     font-size: .86rem;
-    transition: border-color .2s ease, box-shadow .2s ease;
+    transition: border-color .2s ease,
+                box-shadow .2s ease;
 }
 
 .registration-input:focus {
@@ -336,7 +532,7 @@
 
 
 /* =========================================================
-   7. REVIEW NOTE
+   9. REVIEW NOTE
 ========================================================= */
 
 .registration-review-note {
@@ -352,6 +548,7 @@
 }
 
 .registration-review-note > i {
+    flex-shrink: 0;
     color: var(--primary);
     font-size: 1.3rem;
 }
@@ -372,18 +569,24 @@
 
 
 /* =========================================================
-   8. WIZARD FOOTER
+   10. WIZARD FOOTER
 ========================================================= */
 
 .registration-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    justify-content: flex-end;
+    gap: 12px;
     padding: 1.25rem 2rem;
     background: var(--bg-surface);
     border-top: 1px solid var(--border-light);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.registration-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .registration-footer button {
@@ -439,7 +642,7 @@
 
 
 /* =========================================================
-   9. VALIDATION
+   11. VALIDATION
 ========================================================= */
 
 .registration-input.is-invalid {
@@ -453,10 +656,11 @@
 
 
 /* =========================================================
-   10. LIGHT MODE
+   12. LIGHT MODE
 ========================================================= */
 
-body.light-mode .registration-stepper {
+body.light-mode .registration-progress,
+body.light-mode .registration-status {
     background: var(--bg-surface);
 }
 
@@ -479,10 +683,11 @@ body.light-mode .registration-review-note {
 
 
 /* =========================================================
-   11. RESPONSIVE DESIGN
+   13. RESPONSIVE DESIGN
 ========================================================= */
 
 @media (max-width: 1100px) {
+
     .registration-stepper .stepper-item {
         min-width: 115px;
         gap: .55rem;
@@ -494,7 +699,7 @@ body.light-mode .registration-review-note {
         min-width: 40px;
     }
 
-    .registration-stepper .stepper-label {
+    .registration-stepper .stepper-text strong {
         font-size: .75rem;
     }
 
@@ -503,11 +708,27 @@ body.light-mode .registration-review-note {
     }
 }
 
+
 @media (max-width: 768px) {
-    .registration-stepper {
+
+    .registration-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .registration-status {
+        align-self: flex-start;
+    }
+
+    .registration-progress {
         padding: 1.1rem;
-        overflow-x: auto;
+    }
+
+    .registration-stepper {
         justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: .5rem;
         scrollbar-width: thin;
     }
 
@@ -519,46 +740,62 @@ body.light-mode .registration-review-note {
         min-width: 20px;
     }
 
-    .registration-panel-header {
-        align-items: flex-start;
-        padding: 1.25rem;
-    }
-
     .registration-step-panel {
         min-height: 250px;
         padding: 1.25rem;
     }
 
+    .incident-subsection {
+        padding: 17px;
+        margin-top: 16px;
+    }
+
+    .incident-subsection-heading {
+        margin-bottom: 19px;
+    }
+
     .registration-footer {
-        align-items: stretch;
-        flex-direction: column;
+        flex-wrap: wrap;
         padding: 1.25rem;
-    }
-
-    .registration-footer button {
-        flex: 1;
-    }
-
-    .registration-footer .d-flex,
-    .registration-footer .footer-actions {
-        width: 100%;
     }
 }
 
-@media (max-width: 480px) {
-    .registration-header-icon {
-        width: 42px;
-        height: 42px;
-        min-width: 42px;
+
+@media (max-width: 576px) {
+
+    .registration-heading-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 1.2rem;
+    }
+
+    .registration-heading h1 {
         font-size: 1.15rem;
     }
 
-    .registration-panel-header h2 {
-        font-size: 1.05rem;
+    .registration-heading p {
+        font-size: .77rem;
     }
 
-    .registration-panel-header p {
-        font-size: .77rem;
+    .registration-eyebrow {
+        font-size: .6rem;
+    }
+
+    .registration-progress .progress-heading {
+        align-items: flex-start;
+    }
+
+    .registration-stepper .stepper-item {
+        min-width: 115px;
+    }
+
+    .registration-stepper .stepper-text strong {
+        font-size: .7rem;
+    }
+
+    .registration-stepper .stepper-text small {
+        font-size: .65rem;
     }
 
     .registration-section-heading {
@@ -572,12 +809,17 @@ body.light-mode .registration-review-note {
         min-width: 36px;
     }
 
-    .registration-stepper .stepper-item {
-        min-width: 115px;
+    .registration-footer {
+        align-items: stretch;
+        flex-direction: column;
     }
 
-    .registration-stepper .stepper-label {
-        font-size: .7rem;
+    .registration-footer-actions {
+        width: 100%;
+    }
+
+    .registration-footer button {
+        flex: 1;
     }
 
     .registration-review-note {
@@ -588,14 +830,16 @@ body.light-mode .registration-review-note {
 
 
 /* =========================================================
-   12. ACCESSIBILITY
+   14. ACCESSIBILITY
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     .risk-registration *,
     .risk-registration *::before,
     .risk-registration *::after {
         animation: none !important;
         transition: none !important;
     }
+
 }

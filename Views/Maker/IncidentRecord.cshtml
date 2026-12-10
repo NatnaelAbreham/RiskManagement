@@ -6,6 +6,7 @@
 
 @section Styles {
     <link href="~/css/incidentregister.css" rel="stylesheet" />
+    <link href="~/css/modalmodern.css" rel="stylesheet" />
 }
 
 @section Scripts {
@@ -15,556 +16,966 @@
 
 <div class="risk-registration">
 
-    <div class="risk-panel registration-workspace">
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
 
-        <!-- REGISTRATION HEADER -->
-        <div class="risk-panel-header registration-panel-header">
+    <div class="registration-page-header">
 
-            <div class="panel-heading-content">
-                <div class="panel-step-label">STEP 01 OF 04</div>
+        <div class="registration-heading">
 
-                <h2>
-                    <i class="bi bi-clipboard2-pulse me-2"></i>
-                    Incident Identification
-                </h2>
-
-                <p>Capture the essential information about the incident.</p>
+            <div class="registration-heading-icon">
+                <i class="bi bi-exclamation-triangle"></i>
             </div>
 
-            <div class="registration-header-icon">
-                <i class="bi bi-clipboard2-data"></i>
+            <div>
+                <div class="registration-eyebrow">
+                    RISK INTELLIGENCE / INCIDENT MANAGEMENT
+                </div>
+
+                <h1>Register a New Incident</h1>
+
+                <p>
+                    Capture, assess, and document operational incidents
+                    through a guided registration process.
+                </p>
             </div>
 
         </div>
 
-        <div class="risk-panel-body registration-panel-body">
+        <div class="registration-status">
+            <span class="status-indicator"></span>
+            New Registration
+        </div>
 
-            <!-- PROGRESS STEPPER -->
-            <div class="registration-stepper">
+    </div>
 
-                <div class="stepper-item active" data-step="1">
-                    <div class="stepper-circle">
-                        <span>01</span>
-                    </div>
-                    <div class="stepper-label">Identification</div>
+
+    <!-- =========================================
+         PROGRESS STEPPER
+    ========================================== -->
+
+    <div class="registration-progress">
+
+        <div class="progress-heading">
+
+            <div>
+                <span class="progress-label">INCIDENT REGISTRATION PROGRESS</span>
+                <h5>Complete all four steps</h5>
+            </div>
+
+            <div class="progress-counter">
+                <span id="currentStepNumber">01</span> / 04
+            </div>
+
+        </div>
+
+        <div class="stepper registration-stepper">
+
+            <!-- STEP 1 -->
+
+            <div class="stepper-item active" data-step="1">
+
+                <div class="stepper-circle">
+                    <i class="bi bi-clipboard2-pulse"></i>
                 </div>
 
-                <div class="stepper-connector"></div>
-
-                <div class="stepper-item" data-step="2">
-                    <div class="stepper-circle">
-                        <span>02</span>
-                    </div>
-                    <div class="stepper-label">Impact Assessment</div>
-                </div>
-
-                <div class="stepper-connector"></div>
-
-                <div class="stepper-item" data-step="3">
-                    <div class="stepper-circle">
-                        <span>03</span>
-                    </div>
-                    <div class="stepper-label">Mitigation</div>
-                </div>
-
-                <div class="stepper-connector"></div>
-
-                <div class="stepper-item" data-step="4">
-                    <div class="stepper-circle">
-                        <span>04</span>
-                    </div>
-                    <div class="stepper-label">Review</div>
+                <div class="stepper-text">
+                    <span class="step-number">STEP 01</span>
+                    <strong>Identification</strong>
+                    <small>Incident details</small>
                 </div>
 
             </div>
+
+            <div class="stepper-connector">
+                <span></span>
+            </div>
+
+
+            <!-- STEP 2 -->
+
+            <div class="stepper-item" data-step="2">
+
+                <div class="stepper-circle">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <div class="stepper-text">
+                    <span class="step-number">STEP 02</span>
+                    <strong>Assessment</strong>
+                    <small>Evaluate impact</small>
+                </div>
+
+            </div>
+
+            <div class="stepper-connector">
+                <span></span>
+            </div>
+
+
+            <!-- STEP 3 -->
+
+            <div class="stepper-item" data-step="3">
+
+                <div class="stepper-circle">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div class="stepper-text">
+                    <span class="step-number">STEP 03</span>
+                    <strong>Mitigation</strong>
+                    <small>Define actions</small>
+                </div>
+
+            </div>
+
+            <div class="stepper-connector">
+                <span></span>
+            </div>
+
+
+            <!-- STEP 4 -->
+
+            <div class="stepper-item" data-step="4">
+
+                <div class="stepper-circle">
+                    <i class="bi bi-clipboard2-check"></i>
+                </div>
+
+                <div class="stepper-text">
+                    <span class="step-number">STEP 04</span>
+                    <strong>Review</strong>
+                    <small>Verify and submit</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         REGISTRATION FORM CONTAINER
+    ========================================== -->
+
+    <div class="risk-panel registration-workspace">
+
+        <div class="risk-panel-body registration-panel-body">
 
             <form id="createIncidentForm" autocomplete="off">
 
                 <!-- =========================================
                      STEP 1: INCIDENT IDENTIFICATION
                 ========================================== -->
+
                 <div class="registration-step-panel" data-step="1">
 
                     <div class="registration-section-heading">
+
                         <div>
                             <span class="section-eyebrow">INCIDENT DETAILS</span>
                             <h4>Incident Information</h4>
-                            <p>Provide the basic details and circumstances of the incident.</p>
+                            <p>
+                                Provide the basic details and circumstances
+                                of the incident.
+                            </p>
                         </div>
+
                         <i class="bi bi-info-circle"></i>
+
                     </div>
 
-                    <div class="row g-4">
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="IdentifiedRisk" class="form-label">
-                                Business Area <span class="required-star">*</span>
-                            </label>
+                    <!-- SUB-CONTAINER 1: GENERAL INFORMATION -->
 
-                            <select id="IdentifiedRisk" name="IdentifiedRisk"
-                                    class="form-control registration-input" required>
-                                <option value="">Choose a business unit...</option>
-                            </select>
+                    <div class="incident-subsection">
 
-                            <div class="form-text">
-                                Select the business area where the incident occurred.
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-file-earmark-text"></i>
+                                <h5>General Information</h5>
                             </div>
+                            <span>01</span>
                         </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="IncidentName" class="form-label">
-                                Incident Name <span class="required-star">*</span>
-                            </label>
+                        <div class="row g-4">
 
-                            <input type="text" class="form-control registration-input"
-                                   id="IncidentName" name="IncidentName"
-                                   placeholder="Enter incident name" required />
-                        </div>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="IdentifiedRisk" class="form-label">
+                                    Business Area <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="IncidentOwner" class="form-label">
-                                Incident Owner <span class="required-star">*</span>
-                            </label>
+                                <select id="IdentifiedRisk"
+                                        name="IdentifiedRisk"
+                                        class="form-control registration-input"
+                                        required>
+                                    <option value="">Choose a business unit...</option>
+                                </select>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="IncidentOwner" name="IncidentOwner"
-                                   placeholder="Enter incident owner" required />
-                        </div>
+                                <div class="form-text">
+                                    Select the business area where the incident occurred.
+                                </div>
+                            </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="EventOccurredDate" class="form-label">
-                                Event Occurred Date <span class="required-star">*</span>
-                            </label>
 
-                            <input type="date" class="form-control registration-input"
-                                   id="EventOccurredDate" name="EventOccurredDate" required />
-                        </div>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="IncidentName" class="form-label">
+                                    Incident Name <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="EventEndedDate" class="form-label">
-                                Event Ended Date <span class="required-star">*</span>
-                            </label>
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="IncidentName"
+                                       name="IncidentName"
+                                       placeholder="Enter incident name"
+                                       required />
+                            </div>
 
-                            <input type="date" class="form-control registration-input"
-                                   id="EventEndedDate" name="EventEndedDate" required />
-                        </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="Priority" class="form-label">
-                                Priority <span class="required-star">*</span>
-                            </label>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="IncidentOwner" class="form-label">
+                                    Incident Owner <span class="required-star">*</span>
+                                </label>
 
-                            <select id="Priority" name="Priority"
-                                    class="form-control registration-input" required>
-                                <option value="">Choose priority...</option>
-                                <option value="Low">Low</option>
-                                <option value="Medium">Medium</option>
-                                <option value="High">High</option>
-                            </select>
-                        </div>
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="IncidentOwner"
+                                       name="IncidentOwner"
+                                       placeholder="Enter incident owner"
+                                       required />
+                            </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="SourceOfIncident" class="form-label">
-                                Source of Incident <span class="required-star">*</span>
-                            </label>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="SourceOfIncident" name="SourceOfIncident"
-                                   placeholder="Enter event cause" required />
-                        </div>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="EventOccurredDate" class="form-label">
+                                    Event Occurred Date <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="EventType" class="form-label">
-                                Event Type <span class="required-star">*</span>
-                            </label>
+                                <input type="date"
+                                       class="form-control registration-input"
+                                       id="EventOccurredDate"
+                                       name="EventOccurredDate"
+                                       required />
+                            </div>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="EventType" name="EventType"
-                                   placeholder="Enter event type" required />
-                        </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="BusinessLine" class="form-label">
-                                Business Line <span class="required-star">*</span>
-                            </label>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="EventEndedDate" class="form-label">
+                                    Event Ended Date <span class="required-star">*</span>
+                                </label>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="BusinessLine" name="BusinessLine"
-                                   placeholder="Enter business line" required />
-                        </div>
+                                <input type="date"
+                                       class="form-control registration-input"
+                                       id="EventEndedDate"
+                                       name="EventEndedDate"
+                                       required />
+                            </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="BusinessActivity" class="form-label">
-                                Business Activity <span class="required-star">*</span>
-                            </label>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="BusinessActivity" name="BusinessActivity"
-                                   placeholder="Enter business activity" required />
-                        </div>
+                            <div class="col-lg-4 col-md-6">
+                                <label for="Priority" class="form-label">
+                                    Priority <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-12">
-                            <label for="EventDescription" class="form-label">
-                                Event Description <span class="required-star">*</span>
-                            </label>
+                                <select id="Priority"
+                                        name="Priority"
+                                        class="form-control registration-input"
+                                        required>
+                                    <option value="">Choose priority...</option>
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
 
-                            <textarea class="form-control registration-input"
-                                      rows="5" id="EventDescription"
-                                      name="EventDescription"
-                                      placeholder="Describe the incident in detail..."
-                                      required></textarea>
                         </div>
 
                     </div>
+
+
+                    <!-- SUB-CONTAINER 2: EVENT CLASSIFICATION -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-diagram-3"></i>
+                                <h5>Event Classification</h5>
+                            </div>
+                            <span>02</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="SourceOfIncident" class="form-label">
+                                    Source of Incident <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="SourceOfIncident"
+                                       name="SourceOfIncident"
+                                       placeholder="Enter event cause"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="EventType" class="form-label">
+                                    Event Type <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="EventType"
+                                       name="EventType"
+                                       placeholder="Enter event type"
+                                       required />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUB-CONTAINER 3: BUSINESS CONTEXT -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-building"></i>
+                                <h5>Business Context</h5>
+                            </div>
+                            <span>03</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="BusinessLine" class="form-label">
+                                    Business Line <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="BusinessLine"
+                                       name="BusinessLine"
+                                       placeholder="Enter business line"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="BusinessActivity" class="form-label">
+                                    Business Activity <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="BusinessActivity"
+                                       name="BusinessActivity"
+                                       placeholder="Enter business activity"
+                                       required />
+                            </div>
+
+
+                            <div class="col-12">
+                                <label for="EventDescription" class="form-label">
+                                    Event Description <span class="required-star">*</span>
+                                </label>
+
+                                <textarea class="form-control registration-input"
+                                          rows="5"
+                                          id="EventDescription"
+                                          name="EventDescription"
+                                          placeholder="Describe the incident in detail..."
+                                          required></textarea>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
 
                 <!-- =========================================
                      STEP 2: IMPACT ASSESSMENT
                 ========================================== -->
+
                 <div class="registration-step-panel" data-step="2" hidden>
 
                     <div class="registration-section-heading">
+
                         <div>
                             <span class="section-eyebrow">FINANCIAL IMPACT</span>
                             <h4>Impact Assessment</h4>
-                            <p>Record the financial loss, recovery, and insurance information.</p>
+                            <p>
+                                Record the financial loss, recovery, and
+                                insurance information.
+                            </p>
                         </div>
+
                         <i class="bi bi-graph-up-arrow"></i>
+
                     </div>
 
-                    <div class="row g-4">
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="LossType" class="form-label">
-                                Loss Type <span class="required-star">*</span>
-                            </label>
+                    <!-- SUB-CONTAINER 1: LOSS INFORMATION -->
 
-                            <input type="text" class="form-control registration-input"
-                                   id="LossType" name="LossType"
-                                   placeholder="Enter loss type" required />
-                        </div>
+                    <div class="incident-subsection">
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="LossDate" class="form-label">
-                                Loss Date <span class="required-star">*</span>
-                            </label>
-
-                            <input type="date" class="form-control registration-input"
-                                   id="LossDate" name="LossDate" required />
-                        </div>
-
-                        <div class="col-lg-4 col-md-6">
-                            <label for="Insurance" class="form-label">
-                                Insurance <span class="required-star">*</span>
-                            </label>
-
-                            <input type="text" class="form-control registration-input"
-                                   id="Insurance" name="Insurance"
-                                   placeholder="Enter insurance details" required />
-                        </div>
-
-                        <div class="col-lg-4 col-md-6">
-                            <label for="LossAmount" class="form-label">
-                                Loss Amount <span class="required-star">*</span>
-                            </label>
-
-                            <input type="number" class="form-control registration-input"
-                                   id="LossAmount" name="LossAmount"
-                                   placeholder="Enter loss amount"
-                                   min="0" step="0.01" required />
-                        </div>
-
-                        <div class="col-lg-4 col-md-6">
-                            <label for="RecoveryAmount" class="form-label">
-                                Recovery Amount <span class="required-star">*</span>
-                            </label>
-
-                            <input type="number" class="form-control registration-input"
-                                   id="RecoveryAmount" name="RecoveryAmount"
-                                   placeholder="Enter recovery amount"
-                                   min="0" step="0.01" required />
-                        </div>
-
-                        <div class="col-lg-4 col-md-6">
-                            <label for="NetLossAmount" class="form-label">
-                                Net Loss Amount
-                            </label>
-
-                            <input type="number" class="form-control registration-input"
-                                   id="NetLossAmount" name="NetLossAmount"
-                                   placeholder="Calculated automatically"
-                                   step="0.01" readonly />
-                            <div class="form-text">
-                                Automatically calculated from loss and recovery amounts.
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-cash-stack"></i>
+                                <h5>Loss Information</h5>
                             </div>
+                            <span>01</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="LossType" class="form-label">
+                                    Loss Type <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="LossType"
+                                       name="LossType"
+                                       placeholder="Enter loss type"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="LossDate" class="form-label">
+                                    Loss Date <span class="required-star">*</span>
+                                </label>
+
+                                <input type="date"
+                                       class="form-control registration-input"
+                                       id="LossDate"
+                                       name="LossDate"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="LossAmount" class="form-label">
+                                    Loss Amount <span class="required-star">*</span>
+                                </label>
+
+                                <input type="number"
+                                       class="form-control registration-input"
+                                       id="LossAmount"
+                                       name="LossAmount"
+                                       placeholder="Enter loss amount"
+                                       min="0"
+                                       step="0.01"
+                                       required />
+                            </div>
+
                         </div>
 
                     </div>
+
+
+                    <!-- SUB-CONTAINER 2: RECOVERY AND INSURANCE -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-shield-check"></i>
+                                <h5>Recovery & Insurance</h5>
+                            </div>
+                            <span>02</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="Insurance" class="form-label">
+                                    Insurance <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="Insurance"
+                                       name="Insurance"
+                                       placeholder="Enter insurance details"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="RecoveryAmount" class="form-label">
+                                    Recovery Amount <span class="required-star">*</span>
+                                </label>
+
+                                <input type="number"
+                                       class="form-control registration-input"
+                                       id="RecoveryAmount"
+                                       name="RecoveryAmount"
+                                       placeholder="Enter recovery amount"
+                                       min="0"
+                                       step="0.01"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-4 col-md-6">
+                                <label for="NetLossAmount" class="form-label">
+                                    Net Loss Amount
+                                </label>
+
+                                <input type="number"
+                                       class="form-control registration-input"
+                                       id="NetLossAmount"
+                                       name="NetLossAmount"
+                                       placeholder="Calculated automatically"
+                                       step="0.01"
+                                       readonly />
+
+                                <div class="form-text">
+                                    Automatically calculated from loss and recovery amounts.
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
 
                 <!-- =========================================
                      STEP 3: MITIGATION
                 ========================================== -->
+
                 <div class="registration-step-panel" data-step="3" hidden>
 
                     <div class="registration-section-heading">
+
                         <div>
                             <span class="section-eyebrow">RESPONSE AND CONTROL</span>
                             <h4>Mitigation & Actions</h4>
-                            <p>Define the actions and responsibilities for addressing the incident.</p>
+                            <p>
+                                Define the actions and responsibilities
+                                for addressing the incident.
+                            </p>
                         </div>
+
                         <i class="bi bi-shield-check"></i>
+
                     </div>
 
-                    <div class="row g-4">
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="MitigationAction" class="form-label">
-                                Mitigation Action <span class="required-star">*</span>
-                            </label>
+                    <!-- SUB-CONTAINER 1: MITIGATION STRATEGY -->
 
-                            <select id="MitigationAction" name="MitigationAction"
-                                    class="form-control registration-input" required>
-                                <option value="">Choose mitigation action...</option>
-                                <option value="No Action">No Action</option>
-                                <option value="Corrective">Corrective</option>
-                                <option value="Preventive">Preventive</option>
-                            </select>
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-lightning-charge"></i>
+                                <h5>Mitigation Strategy</h5>
+                            </div>
+                            <span>01</span>
                         </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="ActionType" class="form-label">
-                                Action Type <span class="required-star">*</span>
-                            </label>
+                        <div class="row g-4">
 
-                            <input type="text" class="form-control registration-input"
-                                   id="ActionType" name="ActionType"
-                                   placeholder="Enter action type" required />
-                        </div>
+                            <div class="col-lg-6 col-md-6">
+                                <label for="MitigationAction" class="form-label">
+                                    Mitigation Action <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="ResponsiblePerson" class="form-label">
-                                Responsible Person <span class="required-star">*</span>
-                            </label>
+                                <select id="MitigationAction"
+                                        name="MitigationAction"
+                                        class="form-control registration-input"
+                                        required>
+                                    <option value="">Choose mitigation action...</option>
+                                    <option value="No Action">No Action</option>
+                                    <option value="Corrective">Corrective</option>
+                                    <option value="Preventive">Preventive</option>
+                                </select>
+                            </div>
 
-                            <input type="text" class="form-control registration-input"
-                                   id="ResponsiblePerson" name="ResponsiblePerson"
-                                   placeholder="Enter responsible person" required />
-                        </div>
 
-                        <div class="col-12">
-                            <label for="MitigationDescription" class="form-label">
-                                Mitigation Description <span class="required-star">*</span>
-                            </label>
+                            <div class="col-lg-6 col-md-6">
+                                <label for="ActionType" class="form-label">
+                                    Action Type <span class="required-star">*</span>
+                                </label>
 
-                            <textarea class="form-control registration-input"
-                                      rows="5" id="MitigationDescription"
-                                      name="MitigationDescription"
-                                      placeholder="Describe the mitigation action in detail..."
-                                      required></textarea>
-                        </div>
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="ActionType"
+                                       name="ActionType"
+                                       placeholder="Enter action type"
+                                       required />
+                            </div>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="MitigationStartDate" class="form-label">
-                                Start Date <span class="required-star">*</span>
-                            </label>
 
-                            <input type="date" class="form-control registration-input"
-                                   id="MitigationStartDate"
-                                   name="MitigationStartDate" required />
-                        </div>
+                            <div class="col-12">
+                                <label for="MitigationDescription" class="form-label">
+                                    Mitigation Description <span class="required-star">*</span>
+                                </label>
 
-                        <div class="col-lg-4 col-md-6">
-                            <label for="MitigationEndDate" class="form-label">
-                                End Date <span class="required-star">*</span>
-                            </label>
+                                <textarea class="form-control registration-input"
+                                          rows="5"
+                                          id="MitigationDescription"
+                                          name="MitigationDescription"
+                                          placeholder="Describe the mitigation action in detail..."
+                                          required></textarea>
+                            </div>
 
-                            <input type="date" class="form-control registration-input"
-                                   id="MitigationEndDate"
-                                   name="MitigationEndDate" required />
                         </div>
 
                     </div>
+
+
+                    <!-- SUB-CONTAINER 2: ACTION OWNERSHIP -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-person-check"></i>
+                                <h5>Action Ownership</h5>
+                            </div>
+                            <span>02</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="ResponsiblePerson" class="form-label">
+                                    Responsible Person <span class="required-star">*</span>
+                                </label>
+
+                                <input type="text"
+                                       class="form-control registration-input"
+                                       id="ResponsiblePerson"
+                                       name="ResponsiblePerson"
+                                       placeholder="Enter responsible person"
+                                       required />
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUB-CONTAINER 3: IMPLEMENTATION TIMELINE -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-calendar-range"></i>
+                                <h5>Implementation Timeline</h5>
+                            </div>
+                            <span>03</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="MitigationStartDate" class="form-label">
+                                    Start Date <span class="required-star">*</span>
+                                </label>
+
+                                <input type="date"
+                                       class="form-control registration-input"
+                                       id="MitigationStartDate"
+                                       name="MitigationStartDate"
+                                       required />
+                            </div>
+
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="MitigationEndDate" class="form-label">
+                                    End Date <span class="required-star">*</span>
+                                </label>
+
+                                <input type="date"
+                                       class="form-control registration-input"
+                                       id="MitigationEndDate"
+                                       name="MitigationEndDate"
+                                       required />
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
 
                 <!-- =========================================
                      STEP 4: REVIEW AND SUBMISSION
                 ========================================== -->
+
                 <div class="registration-step-panel" data-step="4" hidden>
 
                     <div class="registration-section-heading">
+
                         <div>
                             <span class="section-eyebrow">FINAL DETAILS</span>
                             <h4>Ownership & Review</h4>
-                            <p>Set the incident status and attach any supporting evidence.</p>
+                            <p>
+                                Set the incident status and attach any
+                                supporting evidence.
+                            </p>
                         </div>
+
                         <i class="bi bi-clipboard-check"></i>
+
                     </div>
 
-                    <div class="row g-4">
 
-                        <div class="col-lg-6 col-md-6">
-                            <label for="Status" class="form-label">
-                                <i class="bi bi-flag me-1"></i>
-                                Status <span class="required-star">*</span>
-                            </label>
+                    <!-- SUB-CONTAINER 1: INCIDENT STATUS -->
 
-                            <select class="form-control registration-input"
-                                    id="Status" name="Status">
-                                <option value="">Choose status...</option>
-                                <option value="InProgress">In Progress</option>
-                                <option value="Closed">Closed</option>
-                            </select>
-                        </div>
+                    <div class="incident-subsection">
 
-                        <div class="col-12">
-                            <label for="RiskAttachment" class="form-label">
-                                <i class="bi bi-paperclip me-1"></i>
-                                Supporting Attachment
-                            </label>
-
-                            <input type="file" class="form-control registration-input"
-                                   id="RiskAttachment" name="RiskAttachment"
-                                   accept=".pdf,.png,.jpg,.jpeg" />
-
-                            <div class="form-text">
-                                Optional: Attach supporting documents, evidence, or related files.
-                                Accepted formats: PDF, PNG, JPG, JPEG.
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-flag"></i>
+                                <h5>Incident Status</h5>
                             </div>
+                            <span>01</span>
                         </div>
 
-                        <div class="col-12">
-                            <div class="registration-review-note">
-                                <i class="bi bi-info-circle"></i>
-                                <div>
-                                    <strong>Before submitting</strong>
-                                    <p class="mb-0">
-                                        Please review the information entered in the previous steps
-                                        before recording this incident.
-                                    </p>
+                        <div class="row g-4">
+
+                            <div class="col-lg-6 col-md-6">
+                                <label for="Status" class="form-label">
+                                    Status <span class="required-star">*</span>
+                                </label>
+
+                                <select class="form-control registration-input"
+                                        id="Status"
+                                        name="Status"
+                                        required>
+                                    <option value="">Choose status...</option>
+                                    <option value="InProgress">In Progress</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUB-CONTAINER 2: SUPPORTING DOCUMENTS -->
+
+                    <div class="incident-subsection">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-paperclip"></i>
+                                <h5>Supporting Documents</h5>
+                            </div>
+                            <span>02</span>
+                        </div>
+
+                        <div class="row g-4">
+
+                            <div class="col-12">
+                                <label for="RiskAttachment" class="form-label">
+                                    Supporting Attachment
+                                </label>
+
+                                <input type="file"
+                                       class="form-control registration-input"
+                                       id="RiskAttachment"
+                                       name="RiskAttachment"
+                                       accept=".pdf,.png,.jpg,.jpeg" />
+
+                                <div class="form-text">
+                                    Optional: Attach supporting documents, evidence, or related files.
+                                    Accepted formats: PDF, PNG, JPG, JPEG.
                                 </div>
                             </div>
+
                         </div>
 
                     </div>
+
+
+                    <!-- SUB-CONTAINER 3: FINAL REVIEW -->
+
+                    <div class="incident-subsection incident-review-section">
+
+                        <div class="incident-subsection-heading">
+                            <div>
+                                <i class="bi bi-clipboard-check"></i>
+                                <h5>Final Review</h5>
+                            </div>
+                            <span>03</span>
+                        </div>
+
+                        <div class="registration-review-note">
+
+                            <i class="bi bi-info-circle"></i>
+
+                            <div>
+                                <strong>Before submitting</strong>
+
+                                <p class="mb-0">
+                                    Please review the information entered in
+                                    the previous steps before recording this incident.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
 
-                <!-- WIZARD FOOTER -->
+                <!-- =========================================
+                     WIZARD FOOTER
+                ========================================== -->
+
                 <div class="registration-footer">
 
-                    <button type="button" class="btn btn-outline-secondary registration-previous" disabled>
+                    <button type="button"
+                            class="btn btn-outline-secondary registration-previous"
+                            disabled>
+
                         <i class="bi bi-arrow-left me-2"></i>
                         Previous
+
                     </button>
+
 
                     <div class="registration-footer-actions">
 
-                        <button type="button" class="btn btn-primary registration-next">
+                        <button type="button"
+                                class="btn btn-primary registration-next">
+
                             Continue
                             <i class="bi bi-arrow-right ms-2"></i>
+
                         </button>
 
-                        <button type="submit" class="btn btn-success"
-                                id="submitRiskBtn" hidden>
+
+                        <button type="submit"
+                                class="btn btn-success"
+                                id="submitRiskBtn"
+                                hidden>
+
                             <i class="bi bi-floppy me-2"></i>
                             Record Incident
+
                         </button>
 
                     </div>
+
                 </div>
 
             </form>
+
         </div>
+
     </div>
 
 
-  <!-- MODERN SUBMISSION FEEDBACK -->
-            <div id="submissionOverlay" class="submission-overlay" hidden>
+    <!-- =========================================
+         MODERN SUBMISSION FEEDBACK OVERLAY
+    ========================================== -->
 
-                <div class="submission-card">
+    <div id="submissionOverlay"
+         class="submission-overlay"
+         hidden>
 
-                    <div class="submission-glow"></div>
+        <div class="submission-card">
 
-                    <!-- Success State -->
-                    <div id="submissionSuccess" hidden>
+            <div class="submission-glow"></div>
 
-                        <div class="submission-icon success-icon">
-                            <i class="bi bi-check-lg"></i>
-                        </div>
 
-                        <span class="submission-eyebrow">
-                            INCIDENT REGISTRATION
-                        </span>
+            <!-- SUCCESS STATE -->
 
-                        <h2>Submission Successful!</h2>
+            <div id="submissionSuccess" hidden>
 
-                        <p class="submission-description">
-                            Thank you for your cooperation and commitment to strengthening the Bank's risk management culture.
-                        </p>
+                <div class="submission-icon success-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
 
-                        <div class="submission-reference">
-                            <span>REGISTRATION REFERENCE</span>
-                            <strong id="submissionRiskId">—</strong>
-                            <i class="bi bi-shield-check"></i>
-                        </div>
+                <span class="submission-eyebrow">
+                    INCIDENT REGISTRATION
+                </span>
 
-                        <button type="button" class="submission-action success-action" id="submissionDone">
-                            Done <i class="bi bi-arrow-right"></i>
-                        </button>
+                <h2>Submission Successful!</h2>
 
-                    </div>
+                <p class="submission-description">
+                    Thank you for your cooperation and commitment
+                    to strengthening the Bank's risk management culture.
+                </p>
 
-                    <!-- Error State -->
-                    <div id="submissionError" hidden>
+                <div class="submission-reference">
 
-                        <div class="submission-icon error-icon">
-                            <i class="bi bi-exclamation-lg"></i>
-                        </div>
+                    <span>Incident ID</span>
 
-                        <span class="submission-eyebrow">
-                            SUBMISSION FAILED
-                        </span>
+                    <strong id="submissionIncidentId">—</strong>
 
-                        <h2>Something Went Wrong</h2>
-
-                        <p class="submission-description" id="submissionErrorMessage">
-                            We couldn't complete your risk registration.
-                            Please try again.
-                        </p>
-
-                        <button type="button" class="submission-action error-action" id="submissionRetry">
-                            Return to Form <i class="bi bi-arrow-left"></i>
-                        </button>
-
-                    </div>
+                    <i class="bi bi-shield-check"></i>
 
                 </div>
+
+                <button type="button"
+                        class="submission-action success-action"
+                        id="submissionDone">
+
+                    Done
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
             </div>
-</div>
 
 
-<!-- EXISTING RESPONSE MODAL -->
-@* <div class="modal fade" id="responseModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content text-center p-4 rounded-4 shadow-lg">
+            <!-- ERROR STATE -->
 
-            <div id="modalIcon" class="mb-3" style="font-size: 60px;"></div>
+            <div id="submissionError" hidden>
 
-            <h5 id="modalTitle" class="fw-bold"></h5>
+                <div class="submission-icon error-icon">
+                    <i class="bi bi-exclamation-lg"></i>
+                </div>
 
-            <p id="modalMessage" class="mt-2"></p>
+                <span class="submission-eyebrow">
+                    SUBMISSION FAILED
+                </span>
 
-            <button id="okButton" type="button"
-                    class="btn btn-success mt-3 px-5 py-2 rounded-pill shadow-lg btn-animated"
-                    data-bs-dismiss="modal">
-                OK
-            </button>
+                <h2>Something Went Wrong</h2>
+
+                <p class="submission-description" id="submissionErrorMessage">
+                    We couldn't complete your incident registration.
+                    Please try again.
+                </p>
+
+                <button type="button"
+                        class="submission-action error-action"
+                        id="submissionRetry">
+
+                    Return to Form
+                    <i class="bi bi-arrow-left"></i>
+
+                </button>
+
+            </div>
 
         </div>
+
     </div>
+
 </div>
- *@

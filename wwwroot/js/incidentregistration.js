@@ -17,14 +17,14 @@ IdentifiedRisks.forEach(risk => {
 // ========================================
 
 const form = document.getElementById("createIncidentForm");
-const modalDiv = document.getElementById("responseModal");
+/* const modalDiv = document.getElementById("responseModal");
 
 const modalElement = new bootstrap.Modal(modalDiv);
 
 const modalTitle = document.getElementById("modalTitle");
 const messageBox = document.getElementById("modalMessage");
 const modalIcon = document.getElementById("modalIcon");
-const okButton = document.getElementById("okButton");
+const okButton = document.getElementById("okButton"); */
 
 
 // ========================================
@@ -238,50 +238,82 @@ recoveryAmount.addEventListener("input", calculateNetLoss);
 // 8. Response Modal
 // ========================================
 
-function showSuccessModal(result) {
 
-    okButton.classList.remove("btn-danger");
-    okButton.classList.add("btn-success");
+// ========================================
+// SUBMISSION RESULT OVERLAY
+// ========================================
 
-    modalIcon.innerHTML =
-        '<i class="bi bi-check-circle-fill text-success" style="font-size:60px;"></i>';
+const submissionOverlay = document.getElementById("submissionOverlay");
 
-    modalTitle.textContent = "Submission Successful!";
+const successSection = document.getElementById("submissionSuccess");
+const errorSection = document.getElementById("submissionError");
 
-    messageBox.innerHTML = `
-        <p class="text-success fw-bold">
-            Thank you for your cooperation and commitment to strengthening the Bank's risk management culture.
-        </p>
+const doneButton = document.getElementById("submissionDone");
+const retryButton = document.getElementById("submissionRetry");
 
-        <div class="alert alert-info mt-2">
-            <strong>Incident ID:</strong> ${result.incidentId ?? ""}
-        </div>
-    `;
 
-    console.log(result.incidentId);
+function showSubmissionResult(success, result = {}) {
 
-    modalElement.show();
+    submissionOverlay.hidden = false;
+
+    successSection.hidden = !success;
+    errorSection.hidden = success;
+
+    if (success) {
+
+        document.getElementById("submissionIncidentId").textContent =
+            result.incidentId ?? "Registered";
+
+    } else {
+
+        document.getElementById("submissionErrorMessage").textContent =
+            result.message ||
+            "We couldn't complete your incident registration. Please try again.";
+
+    }
+
+}
+
+
+function closeSubmissionResult() {
+
+    submissionOverlay.hidden = true;
 
 }
 
 
-function showErrorModal() {
+// ========================================
+// SUCCESS - DONE
+// ========================================
 
-    okButton.classList.remove("btn-success");
-    okButton.classList.add("btn-danger");
+doneButton.addEventListener("click", function () {
 
-    modalIcon.innerHTML =
-        '<i class="bi bi-x-circle-fill text-danger" style="font-size:60px;"></i>';
+    closeSubmissionResult();
 
-    modalTitle.textContent = "Error";
+    form.reset();
 
-    messageBox.innerHTML =
-        '<p class="text-danger fw-bold">Something went wrong!</p>' +
-        '<pre class="text-muted small">Failed to register Incident</pre>';
+    calculateNetLoss();
 
-    modalElement.show();
+    // Refresh file input or preview logic
+    document.getElementById("RiskAttachment")
+        ?.dispatchEvent(new Event("change", { bubbles: true }));
 
-}
+    // Return wizard to the first step
+    form.dispatchEvent(new CustomEvent("incident:resetWizard"));
+
+});
+
+
+// ========================================
+// ERROR - RETURN TO FORM
+// ========================================
+
+retryButton.addEventListener("click", function () {
+
+    closeSubmissionResult();
+
+});
+
 
 
 // ========================================
@@ -425,11 +457,14 @@ form.addEventListener("submit", async function (e) {
 
         if (response.ok) {
 
-            showSuccessModal(result);
+            showSubmissionResult(true, result);
 
         } else {
 
-            showErrorModal();
+            showSubmissionResult(false, {
+                message: result.message ||
+                    "Failed to register incident. Please review your information and try again."
+            });
 
         }
 
@@ -437,7 +472,9 @@ form.addEventListener("submit", async function (e) {
 
         console.error("Incident submission error:", error);
 
-        showErrorModal();
+        showSubmissionResult(false, {
+            message: "Unable to connect to the server. Please check your connection and try again."
+        });
 
     } finally {
 
@@ -454,17 +491,7 @@ form.addEventListener("submit", async function (e) {
 // 10. Reset Form and Wizard After Success
 // ========================================
 
-modalDiv.addEventListener("hidden.bs.modal", function () {
-
-    // Reset only after successful submission
-    // The success modal has a success button style.
-    if (!okButton.classList.contains("btn-success")) {
-        return;
-    }
-
-    form.reset();
-
-    calculateNetLoss();
+form.addEventListener("incident:resetWizard", function () {
 
     showStep(1);
 
