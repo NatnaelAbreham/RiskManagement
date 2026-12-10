@@ -1,0 +1,601 @@
+
+/* =========================================================
+   INCIDENT REGISTRATION
+   ENTERPRISE WORKSPACE
+   DARK / LIGHT MODE
+========================================================= */
+
+
+/* =========================================================
+   1. WORKSPACE FOUNDATION
+========================================================= */
+
+.risk-registration {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+.registration-workspace {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   2. PANEL HEADER
+========================================================= */
+
+.registration-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+}
+
+.panel-heading-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.registration-header-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: rgba(12, 180, 158, .12);
+    border: 1px solid rgba(12, 180, 158, .22);
+    border-radius: 13px;
+    font-size: 1.4rem;
+}
+
+.panel-step-label {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--primary);
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.registration-panel-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+.registration-panel-header p {
+    margin: .35rem 0 0;
+    color: var(--text-muted);
+    font-size: .83rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   3. STEPPER
+========================================================= */
+
+.registration-stepper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem 1.8rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.registration-stepper .stepper-item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+
+.registration-stepper .stepper-circle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    font-size: 1rem;
+    font-weight: 750;
+    transition: all .25s ease;
+}
+
+.registration-stepper .stepper-label {
+    color: var(--text-secondary);
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.registration-stepper .stepper-item.active .stepper-circle {
+    color: #fff;
+    background: linear-gradient(145deg, var(--primary), #079b8a);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-light),
+                0 5px 16px rgba(12, 180, 158, .18);
+}
+
+.registration-stepper .stepper-item.active .stepper-label {
+    color: var(--primary);
+}
+
+.registration-stepper .stepper-item.completed .stepper-circle {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.registration-stepper .stepper-item.completed .stepper-label {
+    color: var(--primary);
+}
+
+.registration-stepper .stepper-connector {
+    flex: 1;
+    min-width: 20px;
+    height: 2px;
+    margin: 0 .8rem;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.registration-stepper .stepper-connector span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--primary);
+    transition: width .3s ease;
+}
+
+.registration-stepper .stepper-connector.completed span {
+    width: 100%;
+}
+
+
+/* =========================================================
+   4. PANEL BODY AND STEP VISIBILITY
+========================================================= */
+
+.registration-panel-body {
+    padding: 0 !important;
+}
+
+.registration-step-panel {
+    min-height: 340px;
+    padding: 2rem;
+    animation: incidentStepEnter .3s ease;
+}
+
+.registration-step-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes incidentStepEnter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   5. SECTION HEADINGS
+========================================================= */
+
+.registration-section-heading {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.registration-section-heading > i {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: var(--primary-light);
+    border-radius: 11px;
+    font-size: 1.1rem;
+}
+
+.registration-section-heading h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: .98rem;
+    font-weight: 750;
+}
+
+.registration-section-heading p {
+    margin: .25rem 0 0;
+    color: var(--text-muted);
+    font-size: .78rem;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: .25rem;
+    color: var(--primary);
+    font-size: .65rem;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.required-star {
+    margin-left: 3px;
+    color: #f87171;
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   6. FORM LABELS AND INPUTS
+========================================================= */
+
+.registration-step-panel .form-label {
+    display: block;
+    margin-bottom: .55rem;
+    color: var(--text-secondary);
+    font-size: .84rem;
+    font-weight: 650;
+}
+
+.registration-input {
+    width: 100%;
+    min-height: 49px;
+    padding: .7rem .9rem;
+    color: var(--text-primary) !important;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    font-size: .86rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.registration-input:focus {
+    color: var(--text-primary) !important;
+    background: var(--bg-surface) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px var(--primary-light) !important;
+    outline: none;
+}
+
+.registration-input::placeholder {
+    color: var(--text-muted);
+    opacity: .7;
+}
+
+.registration-input:disabled {
+    background: var(--bg-hover) !important;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.registration-input[type="date"] {
+    color-scheme: dark;
+}
+
+.registration-input[type="file"] {
+    padding: .55rem;
+}
+
+.registration-input[type="file"]::file-selector-button {
+    margin-right: .8rem;
+    padding: .45rem .8rem;
+    color: var(--primary);
+    background: var(--primary-light);
+    border: none;
+    border-radius: 7px;
+    font-size: .78rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.registration-step-panel textarea.registration-input {
+    min-height: 125px;
+    line-height: 1.65;
+    resize: vertical;
+}
+
+.registration-step-panel .form-text {
+    margin-top: .45rem;
+    color: var(--text-muted);
+    font-size: .74rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   7. REVIEW NOTE
+========================================================= */
+
+.registration-review-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: rgba(12, 180, 158, .07);
+    border: 1px solid rgba(12, 180, 158, .2);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+}
+
+.registration-review-note > i {
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+
+.registration-review-note strong {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--text-primary);
+    font-size: .85rem;
+}
+
+.registration-review-note p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .78rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   8. WIZARD FOOTER
+========================================================= */
+
+.registration-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-light);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.registration-footer button {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: .65rem 1.2rem;
+    border-radius: 9px;
+    font-size: .84rem;
+    font-weight: 650;
+    transition: all .2s ease;
+}
+
+.registration-previous {
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border);
+}
+
+.registration-previous:hover:not(:disabled) {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+}
+
+.registration-next,
+.registration-footer #submitRiskBtn {
+    color: #fff;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.registration-next:hover,
+.registration-footer #submitRiskBtn:hover {
+    color: #fff;
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(12, 180, 158, .2);
+}
+
+.registration-footer button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.registration-footer button[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   9. VALIDATION
+========================================================= */
+
+.registration-input.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .1) !important;
+}
+
+.registration-input.is-valid {
+    border-color: var(--primary) !important;
+}
+
+
+/* =========================================================
+   10. LIGHT MODE
+========================================================= */
+
+body.light-mode .registration-stepper {
+    background: var(--bg-surface);
+}
+
+body.light-mode .registration-stepper .stepper-circle {
+    background: var(--bg-surface-2);
+}
+
+body.light-mode .registration-stepper .stepper-item.active .stepper-circle {
+    color: #fff;
+    background: var(--primary);
+}
+
+body.light-mode .registration-input {
+    color-scheme: light;
+}
+
+body.light-mode .registration-review-note {
+    background: rgba(12, 180, 158, .06);
+}
+
+
+/* =========================================================
+   11. RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1100px) {
+    .registration-stepper .stepper-item {
+        min-width: 115px;
+        gap: .55rem;
+    }
+
+    .registration-stepper .stepper-circle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .registration-stepper .stepper-label {
+        font-size: .75rem;
+    }
+
+    .registration-stepper .stepper-connector {
+        margin: 0 .45rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .registration-stepper {
+        padding: 1.1rem;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: thin;
+    }
+
+    .registration-stepper .stepper-item {
+        min-width: 130px;
+    }
+
+    .registration-stepper .stepper-connector {
+        min-width: 20px;
+    }
+
+    .registration-panel-header {
+        align-items: flex-start;
+        padding: 1.25rem;
+    }
+
+    .registration-step-panel {
+        min-height: 250px;
+        padding: 1.25rem;
+    }
+
+    .registration-footer {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 1.25rem;
+    }
+
+    .registration-footer button {
+        flex: 1;
+    }
+
+    .registration-footer .d-flex,
+    .registration-footer .footer-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-header-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        font-size: 1.15rem;
+    }
+
+    .registration-panel-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .registration-panel-header p {
+        font-size: .77rem;
+    }
+
+    .registration-section-heading {
+        align-items: flex-start;
+        gap: .65rem;
+    }
+
+    .registration-section-heading > i {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .registration-stepper .stepper-item {
+        min-width: 115px;
+    }
+
+    .registration-stepper .stepper-label {
+        font-size: .7rem;
+    }
+
+    .registration-review-note {
+        gap: .7rem;
+        padding: 1rem;
+    }
+}
+
+
+/* =========================================================
+   12. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .risk-registration *,
+    .risk-registration *::before,
+    .risk-registration *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
