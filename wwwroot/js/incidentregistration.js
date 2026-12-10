@@ -24,6 +24,7 @@ function calculateNetLoss() {
     const loss = parseFloat(lossAmount.value) || 0;
     const recovery = parseFloat(recoveryAmount.value) || 0;
 
+
     const netLoss = Math.max(0, loss - recovery);
 
     netLossAmount.value = netLoss.toFixed(2);
