@@ -481,11 +481,74 @@
         </div>
     </div>
 
+
+  <!-- MODERN SUBMISSION FEEDBACK -->
+            <div id="submissionOverlay" class="submission-overlay" hidden>
+
+                <div class="submission-card">
+
+                    <div class="submission-glow"></div>
+
+                    <!-- Success State -->
+                    <div id="submissionSuccess" hidden>
+
+                        <div class="submission-icon success-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+
+                        <span class="submission-eyebrow">
+                            INCIDENT REGISTRATION
+                        </span>
+
+                        <h2>Submission Successful!</h2>
+
+                        <p class="submission-description">
+                            Thank you for your cooperation and commitment to strengthening the Bank's risk management culture.
+                        </p>
+
+                        <div class="submission-reference">
+                            <span>REGISTRATION REFERENCE</span>
+                            <strong id="submissionRiskId">—</strong>
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <button type="button" class="submission-action success-action" id="submissionDone">
+                            Done <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="submissionError" hidden>
+
+                        <div class="submission-icon error-icon">
+                            <i class="bi bi-exclamation-lg"></i>
+                        </div>
+
+                        <span class="submission-eyebrow">
+                            SUBMISSION FAILED
+                        </span>
+
+                        <h2>Something Went Wrong</h2>
+
+                        <p class="submission-description" id="submissionErrorMessage">
+                            We couldn't complete your risk registration.
+                            Please try again.
+                        </p>
+
+                        <button type="button" class="submission-action error-action" id="submissionRetry">
+                            Return to Form <i class="bi bi-arrow-left"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
 </div>
 
 
 <!-- EXISTING RESPONSE MODAL -->
-<div class="modal fade" id="responseModal" tabindex="-1" aria-hidden="true">
+@* <div class="modal fade" id="responseModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content text-center p-4 rounded-4 shadow-lg">
 
@@ -504,3 +567,4 @@
         </div>
     </div>
 </div>
+ *@

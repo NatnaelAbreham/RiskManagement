@@ -1,19 +1,215 @@
-const sourceOfIncidentSelect = document.getElementById("SourceOfIncident");
+
+// ========================================
+// 1. Populate Identified Risk Dropdown
+// ========================================
 
 const identifiedRiskSelect = document.getElementById("IdentifiedRisk");
 
 IdentifiedRisks.forEach(risk => {
-
     identifiedRiskSelect.add(
         new Option(risk.text, risk.value)
     );
+});
+
+
+// ========================================
+// 2. Form and Modal References
+// ========================================
+
+const form = document.getElementById("createIncidentForm");
+const modalDiv = document.getElementById("responseModal");
+
+const modalElement = new bootstrap.Modal(modalDiv);
+
+const modalTitle = document.getElementById("modalTitle");
+const messageBox = document.getElementById("modalMessage");
+const modalIcon = document.getElementById("modalIcon");
+const okButton = document.getElementById("okButton");
+
+
+// ========================================
+// 3. Wizard References
+// ========================================
+
+const stepPanels = [
+    ...document.querySelectorAll(".registration-step-panel")
+];
+
+const stepperItems = [
+    ...document.querySelectorAll(".stepper-item")
+];
+
+const stepperConnectors = [
+    ...document.querySelectorAll(".stepper-connector")
+];
+
+const previousButton = document.querySelector(".registration-previous");
+const nextButton = document.querySelector(".registration-next");
+const submitButton = document.getElementById("submitRiskBtn");
+
+let currentStep = 1;
+const totalSteps = stepPanels.length;
+
+
+// ========================================
+// 4. Wizard Navigation
+// ========================================
+
+function showStep(step) {
+
+    currentStep = step;
+
+    // Show only the selected panel
+    stepPanels.forEach(panel => {
+
+        const panelStep = Number(panel.dataset.step);
+
+        panel.hidden = panelStep !== step;
+
+    });
+
+
+    // Update stepper indicators
+    stepperItems.forEach(item => {
+
+        const itemStep = Number(item.dataset.step);
+
+        item.classList.toggle("active", itemStep === step);
+
+        item.classList.toggle("completed", itemStep < step);
+
+    });
+
+
+    // Update connectors
+    stepperConnectors.forEach((connector, index) => {
+
+        connector.classList.toggle("completed", index < step - 1);
+
+    });
+
+
+    // Update navigation buttons
+    previousButton.disabled = step === 1;
+
+    nextButton.hidden = step === totalSteps;
+
+    submitButton.hidden = step !== totalSteps;
+
+}
+
+
+// ========================================
+// 5. Step Validation
+// ========================================
+
+function validateStep(step) {
+
+    const currentPanel = stepPanels.find(
+        panel => Number(panel.dataset.step) === step
+    );
+
+    if (!currentPanel) {
+        return true;
+    }
+
+    const requiredFields = [
+        ...currentPanel.querySelectorAll(":required")
+    ];
+
+    const invalidField = requiredFields.find(
+        field => !field.checkValidity()
+    );
+
+    if (invalidField) {
+
+        invalidField.reportValidity();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+// Validate all steps before submission
+function validateAllSteps() {
+
+    for (let step = 1; step <= totalSteps; step++) {
+
+        const currentPanel = stepPanels.find(
+            panel => Number(panel.dataset.step) === step
+        );
+
+        if (!currentPanel) {
+            continue;
+        }
+
+        const requiredFields = [
+            ...currentPanel.querySelectorAll(":required")
+        ];
+
+        const invalidField = requiredFields.find(
+            field => !field.checkValidity()
+        );
+
+        if (invalidField) {
+
+            showStep(step);
+
+            invalidField.reportValidity();
+
+            return false;
+
+        }
+
+    }
+
+    return true;
+
+}
+
+
+// Disable automatic browser validation.
+// We validate each wizard step manually.
+form.noValidate = true;
+
+
+// ========================================
+// 6. Next and Previous Navigation
+// ========================================
+
+nextButton.addEventListener("click", function () {
+
+    if (!validateStep(currentStep)) {
+        return;
+    }
+
+    if (currentStep < totalSteps) {
+
+        showStep(currentStep + 1);
+
+    }
 
 });
 
 
+previousButton.addEventListener("click", function () {
 
-const form = document.getElementById("createIncidentForm");
-const modalDiv = document.getElementById("responseModal");
+    if (currentStep > 1) {
+
+        showStep(currentStep - 1);
+
+    }
+
+});
+
+
+// ========================================
+// 7. Net Loss Calculation
+// ========================================
 
 const lossAmount = document.getElementById("LossAmount");
 const recoveryAmount = document.getElementById("RecoveryAmount");
@@ -21,26 +217,94 @@ const netLossAmount = document.getElementById("NetLossAmount");
 
 
 function calculateNetLoss() {
-    const loss = parseFloat(lossAmount.value) || 0;
-    const recovery = parseFloat(recoveryAmount.value) || 0;
 
+    const loss = parseFloat(lossAmount.value) || 0;
+
+    const recovery = parseFloat(recoveryAmount.value) || 0;
 
     const netLoss = Math.max(0, loss - recovery);
 
     netLossAmount.value = netLoss.toFixed(2);
+
 }
 
+
 lossAmount.addEventListener("input", calculateNetLoss);
+
 recoveryAmount.addEventListener("input", calculateNetLoss);
 
 
+// ========================================
+// 8. Response Modal
+// ========================================
+
+function showSuccessModal(result) {
+
+    okButton.classList.remove("btn-danger");
+    okButton.classList.add("btn-success");
+
+    modalIcon.innerHTML =
+        '<i class="bi bi-check-circle-fill text-success" style="font-size:60px;"></i>';
+
+    modalTitle.textContent = "Submission Successful!";
+
+    messageBox.innerHTML = `
+        <p class="text-success fw-bold">
+            Thank you for your cooperation and commitment to strengthening the Bank's risk management culture.
+        </p>
+
+        <div class="alert alert-info mt-2">
+            <strong>Incident ID:</strong> ${result.incidentId ?? ""}
+        </div>
+    `;
+
+    console.log(result.incidentId);
+
+    modalElement.show();
+
+}
+
+
+function showErrorModal() {
+
+    okButton.classList.remove("btn-success");
+    okButton.classList.add("btn-danger");
+
+    modalIcon.innerHTML =
+        '<i class="bi bi-x-circle-fill text-danger" style="font-size:60px;"></i>';
+
+    modalTitle.textContent = "Error";
+
+    messageBox.innerHTML =
+        '<p class="text-danger fw-bold">Something went wrong!</p>' +
+        '<pre class="text-muted small">Failed to register Incident</pre>';
+
+    modalElement.show();
+
+}
+
+
+// ========================================
+// 9. Form Submission
+// ========================================
+
 form.addEventListener("submit", async function (e) {
+
     e.preventDefault();
 
+    // Validate every step before submission
+    if (!validateAllSteps()) {
+        return;
+    }
+
+
+    // ====================================
+    // Collect Incident Information
+    // ====================================
+
     const data = {
-        // =========================
+
         // Incident Information
-        // =========================
 
         IdentifiedRisk: document.getElementById("IdentifiedRisk").value,
 
@@ -65,9 +329,7 @@ form.addEventListener("submit", async function (e) {
         BusinessActivity: document.getElementById("BusinessActivity").value,
 
 
-        // =========================
         // Impact Parameters
-        // =========================
 
         LossType: document.getElementById("LossType").value,
 
@@ -82,9 +344,7 @@ form.addEventListener("submit", async function (e) {
         NetLossAmount: document.getElementById("NetLossAmount").value,
 
 
-        // =========================
         // Mitigation
-        // =========================
 
         MitigationAction: document.getElementById("MitigationAction").value,
 
@@ -99,95 +359,120 @@ form.addEventListener("submit", async function (e) {
         MitigationEndDate: document.getElementById("MitigationEndDate").value,
 
 
-        // =========================
         // Status
-        // =========================
 
         Status: document.getElementById("Status").value
+
     };
-    // console.log("daa",data);
+
+
+    // ====================================
+    // Prepare FormData
+    // ====================================
 
     const formData = new FormData();
 
     Object.entries(data).forEach(([key, value]) => {
+
         formData.append(key, value ?? "");
+
     });
 
+
+    // Attach uploaded file
     const fileInput = document.getElementById("RiskAttachment");
 
     if (fileInput.files.length > 0) {
+
         formData.append("file", fileInput.files[0]);
+
     }
 
-   /*  const response = await fetch("/Maker/createincident", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-    }); */
 
-    const response = await fetch("/Maker/createincident", {
+    // ====================================
+    // Submit to Backend
+    // ====================================
+
+    submitButton.disabled = true;
+
+    const originalButtonText = submitButton.textContent;
+
+    submitButton.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch("/Maker/createincident", {
+
             method: "POST",
+
             body: formData
+
         });
+
 
         let result = {};
 
         try {
+
             result = await response.json();
+
         } catch {
+
             result = {};
+
         }
 
-  
-    const modalElement = new bootstrap.Modal(modalDiv);
-    const modalTitle = document.getElementById("modalTitle");
-    const messageBox = document.getElementById("modalMessage");
-    const modalIcon = document.getElementById("modalIcon");
-    const okButton = document.getElementById("okButton");
 
-    if (response.ok) {
+        if (response.ok) {
 
-        okButton.classList.remove("btn-danger");
-        okButton.classList.add("btn-success");
+            showSuccessModal(result);
 
-        modalIcon.innerHTML =
-            '<i class="bi bi-check-circle-fill text-success" style="font-size:60px;"></i>';
+        } else {
 
-        modalTitle.textContent = "Submission Successful!";
-        messageBox.innerHTML = `
-    <p class="text-success fw-bold">
-        Thank you for your cooperation and commitment to strengthening the Bank's risk management culture.
-    </p>
+            showErrorModal();
 
-    <div class="alert alert-info mt-2">
-        <strong>Incident ID:</strong> ${result.incidentId}
-    </div>
-`;
-        console.log(result.incidentId);
-        modalElement.show();
-
-        function handleModalClose() {
-            form.reset();
-            modalDiv.removeEventListener("hidden.bs.modal", handleModalClose);
         }
 
-        modalDiv.addEventListener("hidden.bs.modal", handleModalClose);
+    } catch (error) {
 
-    } else {
+        console.error("Incident submission error:", error);
 
-        okButton.classList.remove("btn-success");
-        okButton.classList.add("btn-danger");
+        showErrorModal();
 
-        modalIcon.innerHTML =
-            '<i class="bi bi-x-circle-fill text-danger" style="font-size:60px;"></i>';
+    } finally {
 
-        modalTitle.textContent = "Error";
-        messageBox.innerHTML =
-            '<p class="text-danger fw-bold">Something went wrong!</p>' +
-            '<pre class="text-muted small">Failed to register Incident</pre>';
+        submitButton.disabled = false;
 
-        modalElement.show();
+        submitButton.textContent = originalButtonText;
+
     }
+
 });
+
+
+// ========================================
+// 10. Reset Form and Wizard After Success
+// ========================================
+
+modalDiv.addEventListener("hidden.bs.modal", function () {
+
+    // Reset only after successful submission
+    // The success modal has a success button style.
+    if (!okButton.classList.contains("btn-success")) {
+        return;
+    }
+
+    form.reset();
+
+    calculateNetLoss();
+
+    showStep(1);
+
+});
+
+
+// ========================================
+// 11. Initialize Wizard
+// ========================================
+
+showStep(1);
