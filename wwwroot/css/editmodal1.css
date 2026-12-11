@@ -1,0 +1,574 @@
+
+/* =========================================================
+   RISK EDIT MODAL
+   MODERN ENTERPRISE WORKSPACE
+   DARK / LIGHT MODE
+========================================================= */
+
+/* =========================================================
+   1. MODAL POSITIONING
+========================================================= */
+
+#editModal {
+    --edit-accent: var(--primary);
+    --edit-accent-soft: rgba(12, 180, 158, 0.10);
+    --edit-radius: 18px;
+}
+
+#editModal .modal-dialog {
+    max-width: 1000px;
+    margin: 1.5rem auto;
+}
+
+#editModal .modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    max-height: calc(100vh - 3rem);
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    background: var(--bg-surface);
+    color: var(--text-primary);
+
+    box-shadow: var(--shadow-xl);
+}
+
+/* =========================================================
+   2. MODAL HEADER
+========================================================= */
+
+#editModal .risk-edit-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 28px;
+
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(0, 220, 255, 0.17),
+            transparent 35%
+        ),
+        linear-gradient(
+            120deg,
+            #071827 0%,
+            #0b2638 55%,
+            #0b3940 100%
+        );
+
+    color: #ffffff;
+}
+
+#editModal .risk-edit-header::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 28px;
+
+    width: 76px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        #00d6b0,
+        #00c8ff
+    );
+}
+
+/* =========================================================
+   3. HEADER TITLE
+========================================================= */
+
+#editModal .risk-edit-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-width: 0;
+}
+
+#editModal .risk-edit-title h5 {
+    margin: 0;
+
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+
+    color: #ffffff;
+}
+
+#editModal .risk-edit-title small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 0.78rem;
+    font-weight: 400;
+
+    color: rgba(255, 255, 255, 0.68);
+}
+
+/* =========================================================
+   4. HEADER ICON
+========================================================= */
+
+#editModal .risk-edit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    color: #55e5d0;
+    font-size: 21px;
+
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================================
+   5. CLOSE BUTTON
+========================================================= */
+
+#editModal .risk-edit-close {
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 11px;
+
+    background-color: rgba(255, 255, 255, 0.08);
+    background-image: none;
+
+    opacity: 1;
+
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+#editModal .risk-edit-close::before,
+#editModal .risk-edit-close::after {
+    content: "";
+
+    position: absolute;
+    top: 16px;
+    left: 10px;
+
+    width: 14px;
+    height: 1.5px;
+
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+#editModal .risk-edit-close::before {
+    transform: rotate(45deg);
+}
+
+#editModal .risk-edit-close::after {
+    transform: rotate(-45deg);
+}
+
+#editModal .risk-edit-close:hover {
+    background: rgba(255, 255, 255, 0.17);
+    transform: rotate(90deg);
+}
+
+/* =========================================================
+   6. MODAL BODY
+========================================================= */
+
+#editModal .modal-body {
+    flex: 1 1 auto;
+
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: var(--bg-surface);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+#editModal .modal-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+#editModal .modal-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+#editModal .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================================================
+   7. FORM SPACING
+========================================================= */
+
+#editModal #editRiskForm {
+    width: 100%;
+}
+
+#editModal .form-group,
+#editModal .mb-3 {
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   8. FORM LABELS
+========================================================= */
+
+#editModal .modal-body label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.81rem;
+    font-weight: 650;
+    letter-spacing: 0.1px;
+}
+
+/* =========================================================
+   9. INPUTS AND SELECTS
+========================================================= */
+
+#editModal .modal-body .form-control,
+#editModal .modal-body .form-select {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 10px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+
+    font-size: 0.87rem;
+    font-weight: 450;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#editModal .modal-body textarea.form-control {
+    min-height: 105px;
+    resize: vertical;
+}
+
+#editModal .modal-body .form-control:hover,
+#editModal .modal-body .form-select:hover {
+    border-color: var(--primary);
+}
+
+#editModal .modal-body .form-control:focus,
+#editModal .modal-body .form-select:focus {
+    border-color: var(--primary);
+
+    background-color: var(--bg-surface);
+
+    box-shadow:
+        0 0 0 3px var(--edit-accent-soft);
+}
+
+#editModal .modal-body .form-control::placeholder {
+    color: var(--text-disabled);
+    opacity: 0.85;
+}
+
+/* =========================================================
+   10. READONLY FIELDS
+========================================================= */
+
+#editModal .modal-body .form-control[readonly],
+#editModal .modal-body .form-control:disabled,
+#editModal .modal-body .form-select:disabled {
+    background: var(--bg-surface-2);
+    color: var(--text-secondary);
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   11. RISK ASSESSMENT
+========================================================= */
+
+#editModal .risk-assessment-section {
+    position: relative;
+
+    margin-top: 12px;
+    padding: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--bg-surface-2),
+            var(--bg-surface)
+        );
+}
+
+#editModal .risk-rating-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 9px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    background: var(--bg-surface);
+}
+
+/* =========================================================
+   12. RISK BADGES
+========================================================= */
+
+#editModal .risk-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 125px;
+    min-height: 30px;
+
+    padding: 6px 13px;
+
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+
+    box-shadow: none;
+
+    transition: transform 0.2s ease;
+}
+
+#editModal .risk-badge:hover {
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   13. RECOMMENDATION SECTION
+========================================================= */
+
+#editModal #EditRecommendationSection {
+    position: relative;
+
+    margin-top: 14px;
+    padding: 21px;
+
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 13px;
+
+    background: var(--bg-surface-2);
+}
+
+/* =========================================================
+   14. MODAL FOOTER
+========================================================= */
+
+#editModal #editModalFooter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 11px;
+
+    padding: 17px 28px;
+
+    border-top: 1px solid var(--border);
+
+    background: var(--bg-surface-2);
+}
+
+/* =========================================================
+   15. FOOTER BUTTONS
+========================================================= */
+
+#editModal #editModalFooter .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 135px;
+    min-height: 43px;
+
+    padding: 10px 19px;
+
+    border-radius: 10px;
+
+    font-size: 0.84rem;
+    font-weight: 650;
+
+    transition: all 0.2s ease;
+}
+
+#editModal #editModalFooter .btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Save */
+
+#editModal #editModalFooter .btn-save {
+    border: 1px solid transparent;
+
+    background: linear-gradient(
+        120deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(12, 180, 158, 0.17);
+}
+
+#editModal #editModalFooter .btn-save:hover {
+    color: #ffffff;
+    filter: brightness(1.08);
+
+    box-shadow: 0 6px 16px rgba(12, 180, 158, 0.23);
+}
+
+/* Cancel */
+
+#editModal #editModalFooter .btn-cancel {
+    border: 1px solid var(--border);
+
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+}
+
+#editModal #editModalFooter .btn-cancel:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   16. READONLY VIEW
+========================================================= */
+
+#editModal #editModalContent .alert {
+    border-radius: 12px;
+}
+
+/* =========================================================
+   17. RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    #editModal .modal-dialog {
+        margin: 10px;
+    }
+
+    #editModal .modal-content {
+        max-height: calc(100vh - 20px);
+        border-radius: 16px;
+    }
+
+    #editModal .risk-edit-header {
+        padding: 17px 18px;
+    }
+
+    #editModal .risk-edit-title {
+        gap: 11px;
+    }
+
+    #editModal .risk-edit-title h5 {
+        font-size: 1rem;
+    }
+
+    #editModal .risk-edit-icon {
+        width: 41px;
+        height: 41px;
+        font-size: 18px;
+    }
+
+    #editModal .modal-body {
+        padding: 20px 17px;
+    }
+
+    #editModal .risk-assessment-section {
+        padding: 16px;
+    }
+
+    #editModal #EditRecommendationSection {
+        padding: 16px;
+    }
+
+    #editModal #editModalFooter {
+        padding: 14px 17px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #editModal #editModalFooter {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    #editModal #editModalFooter .btn {
+        width: 100%;
+    }
+
+    #editModal .risk-edit-title small {
+        font-size: 0.72rem;
+    }
+}
+
+/* =========================================================
+   18. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #editModal *,
+    #editModal *::before,
+    #editModal *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
