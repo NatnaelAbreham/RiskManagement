@@ -7,6 +7,7 @@
     <link href="~/css/editmodal.css" rel="stylesheet" />
     <link href="~/css/table.css" rel="stylesheet" />
     <link href="~/css/sweetalert.css" rel="stylesheet" />
+    <link href="~/css/rejectmodal.css" rel="stylesheet" />
 }
 @section Scripts {
     <script src="~/js/riskcontent.js"></script>
@@ -190,21 +191,132 @@
     </div>
 </div>
 
-<!-- Reason Modal -->
-<div class="modal fade" id="reasonModal" tabindex="-1" aria-labelledby="reasonModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="reasonModalLabel">Rejection Reason</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+
+
+<!-- =========================================================
+     RISK REVIEW FEEDBACK MODAL
+========================================================= -->
+
+<div class="modal fade"
+     id="reasonModal"
+     tabindex="-1"
+     aria-labelledby="reasonModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content risk-reason-modal">
+
+            <!-- HEADER -->
+            <div class="modal-header risk-reason-header">
+
+                <div class="risk-reason-title">
+
+                    <div class="risk-reason-icon">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="modal-title" id="reasonModalLabel">
+                            Review Feedback
+                        </h5>
+
+                        <small>
+                            Risk assessment decision
+                        </small>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close risk-reason-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
             </div>
-            <div class="modal-body" id="reasonModalBody">
-                <!-- Reason text will be inserted here -->
+
+
+            <!-- BODY -->
+            <div class="modal-body risk-reason-body">
+
+                <!-- REVIEWER INFORMATION -->
+                <div class="risk-reviewer-info">
+
+                    <div class="risk-reviewer-avatar">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+
+                    <div class="risk-reviewer-details">
+
+                        <span class="risk-reviewer-label">
+                            REJECTED BY
+                        </span>
+
+                        <strong id="rejectedBy">
+                            Reviewer Name
+                        </strong>
+
+                    </div>
+
+                    <span class="risk-reviewer-status">
+                        <i class="bi bi-x-circle-fill"></i>
+                        Rejected
+                    </span>
+
+                </div>
+
+
+                <!-- REJECTION REASON -->
+                <div class="risk-reason-content">
+
+                    <div class="risk-reason-content-heading">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span>Rejection Reason</span>
+                    </div>
+
+                    <div id="reasonModalBody"
+                         class="risk-reason-text">
+                        <!-- Reason text will be inserted here -->
+                    </div>
+
+                </div>
+
+
+                <!-- REJECTION DATE -->
+                <div class="risk-rejection-date">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    <span>
+                        Rejected on:
+                        <strong id="rejectedOn">—</strong>
+                    </span>
+
+                </div>
+
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+
+            <!-- FOOTER -->
+            <div class="modal-footer risk-reason-footer">
+
+                <button type="button"
+                        class="risk-reason-close-btn"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-x-lg"></i>
+                    Close
+
+                </button>
+
             </div>
+
         </div>
+
     </div>
+
 </div>
+
       

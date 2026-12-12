@@ -1,0 +1,353 @@
+/* =========================================================
+   RISK REVIEW FEEDBACK MODAL
+   PREMIUM ENTERPRISE DESIGN
+   DARK / LIGHT MODE
+========================================================= */
+
+
+/* =========================================================
+   1. MODAL FOUNDATION
+========================================================= */
+
+#reasonModal .modal-dialog {
+    max-width: 540px;
+}
+
+#reasonModal .risk-reason-modal {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-xl);
+}
+
+
+/* =========================================================
+   2. HEADER
+========================================================= */
+
+#reasonModal .risk-reason-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    background:
+        radial-gradient(circle at 90% 0%,
+            rgba(12, 180, 158, 0.18),
+            transparent 45%),
+        linear-gradient(135deg,
+            #0b192b,
+            #10283b);
+}
+
+#reasonModal .risk-reason-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#reasonModal .risk-reason-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    background: rgba(12, 180, 158, 0.15);
+    border: 1px solid rgba(12, 180, 158, 0.25);
+
+    color: #35d9c0;
+    font-size: 1.1rem;
+}
+
+#reasonModal .modal-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+#reasonModal .risk-reason-title small {
+    display: block;
+    margin-top: 3px;
+    color: #a8bdca;
+    font-size: 0.78rem;
+}
+
+#reasonModal .risk-reason-close {
+    filter: invert(1);
+    opacity: 0.75;
+}
+
+#reasonModal .risk-reason-close:hover {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   3. MODAL BODY
+========================================================= */
+
+#reasonModal .risk-reason-body {
+    padding: 18px 22px;
+}
+
+/* Status indicator */
+
+#reasonModal .risk-reason-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 10px;
+    margin-bottom: 12px;
+
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+
+    color: #d97706;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   4. WARNING-STYLE REJECTION REASON
+========================================================= */
+
+#reasonModal .risk-reason-content {
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: #fff3cd;
+    border: 1px solid #ffecb5;
+}
+
+#reasonModal .risk-reason-content-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 9px;
+
+    color: #664d03;
+    font-size: 0.78rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+}
+
+#reasonModal .risk-reason-content-heading i {
+    color: #997404;
+    font-size: 1rem;
+}
+
+#reasonModal .risk-reason-text {
+    color: #664d03;
+    font-size: 0.92rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+
+/* =========================================================
+   5. DARK MODE
+========================================================= */
+
+body:not(.light-mode) #reasonModal .risk-reason-content {
+    background: rgba(255, 193, 7, 0.10);
+    border-color: rgba(255, 193, 7, 0.25);
+}
+
+body:not(.light-mode) #reasonModal .risk-reason-content-heading,
+body:not(.light-mode) #reasonModal .risk-reason-text {
+    color: #fcd878;
+}
+
+body:not(.light-mode) #reasonModal .risk-reason-content-heading i {
+    color: #ffc107;
+}
+
+
+/* =========================================================
+   6. FOOTER
+========================================================= */
+
+#reasonModal .risk-reason-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 12px 22px;
+
+    border-top: 1px solid var(--border);
+    background: var(--bg-surface);
+}
+
+#reasonModal .risk-reason-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 17px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #0cb49e;
+    color: #ffffff;
+
+    font-size: 0.85rem;
+    font-weight: 650;
+
+    transition: all 0.2s ease;
+}
+
+#reasonModal .risk-reason-close-btn:hover {
+    background: #099b89;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   REVIEWER INFORMATION
+========================================================= */
+
+#reasonModal .risk-reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 2px;
+    margin-bottom: 16px;
+}
+
+#reasonModal .risk-reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: rgba(12, 180, 158, 0.12);
+    border: 1px solid rgba(12, 180, 158, 0.22);
+
+    color: var(--primary);
+    font-size: 1.15rem;
+}
+
+#reasonModal .risk-reviewer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+#reasonModal .risk-reviewer-label {
+    color: var(--text-secondary);
+    font-size: 0.69rem;
+    font-weight: 750;
+    letter-spacing: 0.07em;
+}
+
+#reasonModal .risk-reviewer-details strong {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#reasonModal .risk-reviewer-status {
+    margin-left: auto;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 9px;
+
+    border-radius: 7px;
+    background: rgba(220, 53, 69, 0.10);
+    border: 1px solid rgba(220, 53, 69, 0.20);
+
+    color: #dc3545;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   REJECTION DATE
+========================================================= */
+
+#reasonModal .risk-rejection-date {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    margin-top: 13px;
+    padding: 0 2px;
+
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+}
+
+#reasonModal .risk-rejection-date i {
+    color: var(--primary);
+    font-size: 0.85rem;
+}
+
+#reasonModal .risk-rejection-date strong {
+    color: var(--text-primary);
+    font-weight: 650;
+}
+
+/* =========================================================
+   7. RESPONSIVE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    #reasonModal .modal-dialog {
+        margin: 12px;
+    }
+
+    #reasonModal .risk-reason-header {
+        padding: 16px 18px;
+    }
+
+    #reasonModal .risk-reason-body {
+        padding: 16px 18px;
+    }
+
+    #reasonModal .risk-reason-content {
+        padding: 13px;
+    }
+
+    #reasonModal .risk-reason-footer {
+        padding: 12px 18px;
+    }
+
+    #reasonModal .risk-reviewer-info {
+        gap: 9px;
+    }
+
+    #reasonModal .risk-reviewer-avatar {
+        width: 36px;
+        height: 36px;
+    }
+}

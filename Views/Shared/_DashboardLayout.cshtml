@@ -21,36 +21,80 @@
 
     <div class="sidebar-menu">
 
-        <!-- MAKER -->
         @if (User.IsInRole("Maker"))
         {
-            @* <a asp-controller="Maker" asp-action="Dashboard"
-               class="@(currentController == "Maker" && currentAction == "Dashboard" ? "active" : "")">
-                <i class="bi bi-speedometer2"></i>
-                Dashboard
-            </a> *@
+      
+            <!-- GENERAL -->
+            <div class="nav-section nav-general">
 
-            <a asp-controller="Maker" asp-action="Register"
-               class="@(currentController == "Maker" && currentAction == "Register" ? "active" : "")">
-                <i class="bi bi-pencil-square"></i>
-                Register
-            </a>
-            <a asp-controller="Maker" asp-action="IncidentRecord"
-               class="@(currentController == "Maker" && currentAction == "IncidentRecord" ? "active" : "")">
-                <i class="bi bi-exclamation-triangle"></i>
-                Incident Record
-            </a>
-            <a asp-controller="Maker" asp-action="View"
-               class="@(currentController == "Maker" && currentAction == "ViewRecord" ? "active" : "")">
-                <i class="bi bi-eye"></i>
-                View
-            </a>
-            <a asp-controller="Maker" asp-action="RejectedRecords"
-               class="@(currentController == "Maker" && currentAction == "RejectedRecords" ? "active" : "")">
-                <i class="bi-x-octagon"></i>
-                Rejected risk
-            </a>
+                <div class="nav-section-title">
+                    <i class="bi bi-grid-1x2-fill"></i>
+                    <span>General</span>
+                </div>
+
+                <a asp-controller="Maker" asp-action="Dashboard"
+                   class="@(currentController == "Maker" && currentAction == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+
+            </div>
+
+
+            <!-- RISK MANAGEMENT -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Risk Management</span>
+                </div>
+
+                <a asp-controller="Maker" asp-action="Register"
+                   class="@(currentController == "Maker" && currentAction == "Register" ? "active" : "")">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Register Risk</span>
+                </a>
+
+                <a asp-controller="Maker" asp-action="View"
+                   class="@(currentController == "Maker" && currentAction == "View" ? "active" : "")">
+                    <i class="bi bi-clipboard-data"></i>
+                    <span>View Risks</span>
+                </a>
+
+                <a asp-controller="Maker" asp-action="RejectedRecords"
+                   class="@(currentController == "Maker" && currentAction == "RejectedRecords" ? "active" : "")">
+                    <i class="bi bi-x-octagon"></i>
+                    <span>Rejected Risks</span>
+                </a>
+            </div>
+
+
+            <!-- INCIDENT MANAGEMENT -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <span>Incident Management</span>
+                </div>
+
+                <a asp-controller="Maker" asp-action="IncidentRecord"
+                   class="@(currentController == "Maker" && currentAction == "IncidentRecord" ? "active" : "")">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Register Incident</span>
+                </a>
+
+                <a asp-controller="Maker" asp-action="IncidentView"
+                   class="@(currentController == "Maker" && currentAction == "IncidentView" ? "active" : "")">
+                    <i class="bi bi-journal-text"></i>
+                    <span>View Incidents</span>
+                </a>
+
+                <a asp-controller="Maker" asp-action="RejectedIncidents"
+                   class="@(currentController == "Maker" && currentAction == "RejectedIncidents" ? "active" : "")">
+                    <i class="bi bi-x-octagon"></i>
+                    <span>Rejected Incidents</span>
+                </a>
+            </div>
         }
+
 
         <!-- CHECKER -->
         @if (User.IsInRole("Checker"))
@@ -58,25 +102,28 @@
             <a asp-controller="Checker" asp-action="Dashboard"
                class="@(currentController == "Checker" && currentAction == "Dashboard" ? "active" : "")">
                 <i class="bi bi-speedometer2"></i>
-                Dashboard
+                <span>Dashboard</span>
             </a>
+
             <a asp-controller="Checker" asp-action="Record"
-               class="@(currentController == "Checker" && currentAction == "ViewRecord" ? "active" : "")">
+               class="@(currentController == "Checker" && currentAction == "Record" ? "active" : "")">
                 <i class="bi bi-journal-text"></i>
-                Record
+                <span>Record</span>
             </a>
 
             <a asp-controller="Checker" asp-action="Report"
                class="@(currentController == "Checker" && currentAction == "Report" ? "active" : "")">
                 <i class="bi bi-file-earmark-bar-graph"></i>
-                Reports
+                <span>Reports</span>
             </a>
+
             <a asp-controller="Checker" asp-action="ViewAll"
                class="@(currentController == "Checker" && currentAction == "ViewAll" ? "active" : "")">
                 <i class="bi bi-eye"></i>
-                View All
+                <span>View All</span>
             </a>
         }
+
 
         <!-- ADMIN -->
         @if (User.IsInRole("Admin"))
@@ -84,18 +131,19 @@
             <a asp-controller="Admin" asp-action="Dashboard"
                class="@(currentController == "Admin" && currentAction == "Dashboard" ? "active" : "")">
                 <i class="bi bi-speedometer2"></i>
-                Dashboard
+                <span>Dashboard</span>
             </a>
 
-            <a asp-controller="Admin" asp-action="adduser"
+            <a asp-controller="Admin" asp-action="AddUser"
                class="@(currentController == "Admin" && currentAction == "AddUser" ? "active" : "")">
                 <i class="bi bi-person-plus"></i>
-                Add User
+                <span>Add User</span>
             </a>
-            <a asp-controller="Admin" asp-action="users"
+
+            <a asp-controller="Admin" asp-action="Users"
                class="@(currentController == "Admin" && currentAction == "Users" ? "active" : "")">
                 <i class="bi bi-people"></i>
-                Users
+                <span>Users</span>
             </a>
         }
 
