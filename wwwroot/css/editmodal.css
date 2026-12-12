@@ -846,6 +846,15 @@
     font-size: 0.74rem;
 }
 
+/* Light mode */
+#editModal input[type="date"] {
+    color-scheme: light;
+}
+
+/* Dark mode — replace .dark-mode if your app uses another theme selector */
+.dark-mode #editModal input[type="date"] {
+    color-scheme: dark;
+}
 /* =========================================================
    RESPONSIVE
 ========================================================= */
