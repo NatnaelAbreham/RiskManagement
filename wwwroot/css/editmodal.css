@@ -492,6 +492,407 @@
     border-radius: 12px;
 }
 
+
+/* =========================================================
+   EDIT FORM — SECTION WORKSPACE
+========================================================= */
+
+#editModal .risk-edit-section {
+    padding: 22px;
+    margin-bottom: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    background: var(--bg-surface);
+
+    transition: border-color 0.2s ease;
+}
+
+#editModal .risk-edit-section:hover {
+    border-color: rgba(12, 180, 158, 0.35);
+}
+
+/* Section heading */
+
+#editModal .risk-edit-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+#editModal .risk-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    background: var(--edit-accent-soft);
+    color: var(--primary);
+
+    font-size: 17px;
+}
+
+#editModal .risk-edit-section-heading h6 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 0.94rem;
+    font-weight: 750;
+    letter-spacing: -0.2px;
+}
+
+#editModal .risk-edit-section-heading p {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.77rem;
+}
+
+/* Consistent field spacing */
+
+#editModal .risk-edit-section .row {
+    --bs-gutter-y: 1.15rem;
+}
+
+/* Calculated ratings */
+
+#editModal .risk-edit-section .risk-rating-container {
+    min-height: 54px;
+}
+
+/* Recommendation */
+
+#editModal #EditRecommendationSection {
+    padding: 17px;
+    margin: 0 0 18px;
+
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 12px;
+
+    background: var(--bg-surface-2);
+}
+
+
+/* =========================================================
+   EDIT RISK — STRUCTURED WORKSPACE
+========================================================= */
+
+#editModal .risk-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#editModal .risk-edit-section {
+    position: relative;
+    padding: 22px;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: var(--bg-surface);
+}
+
+#editModal .risk-edit-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 22px;
+    padding-bottom: 17px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+#editModal .risk-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: 1px solid rgba(12, 180, 158, 0.16);
+    border-radius: 12px;
+
+    background: rgba(12, 180, 158, 0.09);
+    color: var(--primary);
+
+    font-size: 18px;
+}
+
+#editModal .risk-edit-section-heading h6 {
+    margin: 0;
+
+    color: var(--text-primary);
+
+    font-size: 0.94rem;
+    font-weight: 750;
+}
+
+#editModal .risk-edit-section-heading p {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.77rem;
+}
+
+#editModal .risk-section-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 31px;
+    height: 31px;
+    margin-left: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.72rem;
+    font-weight: 750;
+}
+
+/* =========================================================
+   RISK EVALUATION RESULTS
+========================================================= */
+
+#editModal .risk-assessment-section {
+    padding: 19px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--bg-surface-2);
+}
+
+#editModal .risk-assessment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+#editModal .risk-assessment-heading h6 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 0.87rem;
+    font-weight: 750;
+}
+
+#editModal .risk-assessment-heading p {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+}
+
+#editModal .risk-live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 6px 10px;
+
+    border: 1px solid rgba(12, 180, 158, 0.2);
+    border-radius: 20px;
+
+    color: var(--primary);
+    font-size: 0.69rem;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+#editModal .risk-live-indicator span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(12, 180, 158, 0.12);
+}
+
+#editModal .risk-rating-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 91px;
+    padding: 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--bg-surface);
+}
+
+#editModal .risk-rating-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+#editModal .risk-rating-card-icon.inherent {
+    background: rgba(234, 120, 65, 0.10);
+    color: #e58b50;
+}
+
+#editModal .risk-rating-card-icon.residual {
+    background: rgba(12, 180, 158, 0.10);
+    color: var(--primary);
+}
+
+#editModal .risk-rating-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+#editModal .risk-rating-card-content > span {
+    color: var(--text-secondary);
+
+    font-size: 0.76rem;
+    font-weight: 650;
+}
+
+#editModal .risk-rating-card .risk-badge {
+    min-width: 0;
+}
+
+/* =========================================================
+   RECOMMENDATION CARD
+========================================================= */
+
+#editModal .risk-recommendation-card {
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 12px;
+
+    background: var(--bg-surface-2);
+}
+
+#editModal .risk-recommendation-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    margin-bottom: 18px;
+}
+
+#editModal .risk-recommendation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: rgba(12, 180, 158, 0.10);
+    color: var(--primary);
+
+    font-size: 16px;
+}
+
+#editModal .risk-recommendation-heading h6 {
+    margin: 0;
+
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
+#editModal .risk-recommendation-heading p {
+    margin: 4px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+    #editModal .risk-edit-section {
+        padding: 17px;
+    }
+
+    #editModal .risk-edit-section-heading {
+        margin-bottom: 17px;
+    }
+
+    #editModal .risk-assessment-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #editModal .risk-rating-card {
+        min-height: 80px;
+    }
+}
+
+@media (max-width: 480px) {
+    #editModal .risk-section-step {
+        display: none;
+    }
+
+    #editModal .risk-edit-section-heading p {
+        max-width: 230px;
+    }
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    #editModal .risk-edit-section {
+        padding: 17px;
+        margin-bottom: 15px;
+    }
+
+    #editModal .risk-edit-section-heading {
+        margin-bottom: 16px;
+    }
+}
+
 /* =========================================================
    17. RESPONSIVE
 ========================================================= */

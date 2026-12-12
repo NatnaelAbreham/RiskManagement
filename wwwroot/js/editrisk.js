@@ -222,23 +222,36 @@ $(document).on('click', '.edit-btn', function () {
     // EDIT FORM
     // ============================================================
 
-    const html = `
+   
+const html = `
+    <form id="editRiskForm">
 
-        <form id="editRiskForm">
+        <div class="risk-edit-form">
 
-            <div class="p-4">
+            <!-- =====================================================
+                 SECTION 1 — RISK IDENTIFICATION
+            ====================================================== -->
 
-                <div class="row g-4">
+            <section class="risk-edit-section">
 
-                    <!-- ================================================= -->
-                    <!-- SECTION 1: RISK INFORMATION -->
-                    <!-- ================================================= -->
+                <div class="risk-edit-section-heading">
+                    <div class="risk-section-icon">
+                        <i class="bi bi-fingerprint"></i>
+                    </div>
+
+                    <div>
+                        <h6>Risk Identification</h6>
+                        <p>Basic information and classification of the identified risk.</p>
+                    </div>
+
+                    <span class="risk-section-step">01</span>
+                </div>
+
+                <div class="row g-3">
 
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Risk Date
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Risk Date <span class="text-danger">*</span>
                         </label>
 
                         <input
@@ -250,12 +263,9 @@ $(document).on('click', '.edit-btn', function () {
                             required>
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Business Unit
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Business Unit <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -264,9 +274,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Choose a Business Unit...
-                            </option>
+                            <option value="">Choose a Business Unit...</option>
 
                             ${IdentifiedRisks.map(r => `
                                 <option
@@ -277,15 +285,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Cause / Source of Risk
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Cause / Source of Risk <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -294,9 +298,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Choose the source of risk...
-                            </option>
+                            <option value="">Choose the source of risk...</option>
 
                             ${Causes.map(c => `
                                 <option
@@ -307,15 +309,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Risk Category
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Risk Category <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -324,9 +322,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Category
-                            </option>
+                            <option value="">Select Category</option>
 
                             ${Object.keys(riskCategories).map(category => `
                                 <option
@@ -337,15 +333,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Sub Category
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Sub Category <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -354,20 +346,14 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Sub Category
-                            </option>
+                            <option value="">Select Sub Category</option>
 
                         </select>
-
                     </div>
 
-
                     <div class="col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Risk Event
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Risk Event <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -376,41 +362,54 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Risk Event
-                            </option>
+                            <option value="">Select Risk Event</option>
 
                         </select>
-
                     </div>
 
-
                     <div class="col-12">
-
-                        <label class="form-label fw-semibold">
-                            Risk Description
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Risk Description <span class="text-danger">*</span>
                         </label>
 
                         <textarea
                             class="form-control"
-                            rows="6"
+                            rows="4"
                             id="EditRiskDescription"
                             name="RiskEventDescription"
+                            placeholder="Describe the identified risk and its circumstances..."
                             required>${escapeHtml(riskDescription)}</textarea>
-
                     </div>
 
+                </div>
 
-                    <!-- ================================================= -->
-                    <!-- SECTION 2: RISK ASSESSMENT -->
-                    <!-- ================================================= -->
+            </section>
+
+
+            <!-- =====================================================
+                 SECTION 2 — RISK ASSESSMENT
+            ====================================================== -->
+
+            <section class="risk-edit-section">
+
+                <div class="risk-edit-section-heading">
+                    <div class="risk-section-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <div>
+                        <h6>Risk Assessment</h6>
+                        <p>Evaluate the likelihood, impact and overall risk exposure.</p>
+                    </div>
+
+                    <span class="risk-section-step">02</span>
+                </div>
+
+                <div class="row g-3">
 
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Effect
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Effect <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -419,9 +418,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Effect
-                            </option>
+                            <option value="">Select Effect</option>
 
                             ${Effects.map(e => `
                                 <option
@@ -432,15 +429,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Probability
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Probability <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -449,9 +442,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Probability
-                            </option>
+                            <option value="">Select Probability</option>
 
                             ${Probabilities.map(p => `
                                 <option
@@ -462,15 +453,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Impact Level
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Impact Level <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -479,9 +466,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Impact
-                            </option>
+                            <option value="">Select Impact</option>
 
                             ${ImpactLevels.map(i => `
                                 <option
@@ -492,15 +477,11 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
-
                     <div class="col-lg-3 col-md-6">
-
-                        <label class="form-label fw-semibold">
-                            Mitigation Rating
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Mitigation Rating <span class="text-danger">*</span>
                         </label>
 
                         <select
@@ -509,9 +490,7 @@ $(document).on('click', '.edit-btn', function () {
                             class="form-select"
                             required>
 
-                            <option value="">
-                                Select Rating
-                            </option>
+                            <option value="">Select Rating</option>
 
                             ${MitigationRatings.map(m => `
                                 <option
@@ -522,126 +501,204 @@ $(document).on('click', '.edit-btn', function () {
                             `).join("")}
 
                         </select>
-
                     </div>
 
+                </div>
 
-                    <!-- ================================================= -->
-                    <!-- CALCULATED RATINGS -->
-                    <!-- ================================================= -->
 
-                    <div class="col-lg-6">
+                <!-- CALCULATED RISK RATINGS -->
 
-                        <label class="form-label fw-semibold">
-                            Inherent Risk Rating
-                        </label>
+                <div class="risk-assessment-section mt-4">
 
-                        <div
-                            id="EditRiskRatingBadge"
-                            class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
-                            Select Probability & Impact
+                    <div class="risk-assessment-heading">
+                        <div>
+                            <h6>Risk Evaluation Results</h6>
+                            <p>Calculated automatically from the assessment values.</p>
                         </div>
 
-                        <input
-                            type="hidden"
-                            id="EditInherentRiskRating"
-                            name="InherentRiskRating">
-
+                        <span class="risk-live-indicator">
+                            <span></span> Live Assessment
+                        </span>
                     </div>
 
+                    <div class="row g-3">
 
-                    <div class="col-lg-6">
+                        <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
-                            Residual Risk Level
-                        </label>
+                            <div class="risk-rating-card">
+                                <div class="risk-rating-card-icon inherent">
+                                    <i class="bi bi-shield-exclamation"></i>
+                                </div>
 
-                        <div
-                            id="EditResidualRiskBadge"
-                            class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
-                            Select Mitigation Rating
-                        </div>
+                                <div class="risk-rating-card-content">
+                                    <span>Inherent Risk Rating</span>
 
-                        <input
-                            type="hidden"
-                            id="EditResidualRiskLevel"
-                            name="ResidualRiskLevel">
-
-                    </div>
-
-
-                    <!-- ================================================= -->
-                    <!-- RECOMMENDATION -->
-                    <!-- ================================================= -->
-
-                    <div
-                        id="EditRecommendationSection"
-                        class="row g-4 d-none">
-
-                        <div class="col-lg-6">
-
-                            <label class="form-label fw-semibold">
-                                Recommendation
-                            </label>
-
-                            <textarea
-                                class="form-control"
-                                id="EditRecommendation"
-                                name="Recommendation"
-                                placeholder="Provide recommended actions...">${escapeHtml(recommendation)}</textarea>
-
-                        </div>
-
-
-                        <div class="col-lg-4 col-md-6">
-
-                            <label class="form-label fw-semibold">
-                                Mitigation Planned Date
-                            </label>
+                                    <div
+                                        id="EditRiskRatingBadge"
+                                        class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
+                                        Select Probability & Impact
+                                    </div>
+                                </div>
+                            </div>
 
                             <input
-                                type="date"
-                                class="form-control"
-                                id="EditMitigationPlannedDate"
-                                name="MitigationPlannedDate"
-                                value="${mitigationPlannedDate}">
+                                type="hidden"
+                                id="EditInherentRiskRating"
+                                name="InherentRiskRating">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="risk-rating-card">
+                                <div class="risk-rating-card-icon residual">
+                                    <i class="bi bi-shield-check"></i>
+                                </div>
+
+                                <div class="risk-rating-card-content">
+                                    <span>Residual Risk Level</span>
+
+                                    <div
+                                        id="EditResidualRiskBadge"
+                                        class="badge fs-6 px-4 py-3 rounded-pill bg-secondary">
+                                        Select Mitigation Rating
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input
+                                type="hidden"
+                                id="EditResidualRiskLevel"
+                                name="ResidualRiskLevel">
 
                         </div>
 
                     </div>
 
+                </div>
 
-                    <!-- ================================================= -->
-                    <!-- MITIGATION -->
-                    <!-- ================================================= -->
+            </section>
+
+
+            <!-- =====================================================
+                 SECTION 3 — RISK MITIGATION
+            ====================================================== -->
+
+            <section class="risk-edit-section">
+
+                <div class="risk-edit-section-heading">
+                    <div class="risk-section-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <h6>Risk Mitigation</h6>
+                        <p>Review existing controls and define mitigation actions.</p>
+                    </div>
+
+                    <span class="risk-section-step">03</span>
+                </div>
+
+                <div class="row g-3">
 
                     <div class="col-12">
-
-                        <label class="form-label fw-semibold">
-                            Existing Risk Mitigation
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Existing Risk Mitigation <span class="text-danger">*</span>
                         </label>
 
                         <textarea
                             class="form-control"
                             id="EditExistingMitigation"
                             name="ExistingRiskMitigation"
-                            rows="5"
+                            rows="4"
                             required
-                            placeholder="Describe all existing controls, safeguards, and mitigation measures...">${escapeHtml(existingMitigation)}</textarea>
-
+                            placeholder="Describe existing controls, safeguards, and mitigation measures...">${escapeHtml(existingMitigation)}</textarea>
                     </div>
 
 
-                    <!-- ================================================= -->
-                    <!-- OWNER -->
-                    <!-- ================================================= -->
+                    <!-- RECOMMENDATION -->
+
+                    <div
+                        id="EditRecommendationSection"
+                        class="col-12 d-none">
+
+                        <div class="risk-recommendation-card">
+
+                            <div class="risk-recommendation-heading">
+                                <div class="risk-recommendation-icon">
+                                    <i class="bi bi-lightbulb"></i>
+                                </div>
+
+                                <div>
+                                    <h6>Recommended Actions</h6>
+                                    <p>Define the actions required to further reduce risk exposure.</p>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-lg-8">
+                                    <label class="form-label">
+                                        Recommendation
+                                    </label>
+
+                                    <textarea
+                                        class="form-control"
+                                        id="EditRecommendation"
+                                        name="Recommendation"
+                                        rows="3"
+                                        placeholder="Provide recommended actions...">${escapeHtml(recommendation)}</textarea>
+                                </div>
+
+                                <div class="col-lg-4 col-md-6">
+                                    <label class="form-label">
+                                        Mitigation Planned Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        class="form-control"
+                                        id="EditMitigationPlannedDate"
+                                        name="MitigationPlannedDate"
+                                        value="${mitigationPlannedDate}">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 SECTION 4 — RISK OWNERSHIP
+            ====================================================== -->
+
+            <section class="risk-edit-section">
+
+                <div class="risk-edit-section-heading">
+                    <div class="risk-section-icon">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+
+                    <div>
+                        <h6>Risk Ownership</h6>
+                        <p>Assign responsibility for managing and monitoring this risk.</p>
+                    </div>
+
+                    <span class="risk-section-step">04</span>
+                </div>
+
+                <div class="row g-3">
 
                     <div class="col-md-6">
 
-                        <label class="form-label fw-semibold">
-                            Risk Owner
-                            <span class="text-danger">*</span>
+                        <label class="form-label">
+                            Risk Owner <span class="text-danger">*</span>
                         </label>
 
                         <input
@@ -650,16 +707,20 @@ $(document).on('click', '.edit-btn', function () {
                             id="EditRiskOwner"
                             name="RiskOwner"
                             value="${escapeHtml(riskOwner)}"
+                            placeholder="Enter responsible risk owner..."
                             required>
 
                     </div>
 
                 </div>
 
-            </div>
+            </section>
 
-        </form>
-    `;
+        </div>
+
+    </form>
+`;
+
 
 
     // ============================================================
