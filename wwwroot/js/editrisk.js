@@ -222,8 +222,8 @@ $(document).on('click', '.edit-btn', function () {
     // EDIT FORM
     // ============================================================
 
-   
-const html = `
+
+    const html = `
     <form id="editRiskForm">
 
         <div class="risk-edit-form">
@@ -979,12 +979,12 @@ function initializeEditRiskCalculation(
 
     function updateRecommendationVisibility(residual) {
 
-     
-  if (
-    residual === "Moderate" ||
-    residual === "High" ||
-    residual === "Very High"
-) {
+
+        if (
+            residual === "Moderate" ||
+            residual === "High" ||
+            residual === "Very High"
+        ) {
             recommendationSection.classList.remove(
                 "d-none"
             );
@@ -1416,27 +1416,37 @@ document.addEventListener(
         }
 
 
+        /*  Swal.fire({
+ 
+             title: 'Are you sure?',
+ 
+             text:
+                 'Do you want to save the changes?',
+ 
+             icon: 'warning',
+ 
+             showCancelButton: true,
+ 
+             confirmButtonColor: '#198754',
+ 
+             cancelButtonColor: '#d33',
+ 
+             confirmButtonText:
+                 'Yes, Save it!',
+ 
+             cancelButtonText:
+                 'Cancel'
+ 
+         }) */
         Swal.fire({
-
-            title: 'Are you sure?',
-
-            text:
-                'Do you want to save the changes?',
-
-            icon: 'warning',
-
+            title: 'Save Changes?',
+            text: 'Are you sure you want to update this risk information?',
+            icon: 'question',
             showCancelButton: true,
-
-            confirmButtonColor: '#198754',
-
-            cancelButtonColor: '#d33',
-
-            confirmButtonText:
-                'Yes, Save it!',
-
-            cancelButtonText:
-                'Cancel'
-
+            confirmButtonText: 'Yes, Save Changes',
+            cancelButtonText: 'Cancel',
+            reverseButtons: true,
+            focusCancel: true
         }).then(async result => {
 
             if (!result.isConfirmed)
