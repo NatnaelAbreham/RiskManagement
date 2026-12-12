@@ -23,12 +23,7 @@
         padding: 1.25rem 1.5rem;
         border: none;
 
-        background:
-            linear-gradient(
-                135deg,
-                #0cb49e 0%,
-                #087f73 100%
-            );
+        background:#00dcff;
 
         color: white;
     }
@@ -117,9 +112,9 @@
 
         border-radius: 10px;
 
-        background: rgba(12, 180, 158, 0.10);
+        background: rgba(0, 220, 255, 0.10);
 
-        color: #0cb49e;
+        color: #00dcff;
 
         font-size: 1rem;
     }
