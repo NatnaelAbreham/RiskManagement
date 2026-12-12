@@ -1,0 +1,88 @@
+
+/* =========================================================
+   SWEETALERT2 — RISK INTELLIGENCE THEME
+========================================================= */
+
+.swal2-popup {
+    border: 1px solid var(--border) !important;
+    border-radius: 18px !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    box-shadow: var(--shadow-xl) !important;
+    font-family: inherit !important;
+    padding: 2rem !important;
+}
+
+.swal2-title {
+    color: var(--text-primary) !important;
+    font-size: 1.35rem !important;
+    font-weight: 750 !important;
+}
+
+.swal2-html-container {
+    color: var(--text-secondary) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+}
+
+.swal2-icon {
+    margin-top: 0.5rem !important;
+}
+
+.swal2-actions {
+    gap: 10px !important;
+    margin-top: 1.5rem !important;
+}
+
+.swal2-styled {
+    border-radius: 9px !important;
+    padding: 10px 22px !important;
+    font-size: 0.88rem !important;
+    font-weight: 650 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.swal2-confirm {
+    background: #0cb49e !important;
+    color: #ffffff !important;
+}
+
+.swal2-confirm:hover {
+    background: #099b89 !important;
+    transform: translateY(-1px);
+}
+
+.swal2-cancel {
+    background: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.swal2-cancel:hover {
+    filter: brightness(0.95);
+}
+
+.swal2-close {
+    color: var(--text-secondary) !important;
+}
+
+.swal2-close:hover {
+    color: var(--text-primary) !important;
+}
+
+/* Input fields inside SweetAlert */
+.swal2-input,
+.swal2-textarea {
+    background: var(--bg-surface-2) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+}
+
+/* Toast notifications */
+.swal2-toast {
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+}

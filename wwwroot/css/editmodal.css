@@ -846,14 +846,76 @@
     font-size: 0.74rem;
 }
 
-/* Light mode */
-#editModal input[type="date"] {
+
+/* =========================================================
+   DATE PICKER — DARK / LIGHT MODE
+========================================================= */
+
+body.light-mode #editModal input[type="date"] {
     color-scheme: light;
 }
 
-/* Dark mode — replace .dark-mode if your app uses another theme selector */
-.dark-mode #editModal input[type="date"] {
+body:not(.light-mode) #editModal input[type="date"] {
     color-scheme: dark;
+}
+
+/* =========================================================
+   RISK RATING BADGES — LIGHT / DARK MODE
+========================================================= */
+
+#editModal .risk-rating-card .risk-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 125px;
+    min-height: 32px;
+    padding: 7px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 0.78rem;
+    font-weight: 750;
+    line-height: 1.2;
+
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Very Low */
+#editModal .risk-rating-card .risk-badge.risk-very-low {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    border-color: #86efac;
+}
+
+/* Low */
+#editModal .risk-rating-card .risk-badge.risk-low {
+    background: #ecfccb !important;
+    color: #3f6212 !important;
+    border-color: #bef264;
+}
+
+/* Moderate */
+#editModal .risk-rating-card .risk-badge.risk-medium {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+    border-color: #fcd34d;
+}
+
+/* High */
+#editModal .risk-rating-card .risk-badge.risk-high {
+    background: #ffedd5 !important;
+    color: #9a3412 !important;
+    border-color: #fdba74;
+}
+
+/* Very High */
+#editModal .risk-rating-card .risk-badge.risk-very-high {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+    border-color: #fca5a5;
 }
 /* =========================================================
    RESPONSIVE
