@@ -4,10 +4,7 @@ namespace RiskManagement.Models
 {
     public class IncidentRegistration
     {
-        // =========================
-        // Incident Information
-        // =========================
-
+       
         public int Id { get; set; }
 
         public string IncidentId { get; set; }
