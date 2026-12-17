@@ -97,56 +97,27 @@ function updateReportSummary(result) {
 }
 
 
+
+
 function renderDynamicChart(result, chartType) {
 
     const categories = result.data.map(x => x.label);
-    const counts = result.data.map(x => x.count);
+    const counts = result.data.map(x => Number(x.count));
 
     const isCircular = ["pie", "donut"].includes(chartType);
 
-    const actualType =
-        chartType === "horizontalBar" ? "bar" : chartType;
+    const isHorizontal = chartType === "horizontalBar";
+
+    const actualType = isHorizontal ? "bar" : chartType;
 
     const options = {
 
         chart: {
             type: actualType,
             height: 400,
-            toolbar: { show: true }
-        },
-
-        series: isCircular
-            ? counts
-            : [{
-                name: "Registered Risks",
-                data: counts
-            }],
-
-        labels: isCircular ? categories : undefined,
-
-        xaxis: isCircular ? undefined : {
-            categories: categories
-        },
-
-        plotOptions: actualType === "bar" ? {
-            bar: {
-                horizontal: chartType === "horizontalBar",
-                borderRadius: 5,
-                distributed: isCircular ? false : true
+            toolbar: {
+                show: true
             }
-        } : {},
-
-        dataLabels: {
-            enabled: true
-        },
-
-        legend: {
-            position: "bottom"
-        },
-
-        stroke: {
-            curve: "smooth",
-            width: 3
         },
 
         colors: [
@@ -160,32 +131,80 @@ function renderDynamicChart(result, chartType) {
             "#0dcaf0"
         ],
 
-        noData: {
-            text: "No risk records found"
+        dataLabels: {
+            enabled: true
         },
 
-        responsive: [{
-            breakpoint: 768,
-            options: {
-                chart: {
-                    height: 350
-                }
-            }
-        }]
+        legend: {
+            position: "bottom"
+        },
+
+        noData: {
+            text: "No risk records found"
+        }
 
     };
 
-    if (dynamicRiskChart) {
-        dynamicRiskChart.destroy();
+    // PIE AND DOUGHNUT
+    if (isCircular) {
+
+        options.series = counts;
+        options.labels = categories;
+
+        options.plotOptions = {
+            pie: {
+                donut: {
+                    size: chartType === "donut" ? "65%" : "0%"
+                }
+            }
+        };
+
     }
 
-    dynamicRiskChart = new ApexCharts(
-        document.querySelector("#dynamicRiskChart"),
-        options
-    );
+    // BAR, HORIZONTAL BAR, LINE AND AREA
+    else {
+
+        options.series = [{
+            name: "Registered Risks",
+            data: counts
+        }];
+
+        options.xaxis = {
+            categories: categories
+        };
+
+        options.plotOptions = {
+            bar: {
+                horizontal: isHorizontal,
+                borderRadius: 5,
+                distributed: true
+            }
+        };
+
+        if (actualType === "line" || actualType === "area") {
+
+            options.stroke = {
+                curve: "smooth",
+                width: 3
+            };
+
+        }
+
+    }
+
+    if (dynamicRiskChart) {
+        dynamicRiskChart.destroy();
+        dynamicRiskChart = null;
+    }
+
+    const chartElement = document.querySelector("#dynamicRiskChart");
+
+    dynamicRiskChart = new ApexCharts(chartElement, options);
 
     dynamicRiskChart.render();
 }
+
+
 
 
 // Changing chart type reuses the already retrieved data

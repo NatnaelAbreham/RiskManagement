@@ -116,6 +116,13 @@
                 <i class="bi bi-file-earmark-bar-graph"></i>
                 <span>Reports</span>
             </a>
+             
+             <a asp-controller="Checker" asp-action="DynamicReport"
+               class="@(currentController == "Checker" && currentAction == "DynamicReport" ? "active" : "")">
+                <i class="bi bi-file-earmark-bar-graph"></i>
+                <span>Dynamic Reports</span>
+            </a>
+
 
             <a asp-controller="Checker" asp-action="ViewAll"
                class="@(currentController == "Checker" && currentAction == "ViewAll" ? "active" : "")">
