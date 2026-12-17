@@ -1,0 +1,129 @@
+
+@{
+    ViewBag.Title = "Dynamic Risk Report";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Dynamic Risk Report</h3>
+            <p class="text-muted mb-0">
+                Analyze and visualize registered risks.
+            </p>
+        </div>
+    </div>
+
+    <!-- REPORT FILTERS -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+
+            <div class="row g-3">
+
+                <div class="col-lg-4">
+                    <label class="form-label fw-semibold">Report By</label>
+                    <select id="groupBy" class="form-select">
+                        <option value="riskCategory">Risk Category</option>
+                        <option value="riskSubCategory">Risk Subcategory</option>
+                        <option value="sourceOfRisk">Source of Risk</option>
+                        <option value="riskEvent">Risk Event</option>
+                        <option value="probability">Probability</option>
+                        <option value="impactLevel">Impact Level</option>
+                        <option value="inherentRiskRating">Inherent Risk Rating</option>
+                        <option value="residualRiskLevel">Residual Risk Level</option>
+                        <option value="mitigationRating">Mitigation Rating</option>
+                        <option value="riskOwner">Risk Owner</option>
+                        <option value="status">Status</option>
+                        <option value="branchName">Branch</option>
+                        <option value="registeredBy">Registered By</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label fw-semibold">From Date</label>
+                    <input type="date" id="fromDate" class="form-control" />
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="form-label fw-semibold">To Date</label>
+                    <input type="date" id="toDate" class="form-control" />
+                </div>
+
+                <div class="col-lg-2">
+                    <label class="form-label fw-semibold">Chart Type</label>
+                    <select id="chartType" class="form-select">
+                        <option value="bar">Bar</option>
+                        <option value="horizontalBar">Horizontal Bar</option>
+                        <option value="line">Line</option>
+                        <option value="area">Area</option>
+                        <option value="pie">Pie</option>
+                        <option value="donut">Doughnut</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <button type="button" id="generateReport"
+                        class="btn btn-primary px-4">
+                    <i class="bi bi-bar-chart-line me-2"></i>
+                    Generate Report
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- REPORT SUMMARY -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Total Registered Risks</small>
+                    <h3 id="totalRecords" class="fw-bold mb-0">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Number of Groups</small>
+                    <h3 id="totalGroups" class="fw-bold mb-0">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <small class="text-muted">Report Grouping</small>
+                    <h3 id="reportGrouping" class="fw-bold mb-0 fs-5">Risk Category</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CHART -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 id="chartTitle" class="fw-bold mb-0">
+                    Risk Distribution
+                </h5>
+            </div>
+
+            <div id="dynamicRiskChart" style="min-height:400px;"></div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/dynamic-risk-report.js"></script>
+}
