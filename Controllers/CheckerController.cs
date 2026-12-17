@@ -43,7 +43,11 @@ namespace RiskManagement.Controllers
             return View("Record", filteredUsers);
         }
 
-
+        [HttpGet("DynamicReport")]
+        public IActionResult DynamicReport()
+        {
+            return View();
+        }
         [HttpGet("Report")]
         public IActionResult Report()
         {
