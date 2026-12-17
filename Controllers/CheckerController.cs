@@ -963,6 +963,103 @@ namespace RiskManagement.Controllers
         }
 
 
+        [HttpGet("GetDynamicRiskReport")]
+        public async Task<IActionResult> GetDynamicRiskReport(
+            string? groupBy,
+            DateTime? fromDate,
+            DateTime? toDate)
+        {
+            // 1. Validate date range
+            if (fromDate.HasValue && toDate.HasValue &&
+                fromDate.Value.Date > toDate.Value.Date)
+            {
+                return BadRequest(new
+                {
+                    message = "From Date cannot be later than To Date."
+                });
+            }
+
+            // 2. Start with the risk records
+            var query = _context.RiskRegistrations
+                .AsNoTracking()
+                .AsQueryable();
+
+            // 3. Filter by Registration Date
+            if (fromDate.HasValue)
+            {
+                var startDate = fromDate.Value.Date;
+
+                query = query.Where(x =>
+                    x.RegisteredDate.HasValue &&
+                    x.RegisteredDate.Value >= startDate);
+            }
+
+            if (toDate.HasValue)
+            {
+                var endDate = toDate.Value.Date.AddDays(1);
+
+                query = query.Where(x =>
+                    x.RegisteredDate.HasValue &&
+                    x.RegisteredDate.Value < endDate);
+            }
+
+            // 4. Whitelist the available grouping fields
+            System.Linq.Expressions.Expression<
+                Func<RiskRegistration, string?>> selector = groupBy switch
+                {
+                    "identifiedRisk" => x => x.IdentifiedRisk,
+                    "sourceOfRisk" => x => x.SourceOfRisk,
+                    "riskCategory" => x => x.RiskCategory,
+                    "riskSubCategory" => x => x.RiskSubCategory,
+                    "riskEvent" => x => x.RiskEvent,
+                    "effect" => x => x.Effect,
+                    "probability" => x => x.Probability,
+                    "impactLevel" => x => x.ImpactLevel,
+                    "inherentRiskRating" => x => x.InherentRiskRating,
+                    "residualRiskLevel" => x => x.ResidualRiskLevel,
+                    "mitigationRating" => x => x.MitigationRating,
+                    "riskOwner" => x => x.RiskOwner,
+                    "status" => x => x.Status,
+                    "registeredBy" => x => x.RegisteredBy,
+                    "branchName" => x => x.BranchName,
+
+                    _ => null!
+                };
+
+            if (selector == null)
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid report grouping field."
+                });
+            }
+
+            // 5. Group and count records
+            var data = await query
+                .Select(selector)
+                .Select(value =>
+                    value == null || value.Trim() == ""
+                        ? "Not specified"
+                        : value.Trim())
+                .GroupBy(value => value)
+                .Select(g => new
+                {
+                    Label = g.Key,
+                    Count = g.Count()
+                })
+                .OrderByDescending(x => x.Count)
+                .ToListAsync();
+
+            // 6. Return chart data
+            return Json(new
+            {
+                groupBy,
+                totalRecords = data.Sum(x => x.Count),
+                data
+            });
+        }
+
+
         private static void ApplyRiskCellColor(IXLCell cell, string? rating)
         {
             var normalized = (rating ?? "")
