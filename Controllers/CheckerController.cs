@@ -962,12 +962,11 @@ namespace RiskManagement.Controllers
             };
         }
 
-
         [HttpGet("GetDynamicRiskReport")]
         public async Task<IActionResult> GetDynamicRiskReport(
-            string? groupBy,
-            DateTime? fromDate,
-            DateTime? toDate)
+                    string? groupBy,
+                    DateTime? fromDate,
+                    DateTime? toDate)
         {
             // 1. Validate date range
             if (fromDate.HasValue && toDate.HasValue &&
