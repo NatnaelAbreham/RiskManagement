@@ -338,7 +338,7 @@ async function renderDynamicChart(result, chartType) {
     }
 
 
- 
+
     // RADIAL BAR
     else if (chartType === "radialBar") {
 
@@ -785,7 +785,7 @@ async function renderAssessmentChart(data, chartType) {
     document.getElementById("chartTitle").textContent =
         chartTitles[chartType];
 
-   await createChart(options);
+    await createChart(options);
 }
 
 
@@ -1137,12 +1137,21 @@ async function exportReportToPdf() {
 
         pdf.save(fileName);
 
+        const isLightMode = document.body.classList.contains("light-mode");
+
         Swal.fire({
             icon: "success",
             title: "PDF Exported",
             text: "Your risk report has been exported successfully.",
             timer: 1800,
-            showConfirmButton: false
+            showConfirmButton: false,
+
+            background: isLightMode ? "#ffffff" : "#0b192b",
+            color: isLightMode ? "#1e293b" : "#e2e8f0",
+
+            customClass: {
+                popup: "risk-swal-popup"
+            }
         });
 
     }

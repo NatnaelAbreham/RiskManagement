@@ -211,12 +211,35 @@
 
 .report-filter-footer {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin-top: 23px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.report-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: auto;
+}
+
+@media (max-width: 576px) {
+    .report-filter-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .report-filter-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .report-filter-actions button {
+        flex: 1;
+    }
 }
 
 .report-filter-hint {
@@ -425,6 +448,18 @@
     color: var(--report-accent);
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
 /* =========================================================
    LIGHT MODE
 ========================================================= */
@@ -525,6 +560,8 @@ body:not(.light-mode) .report-chart-header h5 {
     }
 }
 
+
+
 /* =========================================================
    RESPONSIVE
 ========================================================= */
@@ -595,4 +632,42 @@ body:not(.light-mode) .report-chart-header h5 {
     .report-header-status {
         margin-left: 57px;
     }
+}
+
+/* PDF EXPORT BUTTON */
+.report-export-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.report-export-btn:hover {
+    border-color: #0cb49e;
+    color: #0cb49e;
+    transform: translateY(-2px);
+}
+
+.report-export-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.report-export-btn i {
+    font-size: 16px;
+}
+/* SWEETALERT REPORT NOTIFICATIONS */
+.risk-swal-popup {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
 }

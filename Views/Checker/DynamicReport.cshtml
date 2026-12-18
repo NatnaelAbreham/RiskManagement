@@ -2,6 +2,10 @@
     ViewBag.Title = "Dynamic Risk Report";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
 }
+@section Scripts {
+    <script src="~/lib/jspdf/jspdf.umd.min.js"></script>
+    <script src="~/js/dynamic-risk-report.js"></script>
+}
 @section Styles {
     <link rel="stylesheet" href="~/css/dynamic-risk-report.css" asp-append-version="true" />
 }
@@ -119,19 +123,26 @@
         </div>
 
         <div class="report-filter-footer">
+
             <div class="report-filter-hint">
                 <i class="bi bi-info-circle"></i>
                 Filters are applied when you generate the report.
             </div>
 
-            <button type="button" id="generateReport" class="report-generate-btn">
-                <i class="bi bi-bar-chart-line"></i>
-                <span>Generate Report</span>
-            </button>
-            <button type="button" id="exportPdf" class="report-export-btn">
-                <i class="bi bi-file-earmark-pdf"></i>
-                <span>Export PDF</span>
-            </button>
+            <div class="report-filter-actions">
+
+                <button type="button" id="generateReport" class="report-generate-btn">
+                    <i class="bi bi-bar-chart-line"></i>
+                    <span>Generate Report</span>
+                </button>
+
+                <button type="button" id="exportPdf" class="report-export-btn">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    <span>Export PDF</span>
+                </button>
+
+            </div>
+
         </div>
 
     </section>
@@ -215,6 +226,4 @@
 
 </div>
 
-@section Scripts {
-    <script src="~/js/dynamic-risk-report.js"></script>
-}
+
