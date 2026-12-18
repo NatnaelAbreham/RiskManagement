@@ -882,3 +882,287 @@ async function handleChartTypeChange() {
     }
 }
 
+
+// =========================================================
+// PDF REPORT EXPORT
+// =========================================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const exportButton = document.getElementById("exportPdf");
+
+    if (exportButton) {
+        exportButton.addEventListener("click", exportReportToPdf);
+    }
+
+});
+
+
+function formatReportDate(dateValue) {
+
+    if (!dateValue) return "Not specified";
+
+    const parts = dateValue.split("-");
+
+    if (parts.length !== 3) return dateValue;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+
+async function exportReportToPdf() {
+
+    if (!currentReportData || !dynamicRiskChart) {
+
+        Swal.fire(
+            "Report Not Ready",
+            "Please generate a report before exporting.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const button = document.getElementById("exportPdf");
+
+    const originalContent = button.innerHTML;
+
+    button.disabled = true;
+
+    button.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2"></span>Exporting...';
+
+    try {
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            throw new Error("PDF library could not be loaded.");
+        }
+
+        // Capture the currently displayed chart
+        const chartImage = await dynamicRiskChart.dataURI({
+            scale: 2
+        });
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF("p", "mm", "a4");
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const margin = 18;
+
+        // Report information
+        const reportTitle =
+            document.getElementById("chartTitle").textContent;
+
+        const grouping =
+            document.getElementById("reportGrouping").textContent;
+
+        const totalRecords =
+            document.getElementById("totalRecords").textContent;
+
+        const totalGroups =
+            document.getElementById("totalGroups").textContent;
+
+        const fromDate =
+            document.getElementById("fromDate").value;
+
+        const toDate =
+            document.getElementById("toDate").value;
+
+        const dateRange =
+            fromDate || toDate
+                ? `${formatReportDate(fromDate)} - ${formatReportDate(toDate)}`
+                : "All Time";
+
+        const generatedDate = new Date().toLocaleString();
+
+        // HEADER
+        pdf.setFillColor(7, 17, 31);
+
+        pdf.rect(0, 0, pageWidth, 43, "F");
+
+        pdf.setTextColor(255, 255, 255);
+
+        pdf.setFont("helvetica", "bold");
+
+        pdf.setFontSize(19);
+
+        pdf.text("RISK INTELLIGENCE", margin, 18);
+
+        pdf.setFontSize(11);
+
+        pdf.setFont("helvetica", "normal");
+
+        pdf.text("Dynamic Risk Report", margin, 27);
+
+        pdf.setFontSize(8);
+
+        pdf.text(
+            `Generated: ${generatedDate}`,
+            margin,
+            35
+        );
+
+        // REPORT DETAILS
+        let y = 56;
+
+        pdf.setTextColor(35, 45, 60);
+
+        pdf.setFont("helvetica", "bold");
+
+        pdf.setFontSize(14);
+
+        pdf.text(reportTitle, margin, y);
+
+        y += 12;
+
+        pdf.setFontSize(10);
+
+        pdf.setFont("helvetica", "normal");
+
+        pdf.text(`Report Grouping: ${grouping}`, margin, y);
+
+        y += 7;
+
+        pdf.text(`Reporting Period: ${dateRange}`, margin, y);
+
+        // SUMMARY METRICS
+        y += 15;
+
+        const cardGap = 5;
+
+        const cardWidth =
+            (pageWidth - (margin * 2) - (cardGap * 2)) / 3;
+
+        const metrics = [
+            {
+                label: "REGISTERED RISKS",
+                value: totalRecords
+            },
+            {
+                label: "NUMBER OF GROUPS",
+                value: totalGroups
+            },
+            {
+                label: "REPORT GROUPING",
+                value: grouping
+            }
+        ];
+
+        metrics.forEach((metric, index) => {
+
+            const x = margin + index * (cardWidth + cardGap);
+
+            pdf.setFillColor(241, 247, 249);
+
+            pdf.roundedRect(
+                x,
+                y,
+                cardWidth,
+                25,
+                2,
+                2,
+                "F"
+            );
+
+            pdf.setTextColor(90, 105, 120);
+
+            pdf.setFontSize(7);
+
+            pdf.setFont("helvetica", "bold");
+
+            pdf.text(metric.label, x + 4, y + 7);
+
+            pdf.setTextColor(12, 130, 115);
+
+            pdf.setFontSize(12);
+
+            pdf.text(
+                pdf.splitTextToSize(metric.value, cardWidth - 8),
+                x + 4,
+                y + 16
+            );
+
+        });
+
+        // CHART
+        y += 38;
+
+        pdf.setTextColor(35, 45, 60);
+
+        pdf.setFontSize(12);
+
+        pdf.setFont("helvetica", "bold");
+
+        pdf.text("Report Visualization", margin, y);
+
+        y += 5;
+
+        const chartWidth = pageWidth - (margin * 2);
+
+        const chartHeight = 105;
+
+        pdf.addImage(
+            chartImage.imgURI,
+            "PNG",
+            margin,
+            y,
+            chartWidth,
+            chartHeight
+        );
+
+        // FOOTER
+        pdf.setFontSize(8);
+
+        pdf.setTextColor(120, 130, 140);
+
+        pdf.setFont("helvetica", "normal");
+
+        pdf.text(
+            "Risk Management System | Risk Intelligence Analytics",
+            margin,
+            285
+        );
+
+        pdf.text(
+            `Page 1`,
+            pageWidth - margin,
+            285,
+            { align: "right" }
+        );
+
+        // SAVE PDF
+        const fileName =
+            `Risk_Report_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+        pdf.save(fileName);
+
+        Swal.fire({
+            icon: "success",
+            title: "PDF Exported",
+            text: "Your risk report has been exported successfully.",
+            timer: 1800,
+            showConfirmButton: false
+        });
+
+    }
+    catch (error) {
+
+        console.error("PDF export error:", error);
+
+        Swal.fire(
+            "Export Failed",
+            error.message || "Unable to export the PDF report.",
+            "error"
+        );
+
+    }
+    finally {
+
+        button.disabled = false;
+
+        button.innerHTML = originalContent;
+
+    }
+
+}
