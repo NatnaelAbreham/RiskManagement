@@ -1,16 +1,22 @@
 
 let dynamicRiskChart = null;
 let currentReportData = null;
+let currentAssessmentChartData = null;
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const generateButton = document.getElementById("generateReport");
+    const chartTypeSelect = document.getElementById("chartType");
 
     // Generate initial report
     generateButton.addEventListener("click", generateReport);
 
+    // Change chart without regenerating the grouped report
+    chartTypeSelect.addEventListener("change", handleChartTypeChange);
+
     generateReport();
 });
+
 
 
 async function generateReport() {
@@ -18,28 +24,43 @@ async function generateReport() {
     const groupBy = document.getElementById("groupBy").value;
     const fromDate = document.getElementById("fromDate").value;
     const toDate = document.getElementById("toDate").value;
-
     const chartType = document.getElementById("chartType").value;
 
+    // Validate date range
     if (fromDate && toDate && fromDate > toDate) {
-        Swal.fire("Invalid Date Range", "From Date cannot be later than To Date.", "warning");
+
+        Swal.fire(
+            "Invalid Date Range",
+            "From Date cannot be later than To Date.",
+            "warning"
+        );
+
         return;
     }
 
     const button = document.getElementById("generateReport");
 
     button.disabled = true;
-    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Generating...';
+
+    button.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2"></span>Generating...';
 
     try {
 
+        // Build report request parameters
         const params = new URLSearchParams({
             groupBy: groupBy
         });
 
-        if (fromDate) params.append("fromDate", fromDate);
-        if (toDate) params.append("toDate", toDate);
+        if (fromDate) {
+            params.append("fromDate", fromDate);
+        }
 
+        if (toDate) {
+            params.append("toDate", toDate);
+        }
+
+        // Fetch grouped risk report
         const response = await fetch(
             `/Checker/GetDynamicRiskReport?${params.toString()}`
         );
@@ -50,20 +71,34 @@ async function generateReport() {
 
         const result = await response.json();
 
+        // Store report data
         currentReportData = result;
 
+        // Update report summary
         updateReportSummary(result);
 
-        renderDynamicChart(result, chartType);
+        // Render selected chart
+        if (["heatmap", "scatter", "bubble"].includes(chartType)) {
+
+            // These charts use Probability and Impact data
+            const assessmentData = await loadAssessmentChartData();
+
+            await renderAssessmentChart(assessmentData, chartType);
+
+        } else {
+
+            // Standard grouped report charts
+            await renderDynamicChart(result, chartType);
+        }
 
     }
     catch (error) {
 
-        console.error(error);
+        console.error("Report generation error:", error);
 
         Swal.fire(
             "Report Error",
-            "Something went wrong while generating the report.",
+            error.message || "Something went wrong while generating the report.",
             "error"
         );
 
@@ -71,11 +106,18 @@ async function generateReport() {
     finally {
 
         button.disabled = false;
-        button.innerHTML = '<i class="bi bi-bar-chart-line me-2"></i>Generate Report';
+
+        button.innerHTML =
+            '<i class="bi bi-bar-chart-line me-2"></i>Generate Report';
 
     }
 }
 
+
+
+// =========================================================
+// REPORT SUMMARY
+// =========================================================
 
 function updateReportSummary(result) {
 
@@ -86,8 +128,7 @@ function updateReportSummary(result) {
         result.data.length;
 
     const selectedText =
-        document.getElementById("groupBy")
-            .selectedOptions[0].text;
+        document.getElementById("groupBy").selectedOptions[0].text;
 
     document.getElementById("reportGrouping").textContent =
         selectedText;
@@ -97,27 +138,27 @@ function updateReportSummary(result) {
 }
 
 
+// =========================================================
+// STANDARD CHARTS
+// BAR, HORIZONTAL BAR, LINE, AREA,
+// PIE, DOUGHNUT, RADAR, RADIAL BAR, TREEMAP
+// =========================================================
 
-
-function renderDynamicChart(result, chartType) {
+async function renderDynamicChart(result, chartType) {
 
     const categories = result.data.map(x => x.label);
     const counts = result.data.map(x => Number(x.count));
 
     const isCircular = ["pie", "donut"].includes(chartType);
-
     const isHorizontal = chartType === "horizontalBar";
 
-    const actualType = isHorizontal ? "bar" : chartType;
-
-    const options = {
+    let options = {
 
         chart: {
-            type: actualType,
+            type: chartType === "horizontalBar" ? "bar" : chartType,
             height: 400,
-            toolbar: {
-                show: true
-            }
+            toolbar: { show: true },
+            background: "transparent"
         },
 
         colors: [
@@ -141,9 +182,15 @@ function renderDynamicChart(result, chartType) {
 
         noData: {
             text: "No risk records found"
-        }
+        },
 
+        theme: {
+            mode: document.body.classList.contains("light-mode")
+                ? "light"
+                : "dark"
+        }
     };
+
 
     // PIE AND DOUGHNUT
     if (isCircular) {
@@ -158,8 +205,96 @@ function renderDynamicChart(result, chartType) {
                 }
             }
         };
-
     }
+
+
+    // RADIAL BAR
+    else if (chartType === "radialBar") {
+
+        const total = counts.reduce((sum, value) => sum + value, 0);
+
+        options.series = counts.map(value =>
+            total > 0
+                ? Number(((value / total) * 100).toFixed(2))
+                : 0
+        );
+
+        options.labels = categories;
+
+        options.plotOptions = {
+            radialBar: {
+                dataLabels: {
+                    name: {
+                        fontSize: "13px"
+                    },
+                    value: {
+                        formatter: value => `${value.toFixed(1)}%`
+                    },
+                    total: {
+                        show: true,
+                        label: "Total Risks",
+                        formatter: () => total.toLocaleString()
+                    }
+                }
+            }
+        };
+    }
+
+
+    // TREEMAP
+    else if (chartType === "treemap") {
+
+        options.series = [{
+            data: categories.map((label, index) => ({
+                x: label,
+                y: counts[index]
+            }))
+        }];
+
+        options.plotOptions = {
+            treemap: {
+                distributed: true,
+                enableShades: true
+            }
+        };
+
+        options.dataLabels = {
+            enabled: true,
+            formatter: function (text, opts) {
+                return [
+                    text,
+                    opts.value.toLocaleString()
+                ];
+            }
+        };
+    }
+
+
+    // RADAR
+    else if (chartType === "radar") {
+
+        options.series = [{
+            name: "Registered Risks",
+            data: counts
+        }];
+
+        options.xaxis = {
+            categories: categories
+        };
+
+        options.markers = {
+            size: 4
+        };
+
+        options.stroke = {
+            width: 2
+        };
+
+        options.fill = {
+            opacity: 0.2
+        };
+    }
+
 
     // BAR, HORIZONTAL BAR, LINE AND AREA
     else {
@@ -173,46 +308,405 @@ function renderDynamicChart(result, chartType) {
             categories: categories
         };
 
-        options.plotOptions = {
-            bar: {
-                horizontal: isHorizontal,
-                borderRadius: 5,
-                distributed: true
-            }
-        };
+        if (chartType === "bar" || isHorizontal) {
 
-        if (actualType === "line" || actualType === "area") {
+            options.plotOptions = {
+                bar: {
+                    horizontal: isHorizontal,
+                    borderRadius: 5,
+                    distributed: true
+                }
+            };
+        }
+
+        if (chartType === "line" || chartType === "area") {
 
             options.stroke = {
                 curve: "smooth",
                 width: 3
             };
 
+            options.markers = {
+                size: 5
+            };
         }
-
     }
 
-    if (dynamicRiskChart) {
-        dynamicRiskChart.destroy();
-        dynamicRiskChart = null;
-    }
-
-    const chartElement = document.querySelector("#dynamicRiskChart");
-
-    dynamicRiskChart = new ApexCharts(chartElement, options);
-
-    dynamicRiskChart.render();
+    await createChart(options);
 }
 
 
+// =========================================================
+// LOAD RISK ASSESSMENT DATA
+// =========================================================
+
+async function loadAssessmentChartData() {
+
+    const fromDate = document.getElementById("fromDate").value;
+    const toDate = document.getElementById("toDate").value;
+
+    const params = new URLSearchParams();
+
+    if (fromDate) params.append("fromDate", fromDate);
+    if (toDate) params.append("toDate", toDate);
+
+    const response = await fetch(
+        `/Checker/GetRiskAssessmentCharts?${params.toString()}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Unable to load risk assessment chart data.");
+    }
+
+    currentAssessmentChartData = await response.json();
+
+    return currentAssessmentChartData;
+}
 
 
-// Changing chart type reuses the already retrieved data
-document.getElementById("chartType")
-    .addEventListener("change", function () {
+// =========================================================
+// ADVANCED RISK ASSESSMENT CHARTS
+// HEATMAP, SCATTER, BUBBLE
+// =========================================================
 
-        if (currentReportData) {
-            renderDynamicChart(currentReportData, this.value);
+async function renderAssessmentChart(data, chartType) {
+
+    const probabilityLabels = {
+        1: "Rare",
+        2: "Unlikely",
+        3: "Possible",
+        4: "Likely",
+        5: "Almost Certain"
+    };
+
+    const impactLabels = {
+        1: "Very Low",
+        2: "Low",
+        3: "Medium",
+        4: "High",
+        5: "Very High"
+    };
+
+    const commonOptions = {
+
+        chart: {
+            height: 420,
+            toolbar: {
+                show: true
+            },
+            background: "transparent"
+        },
+
+        theme: {
+            mode: document.body.classList.contains("light-mode")
+                ? "light"
+                : "dark"
+        },
+
+        noData: {
+            text: "No risk assessment data available"
+        }
+    };
+
+    let options;
+
+
+    // HEATMAP
+    if (chartType === "heatmap") {
+
+        options = {
+
+            ...commonOptions,
+
+            chart: {
+                ...commonOptions.chart,
+                type: "heatmap"
+            },
+
+            series: data.heatmap,
+
+            dataLabels: {
+                enabled: true
+            },
+
+            plotOptions: {
+                heatmap: {
+                    shadeIntensity: 0.5,
+                    radius: 4,
+                    colorScale: {
+                        ranges: [
+                            {
+                                from: 0,
+                                to: 0,
+                                name: "None",
+                                color: "#e5e7eb"
+                            },
+                            {
+                                from: 1,
+                                to: 2,
+                                name: "Low",
+                                color: "#22c55e"
+                            },
+                            {
+                                from: 3,
+                                to: 5,
+                                name: "Moderate",
+                                color: "#eab308"
+                            },
+                            {
+                                from: 6,
+                                to: 10,
+                                name: "High",
+                                color: "#f97316"
+                            },
+                            {
+                                from: 11,
+                                to: 100000,
+                                name: "Very High",
+                                color: "#dc2626"
+                            }
+                        ]
+                    }
+                }
+            },
+
+            xaxis: {
+                title: {
+                    text: "Impact Level"
+                }
+            },
+
+            yaxis: {
+                title: {
+                    text: "Probability"
+                }
+            },
+
+            tooltip: {
+                y: {
+                    formatter: value => `${value} risks`
+                }
+            }
+        };
+    }
+
+
+    // SCATTER
+    else if (chartType === "scatter") {
+
+        options = {
+
+            ...commonOptions,
+
+            chart: {
+                ...commonOptions.chart,
+                type: "scatter",
+                zoom: {
+                    enabled: true
+                }
+            },
+
+            series: [{
+                name: "Registered Risks",
+                data: data.scatter
+            }],
+
+            xaxis: {
+                min: 1,
+                max: 5,
+                tickAmount: 4,
+                title: {
+                    text: "Probability"
+                },
+                labels: {
+                    formatter: value =>
+                        probabilityLabels[Math.round(value)] || ""
+                }
+            },
+
+            yaxis: {
+                min: 1,
+                max: 5,
+                tickAmount: 4,
+                title: {
+                    text: "Impact"
+                },
+                labels: {
+                    formatter: value =>
+                        impactLabels[Math.round(value)] || ""
+                }
+            },
+
+            tooltip: {
+                custom: function ({ seriesIndex, dataPointIndex, w }) {
+
+                    const point =
+                        w.config.series[seriesIndex].data[dataPointIndex];
+
+                    return `
+                        <div class="p-2">
+                            <strong>${point.riskId || "Risk"}</strong>
+                            <div>Probability: ${probabilityLabels[point.x]}</div>
+                            <div>Impact: ${impactLabels[point.y]}</div>
+                        </div>
+                    `;
+                }
+            }
+        };
+    }
+
+
+    // BUBBLE
+    else if (chartType === "bubble") {
+
+        options = {
+
+            ...commonOptions,
+
+            chart: {
+                ...commonOptions.chart,
+                type: "bubble"
+            },
+
+            series: [{
+                name: "Risk Concentration",
+                data: data.bubble
+            }],
+
+            xaxis: {
+                min: 0,
+                max: 6,
+                tickAmount: 5,
+                title: {
+                    text: "Probability Score"
+                }
+            },
+
+            yaxis: {
+                min: 0,
+                max: 6,
+                tickAmount: 5,
+                title: {
+                    text: "Impact Score"
+                }
+            },
+
+            dataLabels: {
+                enabled: false
+            },
+
+            tooltip: {
+                custom: function ({ seriesIndex, dataPointIndex, w }) {
+
+                    const point =
+                        w.config.series[seriesIndex].data[dataPointIndex];
+
+                    return `
+                        <div class="p-2">
+                            <strong>${point.name}</strong>
+                            <div>Probability Score: ${point.x}</div>
+                            <div>Impact Score: ${point.y}</div>
+                            <div>Total Risks: ${point.z}</div>
+                        </div>
+                    `;
+                }
+            }
+        };
+    }
+
+
+    const chartTitles = {
+        heatmap: "Risk Assessment Heatmap",
+        scatter: "Risk Probability vs Impact",
+        bubble: "Risk Concentration Bubble Chart"
+    };
+
+    document.getElementById("chartTitle").textContent =
+        chartTitles[chartType];
+
+   await createChart(options);
+}
+
+
+// =========================================================
+// CHART CREATION / REPLACEMENT
+// =========================================================
+
+// =========================================================
+// SAFE CHART CREATION / REPLACEMENT
+// =========================================================
+
+let chartRenderQueue = Promise.resolve();
+
+function createChart(options) {
+
+    chartRenderQueue = chartRenderQueue
+        .catch(error => {
+            console.error("Previous chart rendering error:", error);
+        })
+        .then(async () => {
+
+            if (dynamicRiskChart) {
+                dynamicRiskChart.destroy();
+                dynamicRiskChart = null;
+            }
+
+            const chartElement =
+                document.querySelector("#dynamicRiskChart");
+
+            if (!chartElement) {
+                throw new Error("Chart container was not found.");
+            }
+
+            dynamicRiskChart = new ApexCharts(chartElement, options);
+
+            await dynamicRiskChart.render();
+        });
+
+    return chartRenderQueue;
+}
+
+
+// =========================================================
+// CHART TYPE CHANGE
+// =========================================================
+
+
+async function handleChartTypeChange() {
+
+    const chartType = this.value;
+
+    try {
+
+        // Advanced risk assessment charts
+        if (["heatmap", "scatter", "bubble"].includes(chartType)) {
+
+            const assessmentData = await loadAssessmentChartData();
+
+            await renderAssessmentChart(assessmentData, chartType);
+
         }
 
-    });
+        // Standard grouped report charts
+        else if (currentReportData) {
+
+            updateReportSummary(currentReportData);
+
+            await renderDynamicChart(currentReportData, chartType);
+
+        }
+
+    }
+    catch (error) {
+
+        console.error("Chart rendering error:", error);
+
+        Swal.fire({
+            icon: "error",
+            title: "Chart Error",
+            text: error.message || "Unable to display the selected chart."
+        });
+
+    }
+}
+

@@ -1062,7 +1062,168 @@ namespace RiskManagement.Controllers
             });
         }
 
+        
+        [Route("GetRiskAssessmentCharts")]
+        public async Task<IActionResult> GetRiskAssessmentCharts(
+            DateTime? fromDate,
+            DateTime? toDate)
+        {
+            if (fromDate.HasValue && toDate.HasValue &&
+                fromDate.Value.Date > toDate.Value.Date)
+            {
+                return BadRequest(new
+                {
+                    message = "From Date cannot be later than To Date."
+                });
+            }
 
+            var query = _context.RiskRegistrations
+                .AsNoTracking()
+                .AsQueryable();
+
+            // Use the same registration-date filtering as the dynamic report.
+            if (fromDate.HasValue)
+            {
+                var startDate = fromDate.Value.Date;
+
+                query = query.Where(x =>
+                    x.RegisteredDate.HasValue &&
+                    x.RegisteredDate.Value >= startDate);
+            }
+
+            if (toDate.HasValue)
+            {
+                var endDate = toDate.Value.Date.AddDays(1);
+
+                query = query.Where(x =>
+                    x.RegisteredDate.HasValue &&
+                    x.RegisteredDate.Value < endDate);
+            }
+
+            // Retrieve only the fields needed for these charts.
+            var records = await query
+                .Select(x => new
+                {
+                    x.RiskId,
+                    x.Probability,
+                    x.ImpactLevel
+                })
+                .ToListAsync();
+
+            // These mappings exactly match the registration JavaScript arrays.
+            static int? GetProbabilityScore(string? value)
+            {
+                return value?.Trim() switch
+                {
+                    "Rare" => 1,
+                    "Unlikely" => 2,
+                    "Possible" => 3,
+                    "Likely" => 4,
+                    "AlmostCertain" => 5,
+                    _ => null
+                };
+            }
+
+            static int? GetImpactScore(string? value)
+            {
+                return value?.Trim() switch
+                {
+                    "VeryLow" => 1,
+                    "Low" => 2,
+                    "Medium" => 3,
+                    "High" => 4,
+                    "VeryHigh" => 5,
+                    _ => null
+                };
+            }
+
+            var mappedRecords = records
+                .Select(x => new
+                {
+                    x.RiskId,
+                    ProbabilityScore = GetProbabilityScore(x.Probability),
+                    ImpactScore = GetImpactScore(x.ImpactLevel)
+                })
+                .Where(x =>
+                    x.ProbabilityScore.HasValue &&
+                    x.ImpactScore.HasValue)
+                .ToList();
+
+            var probabilityLabels = new[]
+            {
+        "Rare",
+        "Unlikely",
+        "Possible",
+        "Likely",
+        "Almost Certain"
+    };
+
+            var impactLabels = new[]
+            {
+        "Very Low",
+        "Low",
+        "Medium",
+        "High",
+        "Very High"
+    };
+
+            // HEATMAP: count risks for each Probability × Impact combination.
+            var heatmap = Enumerable.Range(1, 5)
+                .Select(probabilityScore => new
+                {
+                    name = probabilityLabels[probabilityScore - 1],
+
+                    data = Enumerable.Range(1, 5)
+                        .Select(impactScore => new
+                        {
+                            x = impactLabels[impactScore - 1],
+
+                            y = mappedRecords.Count(x =>
+                                x.ProbabilityScore == probabilityScore &&
+                                x.ImpactScore == impactScore)
+                        })
+                        .ToList()
+                })
+                .ToList();
+
+            // SCATTER: one point for each registered risk.
+            var scatter = mappedRecords
+                .Select(x => new
+                {
+                    x = x.ProbabilityScore,
+                    y = x.ImpactScore,
+                    riskId = x.RiskId
+                })
+                .ToList();
+
+            // BUBBLE: one bubble for each combination.
+            // Bubble size (z) represents the number of risks in that combination.
+            var bubble = mappedRecords
+                .GroupBy(x => new
+                {
+                    ProbabilityScore = x.ProbabilityScore!.Value,
+                    ImpactScore = x.ImpactScore!.Value
+                })
+                .Select(g => new
+                {
+                    x = g.Key.ProbabilityScore,
+                    y = g.Key.ImpactScore,
+                    z = g.Count(),
+                    name = $"{probabilityLabels[g.Key.ProbabilityScore - 1]} / " +
+                           $"{impactLabels[g.Key.ImpactScore - 1]}"
+                })
+                .ToList();
+
+            return Json(new
+            {
+                totalRecords = records.Count,
+                totalMappedRecords = mappedRecords.Count,
+                unmappedRecords = records.Count - mappedRecords.Count,
+                heatmap,
+                scatter,
+                bubble
+            });
+        }
         private static void ApplyRiskCellColor(IXLCell cell, string? rating)
         {
             var normalized = (rating ?? "")
