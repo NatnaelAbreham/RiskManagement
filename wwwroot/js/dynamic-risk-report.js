@@ -208,79 +208,68 @@ async function renderDynamicChart(result, chartType) {
     }
 
 
+ 
     // RADIAL BAR
-   
-// RADIAL BAR
-else if (chartType === "radialBar") {
+    else if (chartType === "radialBar") {
 
-    const total = counts.reduce((sum, value) => sum + value, 0);
+        const total = counts.reduce((sum, value) => sum + value, 0);
 
-    // Convert category counts into percentages
-    const percentages = counts.map(value =>
-        total > 0
-            ? Number(((value / total) * 100).toFixed(2))
-            : 0
-    );
+        const percentages = counts.map(value =>
+            total > 0
+                ? Number(((value / total) * 100).toFixed(2))
+                : 0
+        );
 
-    options.chart = {
-        type: "radialBar",
-        height: 450,
-        toolbar: {
-            show: true
-        }
-    };
-
-    options.series = percentages;
-    options.labels = categories;
-
-    options.plotOptions = {
-        radialBar: {
-            startAngle: -135,
-            endAngle: 135,
-
-            hollow: {
-                size: "45%"
+        options = {
+            chart: {
+                type: "radialBar",
+                height: 450,
+                toolbar: {
+                    show: true
+                }
             },
 
-            track: {
-                background: "#e5e7eb",
-                strokeWidth: "100%"
-            },
+            series: percentages,
 
-            dataLabels: {
-                name: {
-                    show: true,
-                    fontSize: "13px"
-                },
+            labels: categories,
 
-                value: {
-                    show: true,
-                    fontSize: "16px",
-                    formatter: function (value) {
-                        return `${parseFloat(value).toFixed(1)}%`;
-                    }
-                },
+            colors: [
+                "#0cb49e",
+                "#0d6efd",
+                "#ffc107",
+                "#dc3545",
+                "#6f42c1",
+                "#fd7e14",
+                "#20c997",
+                "#0dcaf0"
+            ],
 
-                total: {
-                    show: true,
-                    label: "Total Risks",
-                    formatter: function () {
-                        return total.toLocaleString();
+            plotOptions: {
+                radialBar: {
+                    hollow: {
+                        size: "40%"
+                    },
+                    dataLabels: {
+                        name: {
+                            show: true
+                        },
+                        value: {
+                            show: true,
+                            formatter: function (value) {
+                                return Number(value).toFixed(1) + "%";
+                            }
+                        }
                     }
                 }
+            },
+
+            legend: {
+                show: true,
+                position: "bottom"
             }
-        }
-    };
+        };
+    }
 
-    options.stroke = {
-        lineCap: "round"
-    };
-
-    options.legend = {
-        show: true,
-        position: "bottom"
-    };
-}
 
 
     // TREEMAP
@@ -680,18 +669,13 @@ async function renderAssessmentChart(data, chartType) {
 
 let chartRenderQueue = Promise.resolve();
 
-function createChart(options) {
+async function createChart(options) {
 
     chartRenderQueue = chartRenderQueue
         .catch(error => {
             console.error("Previous chart rendering error:", error);
         })
         .then(async () => {
-
-            if (dynamicRiskChart) {
-                dynamicRiskChart.destroy();
-                dynamicRiskChart = null;
-            }
 
             const chartElement =
                 document.querySelector("#dynamicRiskChart");
@@ -700,9 +684,25 @@ function createChart(options) {
                 throw new Error("Chart container was not found.");
             }
 
-            dynamicRiskChart = new ApexCharts(chartElement, options);
+            // Destroy previous chart
+            if (dynamicRiskChart) {
+                dynamicRiskChart.destroy();
+                dynamicRiskChart = null;
+            }
 
-            await dynamicRiskChart.render();
+            // Clear previous chart markup
+            chartElement.innerHTML = "";
+
+            // Create new chart
+            const newChart = new ApexCharts(
+                chartElement,
+                options
+            );
+
+            await newChart.render();
+
+            // Assign only after successful rendering
+            dynamicRiskChart = newChart;
         });
 
     return chartRenderQueue;
