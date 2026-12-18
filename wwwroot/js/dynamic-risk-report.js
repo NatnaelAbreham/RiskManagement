@@ -7,6 +7,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const generateButton = document.getElementById("generateReport");
     const chartTypeSelect = document.getElementById("chartType");
+    const datePresetSelect = document.getElementById("datePreset");
+
+    const fromDateInput = document.getElementById("fromDate");
+    const toDateInput = document.getElementById("toDate");
+
+    // Apply the default date preset
+    if (datePresetSelect) {
+        applyDatePreset(datePresetSelect.value);
+
+        datePresetSelect.addEventListener("change", function () {
+            applyDatePreset(this.value);
+        });
+    }
+
+    // Manual date changes switch the preset to Custom Range
+    [fromDateInput, toDateInput].forEach(input => {
+        input.addEventListener("change", function () {
+            if (datePresetSelect) {
+                datePresetSelect.value = "custom";
+            }
+        });
+    });
 
     // Generate initial report
     generateButton.addEventListener("click", generateReport);
@@ -16,6 +38,114 @@ document.addEventListener("DOMContentLoaded", function () {
 
     generateReport();
 });
+
+// =========================================================
+// DATE RANGE PRESETS
+// =========================================================
+
+function formatLocalDate(date) {
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// Subtract calendar months without JavaScript date rollover
+function subtractCalendarMonths(date, months) {
+
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+
+    const targetMonthDate = new Date(year, month - months, 1);
+
+    const lastDayOfTargetMonth = new Date(
+        targetMonthDate.getFullYear(),
+        targetMonthDate.getMonth() + 1,
+        0
+    ).getDate();
+
+    targetMonthDate.setDate(
+        Math.min(day, lastDayOfTargetMonth)
+    );
+
+    return targetMonthDate;
+}
+
+
+function applyDatePreset(preset) {
+
+    const fromDateInput = document.getElementById("fromDate");
+    const toDateInput = document.getElementById("toDate");
+
+    const today = new Date();
+
+    let fromDate = "";
+    let toDate = formatLocalDate(today);
+
+    switch (preset) {
+
+        case "allTime":
+
+            fromDate = "";
+            toDate = "";
+
+            break;
+
+
+        case "thisMonth":
+
+            fromDate = formatLocalDate(
+                new Date(today.getFullYear(), today.getMonth(), 1)
+            );
+
+            break;
+
+
+        case "last3Months":
+
+            fromDate = formatLocalDate(
+                subtractCalendarMonths(today, 3)
+            );
+
+            break;
+
+
+        case "last6Months":
+
+            fromDate = formatLocalDate(
+                subtractCalendarMonths(today, 6)
+            );
+
+            break;
+
+
+        case "thisYear":
+
+            fromDate = formatLocalDate(
+                new Date(today.getFullYear(), 0, 1)
+            );
+
+            break;
+
+
+        case "custom":
+
+            // Keep the dates manually selected by the user
+            return;
+
+
+        default:
+
+            return;
+    }
+
+    fromDateInput.value = fromDate;
+    toDateInput.value = toDate;
+}
 
 
 
