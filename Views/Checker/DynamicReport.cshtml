@@ -1,27 +1,52 @@
+
 @{
     ViewBag.Title = "Dynamic Risk Report";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
 }
 
-<div class="container-fluid py-4">
+<div class="dynamic-report-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h3 class="fw-bold mb-1">Dynamic Risk Report</h3>
-            <p class="text-muted mb-0">
-                Analyze and visualize registered risks.
-            </p>
+    <!-- PAGE HEADER -->
+    <div class="report-page-header">
+        <div class="report-heading">
+            <div class="report-heading-icon">
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+
+            <div>
+                <div class="report-eyebrow">RISK INTELLIGENCE / ANALYTICS</div>
+                <h3>Dynamic Risk Report</h3>
+                <p>Analyze, explore and visualize your organization's registered risks.</p>
+            </div>
+        </div>
+
+        <div class="report-header-status">
+            <span class="report-status-dot"></span>
+            Risk Analytics Workspace
         </div>
     </div>
 
-    <!-- REPORT FILTERS -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body p-4">
+    <!-- FILTER WORKSPACE -->
+    <section class="report-filter-panel">
 
-            <div class="row g-3">
+        <div class="report-section-heading">
+            <div>
+                <span class="report-section-icon">
+                    <i class="bi bi-sliders2"></i>
+                </span>
+                <div>
+                    <h5>Report Configuration</h5>
+                    <p>Choose your reporting criteria and visualization.</p>
+                </div>
+            </div>
+        </div>
 
-                <div class="col-lg-4">
-                    <label class="form-label fw-semibold">Report By</label>
+        <div class="report-filter-grid">
+
+            <div class="report-field report-field-group">
+                <label for="groupBy">REPORT BY</label>
+                <div class="report-input-wrap">
+                    <i class="bi bi-diagram-3"></i>
                     <select id="groupBy" class="form-select">
                         <option value="riskCategory">Risk Category</option>
                         <option value="riskSubCategory">Risk Subcategory</option>
@@ -38,20 +63,28 @@
                         <option value="registeredBy">Registered By</option>
                     </select>
                 </div>
+            </div>
 
-                <div class="col-lg-3">
-                    <label class="form-label fw-semibold">From Date</label>
+            <div class="report-field">
+                <label for="fromDate">FROM DATE</label>
+                <div class="report-input-wrap">
+                    <i class="bi bi-calendar3"></i>
                     <input type="date" id="fromDate" class="form-control" />
                 </div>
+            </div>
 
-                <div class="col-lg-3">
-                    <label class="form-label fw-semibold">To Date</label>
+            <div class="report-field">
+                <label for="toDate">TO DATE</label>
+                <div class="report-input-wrap">
+                    <i class="bi bi-calendar-check"></i>
                     <input type="date" id="toDate" class="form-control" />
                 </div>
+            </div>
 
-                <div class="col-lg-2">
-                    <label class="form-label fw-semibold">Chart Type</label>
-                    
+            <div class="report-field">
+                <label for="chartType">CHART TYPE</label>
+                <div class="report-input-wrap">
+                    <i class="bi bi-bar-chart"></i>
                     <select id="chartType" class="form-select">
                         <option value="bar">Bar</option>
                         <option value="horizontalBar">Horizontal Bar</option>
@@ -60,73 +93,106 @@
                         <option value="pie">Pie</option>
                         <option value="donut">Doughnut</option>
                         <option value="radar">Radar</option>
-                        @* <option value=" radialBar">Radial Bar</option> *@
                         <option value="treemap">Treemap</option>
                         <option value="heatmap">Heatmap</option>
                         <option value="scatter">Scatter</option>
                         <option value="bubble">Bubble</option>
                     </select>
-
                 </div>
-
-            </div>
-
-            <div class="d-flex justify-content-end mt-4">
-                <button type="button" id="generateReport" class="btn btn-primary px-4">
-                    <i class="bi bi-bar-chart-line me-2"></i>
-                    Generate Report
-                </button>
             </div>
 
         </div>
-    </div>
 
-    <!-- REPORT SUMMARY -->
-    <div class="row g-3 mb-4">
+        <div class="report-filter-footer">
+            <div class="report-filter-hint">
+                <i class="bi bi-info-circle"></i>
+                Filters are applied when you generate the report.
+            </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <small class="text-muted">Total Registered Risks</small>
-                    <h3 id="totalRecords" class="fw-bold mb-0">0</h3>
-                </div>
+            <button type="button" id="generateReport" class="report-generate-btn">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Generate Report</span>
+            </button>
+        </div>
+
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="report-summary-section">
+
+        <div class="report-summary-heading">
+            <div>
+                <span class="report-eyebrow">REPORT OVERVIEW</span>
+                <h5>Key Metrics</h5>
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <small class="text-muted">Number of Groups</small>
-                    <h3 id="totalGroups" class="fw-bold mb-0">0</h3>
+        <div class="report-summary-grid">
+
+            <div class="report-metric-card metric-primary">
+                <div class="metric-top">
+                    <span>Total Registered Risks</span>
+                    <span class="metric-icon">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </span>
                 </div>
+                <h3 id="totalRecords">0</h3>
+                <div class="metric-description">Records matching your report filters</div>
+            </div>
+
+            <div class="report-metric-card metric-blue">
+                <div class="metric-top">
+                    <span>Number of Groups</span>
+                    <span class="metric-icon">
+                        <i class="bi bi-collection"></i>
+                    </span>
+                </div>
+                <h3 id="totalGroups">0</h3>
+                <div class="metric-description">Distinct reporting categories</div>
+            </div>
+
+            <div class="report-metric-card metric-purple">
+                <div class="metric-top">
+                    <span>Report Grouping</span>
+                    <span class="metric-icon">
+                        <i class="bi bi-diagram-3"></i>
+                    </span>
+                </div>
+                <h3 id="reportGrouping" class="metric-grouping">Risk Category</h3>
+                <div class="metric-description">Currently selected reporting dimension</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CHART WORKSPACE -->
+    <section class="report-chart-panel">
+
+        <div class="report-chart-header">
+            <div>
+                <span class="report-eyebrow">DATA VISUALIZATION</span>
+                <h5 id="chartTitle">Risk Distribution</h5>
+                <p>Visual representation of your registered risk data.</p>
+            </div>
+
+            <div class="report-chart-label">
+                <i class="bi bi-activity"></i>
+                Analytics
             </div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <small class="text-muted">Report Grouping</small>
-                    <h3 id="reportGrouping" class="fw-bold mb-0 fs-5">Risk Category</h3>
-                </div>
-            </div>
-        </div>
+        <div class="report-chart-divider"></div>
 
-    </div>
-
-    <!-- CHART -->
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h5 id="chartTitle" class="fw-bold mb-0">
-                    Risk Distribution
-                </h5>
-            </div>
-
+        <div class="report-chart-body">
             <div id="dynamicRiskChart" style="min-height:400px;"></div>
-
         </div>
-    </div>
+
+        <div class="report-chart-footer">
+            <i class="bi bi-shield-check"></i>
+            Risk Management Analytics
+        </div>
+
+    </section>
 
 </div>
 

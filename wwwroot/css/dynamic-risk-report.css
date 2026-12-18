@@ -1,0 +1,575 @@
+
+/* =========================================================
+   DYNAMIC RISK REPORT
+   PREMIUM ENTERPRISE DESIGN
+   DARK / LIGHT MODE
+========================================================= */
+
+.dynamic-report-page {
+    --report-accent: #0cb49e;
+    --report-accent-soft: rgba(12, 180, 158, 0.11);
+    --report-blue: #3b82f6;
+    --report-purple: #8b5cf6;
+
+    color: var(--text-primary);
+    padding: 8px 2px 30px;
+}
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.report-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.report-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.report-heading-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0cb49e, #087f75);
+    color: #fff;
+    font-size: 23px;
+    box-shadow: 0 8px 22px rgba(12, 180, 158, .22);
+}
+
+.report-eyebrow {
+    display: block;
+    color: var(--report-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+}
+
+.report-heading h3 {
+    color: var(--text-primary);
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 5px;
+    letter-spacing: -.5px;
+}
+
+.report-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.report-header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--text-secondary);
+    background: var(--bg-surface);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.report-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0cb49e;
+    box-shadow: 0 0 0 4px rgba(12,180,158,.12);
+}
+
+/* =========================================================
+   FILTER PANEL
+========================================================= */
+
+.report-filter-panel,
+.report-chart-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow-xl);
+}
+
+.report-filter-panel {
+    padding: 24px;
+    margin-bottom: 27px;
+}
+
+.report-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.report-section-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.report-section-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--report-accent-soft);
+    color: var(--report-accent);
+    font-size: 18px;
+}
+
+.report-section-heading h5,
+.report-summary-heading h5 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 4px;
+}
+
+.report-section-heading p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.report-filter-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    gap: 17px;
+}
+
+.report-field {
+    min-width: 0;
+}
+
+.report-field label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    margin-bottom: 9px;
+}
+
+.report-input-wrap {
+    position: relative;
+}
+
+.report-input-wrap > i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--report-accent);
+    font-size: 15px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.report-input-wrap .form-control,
+.report-input-wrap .form-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px 10px 39px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.report-input-wrap .form-select {
+    cursor: pointer;
+}
+
+.report-input-wrap .form-control:focus,
+.report-input-wrap .form-select:focus {
+    border-color: var(--report-accent);
+    box-shadow: 0 0 0 3px rgba(12,180,158,.12);
+    outline: none;
+}
+
+.report-input-wrap select option {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
+
+.report-filter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.report-filter-hint {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.report-filter-hint i {
+    color: var(--report-accent);
+    margin-right: 5px;
+}
+
+.report-generate-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 0 21px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0cb49e, #078778);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(12,180,158,.2);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.report-generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(12,180,158,.3);
+}
+
+.report-generate-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================================
+   SUMMARY METRICS
+========================================================= */
+
+.report-summary-section {
+    margin-bottom: 27px;
+}
+
+.report-summary-heading {
+    margin-bottom: 14px;
+}
+
+.report-summary-heading h5 {
+    font-size: 17px;
+}
+
+.report-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.report-metric-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 21px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--shadow-xl);
+}
+
+.report-metric-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -40px;
+    bottom: -48px;
+    border-radius: 50%;
+    background: var(--metric-soft);
+    opacity: .65;
+}
+
+.metric-primary {
+    --metric-color: #0cb49e;
+    --metric-soft: rgba(12,180,158,.12);
+}
+
+.metric-blue {
+    --metric-color: #3b82f6;
+    --metric-soft: rgba(59,130,246,.12);
+}
+
+.metric-purple {
+    --metric-color: #8b5cf6;
+    --metric-soft: rgba(139,92,246,.12);
+}
+
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.metric-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    color: var(--metric-color);
+    background: var(--metric-soft);
+    font-size: 17px;
+}
+
+.report-metric-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 13px 0 5px;
+    color: var(--text-primary);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.report-metric-card .metric-grouping {
+    font-size: 21px;
+    letter-spacing: -.3px;
+}
+
+.metric-description {
+    position: relative;
+    z-index: 1;
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+/* =========================================================
+   CHART PANEL
+========================================================= */
+
+.report-chart-panel {
+    overflow: hidden;
+}
+
+.report-chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 24px 25px 19px;
+}
+
+.report-chart-header h5 {
+    color: var(--text-primary);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.report-chart-header p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin: 0;
+}
+
+.report-chart-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--report-accent-soft);
+    color: var(--report-accent);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.report-chart-divider {
+    height: 1px;
+    background: var(--border);
+}
+
+.report-chart-body {
+    padding: 20px 18px 10px;
+    min-height: 440px;
+}
+
+.report-chart-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 10px;
+}
+
+.report-chart-footer i {
+    color: var(--report-accent);
+}
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+body.light-mode .dynamic-report-page {
+    color: #172b3c;
+}
+
+body.light-mode .report-filter-panel,
+body.light-mode .report-chart-panel,
+body.light-mode .report-metric-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 5px 20px rgba(15,23,42,.045);
+}
+
+body.light-mode .report-input-wrap .form-control,
+body.light-mode .report-input-wrap .form-select {
+    background-color: #f8fafc;
+    border-color: #dce4ed;
+    color: #172b3c;
+}
+
+body.light-mode .report-input-wrap select option {
+    background: #ffffff;
+    color: #172b3c;
+}
+
+body.light-mode .report-heading h3,
+body.light-mode .report-section-heading h5,
+body.light-mode .report-summary-heading h5,
+body.light-mode .report-metric-card h3,
+body.light-mode .report-chart-header h5 {
+    color: #172b3c;
+}
+
+body.light-mode .report-header-status {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body:not(.light-mode) .dynamic-report-page {
+    color: #e2e8f0;
+}
+
+body:not(.light-mode) .report-filter-panel,
+body:not(.light-mode) .report-chart-panel,
+body:not(.light-mode) .report-metric-card {
+    background: var(--bg-surface);
+    border-color: var(--border);
+}
+
+body:not(.light-mode) .report-input-wrap .form-control,
+body:not(.light-mode) .report-input-wrap .form-select {
+    background-color: var(--bg-surface-2);
+    color: var(--text-primary);
+    border-color: var(--border);
+    color-scheme: dark;
+}
+
+body:not(.light-mode) .report-input-wrap select option {
+    background: #0b192b;
+    color: #e2e8f0;
+}
+
+body:not(.light-mode) .report-heading h3,
+body:not(.light-mode) .report-section-heading h5,
+body:not(.light-mode) .report-summary-heading h5,
+body:not(.light-mode) .report-metric-card h3,
+body:not(.light-mode) .report-chart-header h5 {
+    color: var(--text-primary);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+    .report-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .report-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-header-status {
+        margin-left: 72px;
+    }
+
+    .report-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-filter-panel {
+        padding: 19px;
+    }
+
+    .report-chart-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-filter-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .report-generate-btn {
+        width: 100%;
+    }
+
+    .report-chart-body {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .report-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 19px;
+    }
+
+    .report-heading h3 {
+        font-size: 20px;
+    }
+
+    .report-header-status {
+        margin-left: 57px;
+    }
+}
