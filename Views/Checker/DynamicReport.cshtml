@@ -1,4 +1,3 @@
-
 @{
     ViewBag.Title = "Dynamic Risk Report";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
@@ -67,6 +66,20 @@
                 </div>
             </div>
 
+            <div class="report-field">
+                <label for="datePreset">DATE RANGE</label>
+                <div class="report-input-wrap">
+                    <i class="bi bi-calendar-range"></i>
+                    <select id="datePreset" class="form-select">
+                        <option value="allTime" selected>All Time</option>
+                        <option value="thisMonth">This Month</option>
+                        <option value="last3Months">Last 3 Months</option>
+                        <option value="last6Months">Last 6 Months</option>
+                        <option value="thisYear">This Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+            </div>
             <div class="report-field">
                 <label for="fromDate">FROM DATE</label>
                 <div class="report-input-wrap">
