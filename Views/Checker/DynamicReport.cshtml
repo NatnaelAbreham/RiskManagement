@@ -4,6 +4,7 @@
 }
 @section Scripts {
     <script src="~/lib/jspdf/jspdf.umd.min.js"></script>
+    <script src="~/lib/xlsx.full.min.js"></script>
     <script src="~/js/dynamic-risk-report.js"></script>
 }
 @section Styles {
@@ -139,6 +140,10 @@
                 <button type="button" id="exportPdf" class="report-export-btn">
                     <i class="bi bi-file-earmark-pdf"></i>
                     <span>Export PDF</span>
+                </button>
+                <button type="button" id="exportExcel" class="report-excel-btn">
+                    <i class="bi bi-file-earmark-excel"></i>
+                    <span>Export Excel</span>
                 </button>
 
             </div>
