@@ -694,6 +694,23 @@ document.addEventListener("DOMContentLoaded", function () {
         refreshButton.addEventListener("click", loadDashboardCharts);
     }
 
+    // Detect theme changes
+    let previousTheme = isDarkMode();
+
+    const themeObserver = new MutationObserver(() => {
+        const currentTheme = isDarkMode();
+
+        if (currentTheme !== previousTheme) {
+            previousTheme = currentTheme;
+            loadDashboardCharts();
+        }
+    });
+
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
     // Initial load
     loadDashboardCharts();
 
