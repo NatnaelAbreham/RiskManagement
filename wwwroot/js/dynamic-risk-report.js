@@ -1175,3 +1175,222 @@ async function exportReportToPdf() {
     }
 
 }
+
+
+/* ========================================================
+   EXCEL REPORT EXPORT
+======================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const exportButton = document.getElementById("exportExcel");
+
+    if (exportButton) {
+        exportButton.addEventListener("click", exportReportToExcel);
+    }
+
+});
+
+
+function exportReportToExcel() {
+
+    // Check whether a report has been generated
+    if (!currentReportData) {
+
+        Swal.fire({
+            icon: "warning",
+            title: "Report Not Ready",
+            text: "Please generate a report before exporting."
+        });
+
+        return;
+    }
+
+    const button = document.getElementById("exportExcel");
+    const originalContent = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2"></span>Exporting...';
+
+    try {
+
+        if (typeof XLSX === "undefined") {
+            throw new Error("Excel library could not be loaded.");
+        }
+
+        // Get report information
+        const grouping =
+            document.getElementById("reportGrouping").textContent;
+
+        const chartTitle =
+            document.getElementById("chartTitle").textContent;
+
+        const totalRecords =
+            Number(currentReportData.totalRecords) || 0;
+
+        const totalGroups =
+            currentReportData.data.length;
+
+        const fromDate =
+            document.getElementById("fromDate").value;
+
+        const toDate =
+            document.getElementById("toDate").value;
+
+        const dateRange =
+            fromDate || toDate
+                ? `${formatReportDate(fromDate)} - ${formatReportDate(toDate)}`
+                : "All Time";
+
+        const generatedDate = new Date().toLocaleString();
+
+        // =================================================
+        // WORKSHEET 1: REPORT SUMMARY
+        // =================================================
+
+        const summaryData = [
+
+            ["RISK INTELLIGENCE"],
+            ["DYNAMIC RISK REPORT"],
+            [],
+
+            ["Report Information", "Details"],
+
+            ["Report Title", chartTitle],
+            ["Report Grouping", grouping],
+            ["Reporting Period", dateRange],
+            ["Total Registered Risks", totalRecords],
+            ["Number of Groups", totalGroups],
+            ["Generated Date", generatedDate]
+
+        ];
+
+        const summarySheet =
+            XLSX.utils.aoa_to_sheet(summaryData);
+
+        summarySheet["!cols"] = [
+            { wch: 28 },
+            { wch: 38 }
+        ];
+
+        // =================================================
+        // WORKSHEET 2: REPORT DATA
+        // =================================================
+
+        const reportRows = [
+
+            ["No.", grouping, "Registered Risks", "Percentage"]
+
+        ];
+
+        currentReportData.data.forEach((item, index) => {
+
+            const count = Number(item.count) || 0;
+
+            const percentage = totalRecords > 0
+                ? Number(((count / totalRecords) * 100).toFixed(2))
+                : 0;
+
+            reportRows.push([
+                index + 1,
+                item.label,
+                count,
+                `${percentage}%`
+            ]);
+
+        });
+
+        // Add total row
+        reportRows.push([
+            "",
+            "TOTAL",
+            totalRecords,
+            totalRecords > 0 ? "100%" : "0%"
+        ]);
+
+        const reportSheet =
+            XLSX.utils.aoa_to_sheet(reportRows);
+
+        reportSheet["!cols"] = [
+            { wch: 10 },
+            { wch: 30 },
+            { wch: 22 },
+            { wch: 18 }
+        ];
+
+        // Add autofilter to report data
+        reportSheet["!autofilter"] = {
+            ref: `A1:D${reportRows.length - 1}`
+        };
+
+        // =================================================
+        // CREATE WORKBOOK
+        // =================================================
+
+        const workbook = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            summarySheet,
+            "Report Summary"
+        );
+
+        XLSX.utils.book_append_sheet(
+            workbook,
+            reportSheet,
+            "Report Data"
+        );
+
+        // Workbook metadata
+        workbook.Props = {
+            Title: "Dynamic Risk Report",
+            Subject: "Risk Management Analytics",
+            Author: "Risk Management System",
+            CreatedDate: new Date()
+        };
+
+        // Export file
+        const fileName =
+            `Risk_Report_${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+        XLSX.writeFile(workbook, fileName);
+
+        // Success notification follows current theme
+        const isLightMode =
+            document.body.classList.contains("light-mode");
+
+        Swal.fire({
+            icon: "success",
+            title: "Excel Exported",
+            text: "Your Excel report has been exported successfully.",
+            timer: 1800,
+            showConfirmButton: false,
+            background: isLightMode ? "#ffffff" : "#0b192b",
+            color: isLightMode ? "#1e293b" : "#e2e8f0",
+            customClass: {
+                popup: "risk-swal-popup"
+            }
+        });
+
+    }
+    catch (error) {
+
+        console.error("Excel export error:", error);
+
+        Swal.fire({
+            icon: "error",
+            title: "Export Failed",
+            text: error.message || "Unable to export the Excel report."
+        });
+
+    }
+    finally {
+
+        button.disabled = false;
+        button.innerHTML = originalContent;
+
+    }
+
+}
+

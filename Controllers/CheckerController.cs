@@ -54,13 +54,17 @@ namespace RiskManagement.Controllers
             return View();
         }
         [HttpGet("Dashboard")]
+
         public IActionResult Dashboard()
         {
+            var today = DateTime.Today;
+            var nextWeek = today.AddDays(7);
+
             CheckerDashboard model = new CheckerDashboard();
 
+            // KPI COUNTS
             model.TotalRisk = _context.RiskRegistrations.Count();
 
-            //total incident
             model.TotalIncident = _context.IncidentRecords.Count();
 
             model.OpenRisk = _context.IncidentRecords
@@ -70,33 +74,43 @@ namespace RiskManagement.Controllers
                 .Count(x => x.Status == "Closed");
 
             model.HighRisk = _context.RiskRegistrations
-                .Count(x => x.InherentRiskRating == "High" || x.InherentRiskRating == "Very High");
+                .Count(x =>
+                    x.InherentRiskRating == "High" ||
+                    x.InherentRiskRating == "Very High");
 
+            // Mitigation deadlines due within the next 7 days
+            // Excludes overdue records.
             model.DueSoon = _context.RiskRegistrations
-                .Count(x => x.MitigationPlannedDate <= DateTime.Today.AddDays(7));
+                .Count(x =>
+                    x.MitigationPlannedDate.HasValue &&
+                    x.MitigationPlannedDate.Value >= today &&
+                    x.MitigationPlannedDate.Value < nextWeek.AddDays(1));
 
+            // RECENTLY REGISTERED RISKS
             model.RecentRisks = _context.RiskRegistrations
-                .OrderByDescending(x => x.RiskDate)
+                .Where(x => x.RegisteredDate.HasValue)
+                .OrderByDescending(x => x.RegisteredDate)
                 .Take(10)
                 .ToList();
 
+            // TOP 10 RISKS
             model.TopRisk = _context.RiskRegistrations
-    .AsEnumerable()
-    .OrderByDescending(x => x.InherentRiskRating switch
-    {
-        "Very High" => 5,
-        "High" => 4,
-        "Moderate" => 3,
-        "Low" => 2,
-        "Very Low" => 1,
-        _ => 0
-    })
-    .Take(10)
-    .ToList();
+                .AsEnumerable()
+                .OrderByDescending(x => x.InherentRiskRating switch
+                {
+                    "Very High" => 5,
+                    "High" => 4,
+                    "Moderate" => 3,
+                    "Low" => 2,
+                    "Very Low" => 1,
+                    _ => 0
+                })
+                .ThenByDescending(x => x.RegisteredDate)
+                .Take(10)
+                .ToList();
 
             return View(model);
         }
-
         [HttpGet("Profile")]
         public IActionResult Profile()
         {
@@ -104,33 +118,34 @@ namespace RiskManagement.Controllers
         }
 
         [HttpGet("GetRiskTrend")]
-        public JsonResult GetRiskTrend()
+        public IActionResult GetRiskTrend()
         {
             var trend = _context.RiskRegistrations
-            .GroupBy(r => new
-            {
-                r.RiskDate.Year,
-                r.RiskDate.Month
-            })
-            .OrderBy(g => g.Key.Year)
-    .ThenBy(g => g.Key.Month)
-    .Select(g => new
-    {
-        Year = g.Key.Year,
-        Month = g.Key.Month,
-        Count = g.Count()
-    })
-    .ToList()
-    .Select(x => new
-    {
-        Month = new DateTime(x.Year, x.Month, 1).ToString("MMM yyyy"),
-        x.Count
-    })
-    .ToList();
+                .Where(x => x.RegisteredDate.HasValue)
+                .GroupBy(x => new
+                {
+                    Year = x.RegisteredDate!.Value.Year,
+                    Month = x.RegisteredDate!.Value.Month
+                })
+                .Select(g => new
+                {
+                    Year = g.Key.Year,
+                    MonthNumber = g.Key.Month,
+                    Count = g.Count()
+                })
+                .OrderBy(x => x.Year)
+                .ThenBy(x => x.MonthNumber)
+                .AsEnumerable()
+                .Select(x => new
+                {
+                    Month = new DateTime(x.Year, x.MonthNumber, 1)
+                        .ToString("MMM yyyy"),
+                    Count = x.Count
+                })
+                .ToList();
 
             return Json(trend);
         }
-
         [HttpGet("GetRiskRating")]
         public JsonResult GetRiskRating()
         {
@@ -1062,7 +1077,24 @@ namespace RiskManagement.Controllers
             });
         }
 
-        
+        [HttpGet("GetResidualRiskDistribution")]
+        public IActionResult GetResidualRiskDistribution()
+        {
+            var distribution = _context.RiskRegistrations
+                .Where(x =>
+                    x.ResidualRiskLevel != null &&
+                    x.ResidualRiskLevel != "")
+                .GroupBy(x => x.ResidualRiskLevel.Trim())
+                .Select(g => new
+                {
+                    Rating = g.Key,
+                    Count = g.Count()
+                })
+                .OrderBy(x => x.Rating)
+                .ToList();
+
+            return Json(distribution);
+        }
         [Route("GetRiskAssessmentCharts")]
         public async Task<IActionResult> GetRiskAssessmentCharts(
             DateTime? fromDate,

@@ -671,3 +671,36 @@ body:not(.light-mode) .report-chart-header h5 {
     border-radius: 16px;
     box-shadow: var(--shadow-xl);
 }
+
+
+/* EXCEL EXPORT BUTTON */
+.report-excel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface-2);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.report-excel-btn:hover {
+    border-color: #16a34a;
+    color: #16a34a;
+    transform: translateY(-2px);
+}
+
+.report-excel-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.report-excel-btn i {
+    font-size: 16px;
+}

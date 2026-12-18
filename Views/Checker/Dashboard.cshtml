@@ -1,328 +1,630 @@
+
 @model RiskManagement.Models.CheckerDashboard
 
 @{
-    ViewBag.Title = "Dashboard";
+    ViewBag.Title = "Risk Intelligence Dashboard";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
 }
+
 @section Styles {
-    <link href="~/css/dashboard.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="~/css/dashboard.css"
+          asp-append-version="true" />
 }
+
 @section Scripts {
-    <script src="~/js/dashboard.js"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
 }
 
-<div class="container-fluid">
+<div class="checker-dashboard">
 
-    <!-- Page Title -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="fw-bold mb-0">Risk Management Dashboard</h2>
-            <small class="text-muted">
-                Welcome back, @User.Identity.Name
-            </small>
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
+    <div class="dashboard-header">
+
+        <div class="dashboard-heading">
+            <div class="dashboard-eyebrow">
+                <span class="dashboard-eyebrow-dot"></span>
+                RISK MANAGEMENT / OVERVIEW
+            </div>
+
+            <h1>Risk Intelligence Dashboard</h1>
+
+            <p>
+                Monitor risk exposure, registration activity and mitigation performance.
+            </p>
         </div>
 
-        <div>
-            <button class="btn btn-primary">
-                <i class="bi bi-arrow-clockwise"></i> Refresh
+        <div class="dashboard-header-actions">
+            <div class="dashboard-updated">
+                <i class="bi bi-calendar3"></i>
+                <span>@DateTime.Today.ToString("dd MMM yyyy")</span>
+            </div>
+
+            <button type="button"
+                    class="dashboard-refresh-btn"
+                    id="refreshDashboard">
+                <i class="bi bi-arrow-clockwise"></i>
+                <span>Refresh</span>
             </button>
         </div>
-    </div>
-
-    <!-- ================= KPI CARDS ================= -->
-
-    <div class="row g-4 mb-4">
-
-        <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">Total Risks</small>
-                    <h2 class="fw-bold mt-2">@Model.TotalRisk</h2>
-                </div>
-            </div>
-        </div>
-
-         <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">Total Incidents</small>
-                    <h2 class="fw-bold mt-2">@Model.TotalIncident</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">Open Incidents</small>
-                    <h2 class="text-warning fw-bold mt-2">@Model.OpenRisk</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">Closed Incidents</small>
-                    <h2 class="text-success fw-bold mt-2">@Model.ClosedRisk</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">High Risk</small>
-                    <h2 class="text-danger fw-bold mt-2">@Model.HighRisk</h2>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <small class="text-muted">Due This Week</small>
-                    <h2 class="text-primary fw-bold mt-2">@Model.DueSoon</h2>
-                </div>
-            </div>
-        </div>
 
     </div>
 
-    <!-- ================= CHARTS ================= -->
 
-    <div class="row g-4 mb-4">
+    <!-- =========================================
+         KPI OVERVIEW
+    ========================================== -->
+    <section class="dashboard-section">
 
-        <div class="col-lg-8">
-            <div class="card shadow-sm border-0">
-                <div class="card-header bg-white fw-bold">
-                    Risk Trend
-                </div>
-
-                <div class="card-body">
-
-                    <div id="riskTrendChart" style="height:350px;">
-
-                    </div>
-
-                </div>
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">PERFORMANCE SNAPSHOT</span>
+                <h2>Executive Overview</h2>
             </div>
         </div>
 
-        <div class="col-lg-4">
+        <div class="dashboard-kpi-grid">
 
-            <div class="card shadow-sm border-0">
-
-                <div class="card-header bg-white fw-bold">
-                    Risk Rating
-                </div>
-
-                <div class="card-body">
-
-                    <div id="riskRatingChart" style="height:350px;">
-
+            <!-- Total Risks -->
+            <div class="dashboard-kpi-card kpi-primary">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-shield-check"></i>
                     </div>
-
+                    <span class="kpi-label">RISK REGISTER</span>
                 </div>
 
+                <div class="kpi-value">@Model.TotalRisk.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>Total registered risks</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+            </div>
+
+
+            <!-- Total Incidents -->
+            <div class="dashboard-kpi-card kpi-blue">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-exclamation-diamond"></i>
+                    </div>
+                    <span class="kpi-label">INCIDENTS</span>
+                </div>
+
+                <div class="kpi-value">@Model.TotalIncident.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>Total recorded incidents</span>
+                    <i class="bi bi-activity"></i>
+                </div>
+            </div>
+
+
+            <!-- Open Incidents -->
+            <div class="dashboard-kpi-card kpi-warning">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <span class="kpi-label">OPEN INCIDENTS</span>
+                </div>
+
+                <div class="kpi-value">@Model.OpenRisk.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>Incidents in progress</span>
+                    <i class="bi bi-arrow-right"></i>
+                </div>
+            </div>
+
+
+            <!-- Closed Incidents -->
+            <div class="dashboard-kpi-card kpi-success">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-check2-circle"></i>
+                    </div>
+                    <span class="kpi-label">CLOSED INCIDENTS</span>
+                </div>
+
+                <div class="kpi-value">@Model.ClosedRisk.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>Successfully closed</span>
+                    <i class="bi bi-check-circle"></i>
+                </div>
+            </div>
+
+
+            <!-- High Risk -->
+            <div class="dashboard-kpi-card kpi-danger">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+                    <span class="kpi-label">HIGH EXPOSURE</span>
+                </div>
+
+                <div class="kpi-value">@Model.HighRisk.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>High and very high risks</span>
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+            </div>
+
+
+            <!-- Due Soon -->
+            <div class="dashboard-kpi-card kpi-cyan">
+                <div class="kpi-top">
+                    <div class="kpi-icon">
+                        <i class="bi bi-calendar2-week"></i>
+                    </div>
+                    <span class="kpi-label">DUE THIS WEEK</span>
+                </div>
+
+                <div class="kpi-value">@Model.DueSoon.ToString("N0")</div>
+
+                <div class="kpi-footer">
+                    <span>Upcoming mitigation dates</span>
+                    <i class="bi bi-clock-history"></i>
+                </div>
             </div>
 
         </div>
 
-    </div>
+    </section>
 
-    <!-- ================= SECOND ROW ================= -->
 
-    <div class="row g-4 mb-4">
+    <!-- =========================================
+         RISK ANALYTICS
+    ========================================== -->
+    <section class="dashboard-section">
 
-        <div class="col-lg-6">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-header bg-white fw-bold">
-                    Risk Categories
-                </div>
-
-                <div class="card-body">
-
-                    <div id="categoryChart" style="height:350px;">
-
-                    </div>
-
-                </div>
-
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">DATA & TRENDS</span>
+                <h2>Risk Analytics</h2>
+                <p>Understand how risks are evolving across the organization.</p>
             </div>
-
         </div>
 
-        <div class="col-lg-6">
 
-            <div class="card shadow-sm border-0">
+        <!-- Registration Trend + Rating -->
+        <div class="dashboard-chart-grid trend-grid">
 
-                <div class="card-header bg-white fw-bold">
-                    Status Distribution
-                </div>
+            <div class="dashboard-panel dashboard-panel-large">
 
-                <div class="card-body">
-
-                    <div id="statusChart" style="height:350px;">
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- ================= TOP RISKS ================= -->
-
-    <div class="card shadow-sm border-0 mb-4">
-
-        <div class="card-header bg-white fw-bold">
-            Top 10 High Risks
-        </div>
-
-        <div class="table-responsive">
-
-            <table class="table table-hover align-middle mb-0">
-
-                <thead class="table-light">
-
-                    <tr>
-
-                        <th>Risk ID</th>
-                        <th>Category</th>
-                        <th>Owner</th>
-                        <th>Score</th>
-                        <th>Rating</th>
-                        <th>Status</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-                    @if (Model.TopRisk != null && Model.TopRisk.Any())
-                    {
-    
-                        @foreach (var item in Model.TopRisk)
-                        {
-                            <tr>
-
-                                <td>@item.RiskId</td>
-
-                                <td>@item.RiskCategory</td>
-
-                                <td>@item.RiskOwner</td>
-
-                                <td>@item.RiskEvent</td>
-
-                                <td>
-                                    <span class="badge bg-danger">
-                                        @item.InherentRiskRating
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="badge bg-warning text-dark">
-                                        @item.Status
-                                    </span>
-                                </td>
-
-                            </tr>
-                        }
-
-
-   
-                    }
-                    else
-                    {
-                        <div class="text-center text-gray-500">
-                            No top risks available.
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            Risk Registration Trend
                         </div>
-                    }
-                </tbody>
+                        <div class="panel-subtitle">
+                            Monthly risk registrations based on registration date
+                        </div>
+                    </div>
 
-            </table>
+                    <span class="panel-tag">MONTHLY</span>
+                </div>
+
+                <div class="dashboard-chart-body">
+                    <div id="riskTrendChart" class="dashboard-chart"></div>
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-panel">
+
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-pie-chart"></i>
+                            Inherent Risk Rating
+                        </div>
+                        <div class="panel-subtitle">
+                            Distribution by risk severity
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-chart-body">
+                    <div id="riskRatingChart" class="dashboard-chart"></div>
+                </div>
+
+            </div>
 
         </div>
 
-    </div>
 
-    <!-- ================= BOTTOM TABLES ================= -->
+        <!-- Category + Status -->
+        <div class="dashboard-chart-grid">
 
-    <div class="row">
+            <div class="dashboard-panel">
 
-        <div class="col-lg-6">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-header bg-white fw-bold">
-                    Recent Risks
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-bar-chart-line"></i>
+                            Risk Categories
+                        </div>
+                        <div class="panel-subtitle">
+                            Risk distribution across business categories
+                        </div>
+                    </div>
                 </div>
 
-                <div class="table-responsive">
+                <div class="dashboard-chart-body">
+                    <div id="categoryChart" class="dashboard-chart"></div>
+                </div>
 
-                    <table class="table table-striped">
+            </div>
 
-                        <thead>
 
-                            <tr>
+            <div class="dashboard-panel">
 
-                                <th>Risk ID</th>
-                                <th>Date</th>
-                                <th>Category</th>
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-diagram-3"></i>
+                            Risk Status Distribution
+                        </div>
+                        <div class="panel-subtitle">
+                            Current status of registered risks
+                        </div>
+                    </div>
+                </div>
 
-                            </tr>
+                <div class="dashboard-chart-body">
+                    <div id="statusChart" class="dashboard-chart"></div>
+                </div>
 
-                        </thead>
+            </div>
 
-                        <tbody>
+        </div>
 
-                            @foreach (var item in Model.RecentRisks)
+    </section>
+
+
+    <!-- =========================================
+         RISK ASSESSMENT INTELLIGENCE
+    ========================================== -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">RISK ASSESSMENT</span>
+                <h2>Risk Exposure Intelligence</h2>
+                <p>Analyze probability, impact and remaining risk exposure.</p>
+            </div>
+        </div>
+
+
+        <div class="dashboard-chart-grid">
+
+            <!-- Risk Matrix -->
+            <div class="dashboard-panel">
+
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-grid-3x3"></i>
+                            Probability vs Impact
+                        </div>
+                        <div class="panel-subtitle">
+                            Risk concentration across the 5 × 5 assessment matrix
+                        </div>
+                    </div>
+
+                    <span class="panel-tag">5 × 5 MATRIX</span>
+                </div>
+
+                <div class="dashboard-chart-body">
+                    <div id="riskHeatmapChart" class="dashboard-chart"></div>
+                </div>
+
+            </div>
+
+
+            <!-- Inherent vs Residual -->
+            <div class="dashboard-panel">
+
+                <div class="dashboard-panel-header">
+                    <div>
+                        <div class="panel-title">
+                            <i class="bi bi-shield-lock"></i>
+                            Residual Risk Exposure
+                        </div>
+                        <div class="panel-subtitle">
+                            Risk exposure remaining after mitigation
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-chart-body">
+                    <div id="residualRiskChart" class="dashboard-chart"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MONITORING & DEADLINES
+    ========================================== -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">ACTION & FOLLOW-UP</span>
+                <h2>Mitigation Monitoring</h2>
+                <p>Track upcoming mitigation commitments and deadlines.</p>
+            </div>
+        </div>
+
+
+        <div class="dashboard-panel">
+
+            <div class="dashboard-panel-header">
+                <div>
+                    <div class="panel-title">
+                        <i class="bi bi-calendar2-check"></i>
+                        Upcoming Mitigation Deadlines
+                    </div>
+                    <div class="panel-subtitle">
+                        Scheduled mitigation activities over the next 30 days
+                    </div>
+                </div>
+
+                <span class="panel-tag">NEXT 30 DAYS</span>
+            </div>
+
+            <div class="dashboard-chart-body">
+                <div id="deadlineChart" class="dashboard-chart dashboard-chart-short"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TOP HIGH RISKS
+    ========================================== -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">PRIORITY REGISTER</span>
+                <h2>Highest-Rated Risks</h2>
+                <p>Review the risks requiring the greatest management attention.</p>
+            </div>
+        </div>
+
+
+        <div class="dashboard-panel dashboard-table-panel">
+
+            <div class="dashboard-panel-header">
+                <div>
+                    <div class="panel-title">
+                        <i class="bi bi-shield-exclamation"></i>
+                        Top 10 High-Rated Risks
+                    </div>
+                    <div class="panel-subtitle">
+                        Ranked by inherent risk rating
+                    </div>
+                </div>
+
+                <span class="panel-tag">TOP 10</span>
+            </div>
+
+
+            <div class="dashboard-table-wrapper">
+
+                <table class="table dashboard-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Risk Reference</th>
+                            <th>Risk Category</th>
+                            <th>Risk Owner</th>
+                            <th>Risk Event</th>
+                            <th>Inherent Rating</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.TopRisk != null && Model.TopRisk.Any())
+                        {
+                            foreach (var item in Model.TopRisk)
                             {
+                                var ratingClass = item.InherentRiskRating?.ToLowerInvariant()
+                                    .Replace(" ", "-") ?? "unknown";
+
+                                var statusClass = item.Status?.ToLowerInvariant()
+                                    .Replace(" ", "-") ?? "unknown";
+
                                 <tr>
-
-                                    <td>@item.RiskId</td>
-
-                                    <td>@item.RiskDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>
+                                        <span class="table-reference">
+                                            @item.RiskId
+                                        </span>
+                                    </td>
 
                                     <td>@item.RiskCategory</td>
 
+                                    <td>@item.RiskOwner</td>
+
+                                    <td class="risk-event-cell">
+                                        @item.RiskEvent
+                                    </td>
+
+                                    <td>
+                                        <span class="risk-rating-badge @ratingClass">
+                                            @item.InherentRiskRating
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="risk-status-badge @statusClass">
+                                            @item.Status
+                                        </span>
+                                    </td>
                                 </tr>
                             }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">
+                                    <div class="dashboard-empty-state">
+                                        <i class="bi bi-shield-check"></i>
+                                        <strong>No high-rated risks available</strong>
+                                        <span>There are currently no records to display.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
 
-                        </tbody>
+                    </tbody>
 
-                    </table>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-6">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-header bg-white fw-bold">
-                    Upcoming Mitigation Dates
-                </div>
-
-                <div class="card-body">
-
-                    <div id="deadlineChart" style="height:300px;"></div>
-
-                </div>
+                </table>
 
             </div>
 
         </div>
 
+    </section>
+
+
+    <!-- =========================================
+         RECENT RISK REGISTRATIONS
+    ========================================== -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <span class="section-kicker">LATEST ACTIVITY</span>
+                <h2>Recent Risk Registrations</h2>
+                <p>Recently recorded risks across the organization.</p>
+            </div>
+        </div>
+
+
+        <div class="dashboard-panel dashboard-table-panel">
+
+            <div class="dashboard-panel-header">
+                <div>
+                    <div class="panel-title">
+                        <i class="bi bi-clock-history"></i>
+                        Recent Risk Activity
+                    </div>
+                    <div class="panel-subtitle">
+                        Latest 10 records ordered by risk date
+                    </div>
+                </div>
+
+                <span class="panel-tag">RECENT ACTIVITY</span>
+            </div>
+
+
+            <div class="dashboard-table-wrapper">
+
+                <table class="table dashboard-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Risk Reference</th>
+                            <th>Risk Date</th>
+                            <th>Registration Date</th>
+                            <th>Risk Category</th>
+                            <th>Risk Owner</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.RecentRisks != null && Model.RecentRisks.Any())
+                        {
+                            foreach (var item in Model.RecentRisks)
+                            {
+                                var ratingClass = item.InherentRiskRating?.ToLowerInvariant()
+                                    .Replace(" ", "-") ?? "unknown";
+
+                                <tr>
+                                    <td>
+                                        <span class="table-reference">
+                                            @item.RiskId
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @item.RiskDate.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @(item.RegisteredDate.HasValue
+                                            ? item.RegisteredDate.Value.ToString("dd MMM yyyy")
+                                            : "Not recorded")
+                                    </td>
+
+                                    <td>@item.RiskCategory</td>
+
+                                    <td>@item.RiskOwner</td>
+
+                                    <td>
+                                        <span class="risk-rating-badge @ratingClass">
+                                            @item.InherentRiskRating
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">
+                                    <div class="dashboard-empty-state">
+                                        <i class="bi bi-inbox"></i>
+                                        <strong>No recent registrations</strong>
+                                        <span>New risk registrations will appear here.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD FOOTER -->
+    <div class="dashboard-footer">
+        <span>
+            <i class="bi bi-shield-check"></i>
+            Risk Management Intelligence
+        </span>
+
+        <span>
+            Dashboard data is based on registered system records.
+        </span>
     </div>
 
 </div>
