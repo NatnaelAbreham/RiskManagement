@@ -209,36 +209,78 @@ async function renderDynamicChart(result, chartType) {
 
 
     // RADIAL BAR
-    else if (chartType === "radialBar") {
+   
+// RADIAL BAR
+else if (chartType === "radialBar") {
 
-        const total = counts.reduce((sum, value) => sum + value, 0);
+    const total = counts.reduce((sum, value) => sum + value, 0);
 
-        options.series = counts.map(value =>
-            total > 0
-                ? Number(((value / total) * 100).toFixed(2))
-                : 0
-        );
+    // Convert category counts into percentages
+    const percentages = counts.map(value =>
+        total > 0
+            ? Number(((value / total) * 100).toFixed(2))
+            : 0
+    );
 
-        options.labels = categories;
+    options.chart = {
+        type: "radialBar",
+        height: 450,
+        toolbar: {
+            show: true
+        }
+    };
 
-        options.plotOptions = {
-            radialBar: {
-                dataLabels: {
-                    name: {
-                        fontSize: "13px"
-                    },
-                    value: {
-                        formatter: value => `${value.toFixed(1)}%`
-                    },
-                    total: {
-                        show: true,
-                        label: "Total Risks",
-                        formatter: () => total.toLocaleString()
+    options.series = percentages;
+    options.labels = categories;
+
+    options.plotOptions = {
+        radialBar: {
+            startAngle: -135,
+            endAngle: 135,
+
+            hollow: {
+                size: "45%"
+            },
+
+            track: {
+                background: "#e5e7eb",
+                strokeWidth: "100%"
+            },
+
+            dataLabels: {
+                name: {
+                    show: true,
+                    fontSize: "13px"
+                },
+
+                value: {
+                    show: true,
+                    fontSize: "16px",
+                    formatter: function (value) {
+                        return `${parseFloat(value).toFixed(1)}%`;
+                    }
+                },
+
+                total: {
+                    show: true,
+                    label: "Total Risks",
+                    formatter: function () {
+                        return total.toLocaleString();
                     }
                 }
             }
-        };
-    }
+        }
+    };
+
+    options.stroke = {
+        lineCap: "round"
+    };
+
+    options.legend = {
+        show: true,
+        position: "bottom"
+    };
+}
 
 
     // TREEMAP
